@@ -21,7 +21,7 @@ Abra [http://localhost:3000](http://localhost:3000).
 - **App:** Next.js 14 (App Router) + TypeScript + Tailwind
 - **Dados / auth:** Supabase (Postgres, Auth, Storage, RLS)
 - **IA:** Groq por padrão (`@ai-sdk/groq`); OpenAI opcional via `AI_PROVIDER`
-- **UI:** Design System Melza (preto / branco / prata) — [`.cursor/melza-design-system.md`](.cursor/melza-design-system.md)
+- **UI:** Design System Melza (preto / branco / prata)
 
 ## O que o app faz
 
