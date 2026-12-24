@@ -11,6 +11,7 @@ import { getAiLanguageModel } from "@/lib/ai/provider";
 import { createTransactionAction } from "@/lib/actions/transactions";
 import { payInvoiceAction } from "@/lib/actions/invoices";
 import { createSubscriptionAction } from "@/lib/actions/subscriptions-loans";
+import { buildPlanningTools } from "@/lib/ai/chat-tools-planning";
 import {
   cardAvailableLimit,
   getCurrentInvoiceCycle,
@@ -72,9 +73,11 @@ export function buildChatTools(opts: {
   const { supabase, member, workspaceId } = opts;
 
   return {
+    ...buildPlanningTools(opts),
+
     listSubscriptions: tool({
       description:
-        "Lista assinaturas/recorrências do workspace (Netflix, Spotify, etc.).",
+        "Lista o cadastro de contas fixas/assinaturas/receitas fixas (valor, ciclo, próximo vencimento). Para 'o que vence' ou 'o que falta pagar', prefira getUpcomingBills.",
       inputSchema: z.object({
         activeOnly: toolBool.describe("true = só ativas (padrão)"),
       }),
@@ -1285,8 +1288,10 @@ export function buildChatTools(opts: {
 
 export type ChatTools = ReturnType<typeof buildChatTools>;
 
-const WRITE_KEYS = [
+export const WRITE_KEYS = [
   "createTransaction",
+  "payBill",
+  "contributeGoal",
   "payInvoice",
   "createSubscription",
   "batchCategorize",
@@ -1305,6 +1310,16 @@ const CORE_READ_KEYS = [
   "topCards",
   "openLoans",
 ] as const;
+
+/** Tools de planejamento, incluídas por palavra-chave (menos tools = menos falhas no Groq). */
+const PLANNING_RULES: [RegExp, keyof ChatTools][] = [
+  [/vence|venc|conta(s)? fixa|boleto|luz|energia|[aá]gua|g[aá]s|internet|aluguel|condom|ipva|iptu|atrasad|falta pagar|a pagar|recorr/i, "getUpcomingBills"],
+  [/previs|proje|fim do m[eê]s|final do m[eê]s|vai sobrar|sobra|vai faltar|negativ|saldo previsto|at[eé] o fim/i, "getMonthOutlook"],
+  [/or[cç]amento|limite de gasto|estour|teto|budget/i, "getBudgets"],
+  [/meta|caixinha|guardar|guardei|reserva|poupar|juntar/i, "getGoals"],
+  [/paguei|pagar a|pagar o|pago a|pago o|quitei/i, "payBill"],
+  [/guard(a|ar|ei)|retir(a|ar|ei)|caixinha/i, "contributeGoal"],
+];
 
 /** Menos tools = menos falhas no Groq ("Failed to call a function"). */
 export function pickChatTools(
@@ -1327,6 +1342,14 @@ export function pickChatTools(
     }
   } else {
     for (const key of CORE_READ_KEYS) keep.add(key);
+    for (const [re, key] of PLANNING_RULES) {
+      if (re.test(text)) keep.add(key);
+    }
+    // Perguntas abertas ("como estou?", "resumo") ganham a visão do mês
+    if (/como (estou|est[aã]o|t[oô])|resumo|vis[aã]o geral|situa[cç][aã]o/i.test(text)) {
+      keep.add("getMonthOutlook");
+      keep.add("getUpcomingBills");
+    }
 
     const wantsWrite =
       /\b(cria|criar|lan[cç]a|lancar|cadastr|pag(a|ar)|assinatur|categoriz|confirma|confirm)/i.test(

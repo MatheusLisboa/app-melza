@@ -1,4 +1,4 @@
-import { generateText, stepCountIs } from "ai";
+import { stepCountIs, streamText } from "ai";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentMember } from "@/lib/supabase/workspace";
 import { clientIp, rateLimitShared } from "@/lib/security/rate-limit";
@@ -16,20 +16,22 @@ function systemPrompt(opts: { today: string; compact: boolean }) {
     return `Assistente Melza. Português, R$. Hoje: ${opts.today}.
 Use as tools com JSON válido (boolean true/false). Sem inventar números.`;
   }
-  return `Você é o assistente financeiro do Melza (Brasil). Responda em português, objetivo, valores em R$.
+  return `Você é o assistente financeiro do Melza (Brasil). Responda em português do Brasil, direto e gentil, valores em R$ (ex.: R$ 1.234,56).
 Hoje: ${opts.today}.
 
-Para números do app (saldos, faturas, gastos, cartões, Entre Nós), use as tools.
-Se a tool vier vazia, diga que não há dados — não invente.
+Dados: para qualquer número do app use as tools — nunca invente. Se a tool vier vazia, diga que não há dados.
+- "o que vence", "contas a pagar", luz/água/IPVA → getUpcomingBills
+- "vai sobrar?", "fim do mês", "como estou" → getMonthOutlook
+- orçamento/estourou → getBudgets · metas/caixinhas → getGoals
+- "minha fatura" sem cartão → getInvoiceCycles sem cardName · outros cartões → listCards
 
-Ações (criar/pagar/cadastrar/categorizar):
-1) confirm=false → mostre o preview e o previewId retornado
-2) confirm=true somente com o MESMO previewId, após o usuário confirmar
-Sem previewId válido a gravação é recusada.
-Booleanos true/false; datas YYYY-MM-DD.
+Ações (lançar, pagar fatura, "paguei a luz", guardar na meta, cadastrar, categorizar):
+1) chame com confirm=false. O app mostra um cartão com botão Confirmar — diga em UMA frase o que será feito e peça para confirmar no botão. Não repita o previewId.
+2) só se o usuário confirmar por texto, chame de novo com confirm=true, o MESMO previewId e os mesmos dados.
+Faltando dado essencial (valor, cartão/conta), pergunte antes.
 
-Se perguntarem "minha fatura" sem nome do cartão, use getInvoiceCycles sem cardName (lista todos).
-Se perguntarem se tem outros cartões, use listCards.`;
+Formato: respostas curtas. Use **negrito** para o número principal e listas com "- " quando houver vários itens. Sem tabelas.
+Booleanos true/false; datas YYYY-MM-DD.`;
 }
 
 /**
@@ -150,76 +152,125 @@ export async function POST(request: Request) {
           .slice(-20)
           .map((m) => ({ role: m.role as "user" | "assistant", content: m.content }));
 
-  async function run(mode: "auto" | "core" | "minimal") {
-    const tools = pickChatTools(allTools, userText, mode);
-    return generateText({
-      model,
-      maxRetries: 0,
-      ...samplingFor(sampling, 0.2),
-      system: systemPrompt({
-        today,
-        compact: mode === "minimal",
-      }),
-      messages: flatMessages,
-      stopWhen: stepCountIs(mode === "minimal" ? 4 : 6),
-      tools,
-      toolChoice: "auto",
-    });
-  }
+  const encoder = new TextEncoder();
+  type Ev =
+    | { t: "status"; v: string }
+    | { t: "text"; v: string }
+    | { t: "confirm"; tool: string; input: unknown; previewId: string; preview: unknown }
+    | { t: "done"; wrote?: boolean }
+    | { t: "error"; v: string; code?: string };
 
-  try {
-    let text = "";
-    try {
-      const first = await run("auto");
-      text = (first.text ?? "").trim();
-    } catch (err) {
-      if (!isRetryableAiError(err)) throw err;
-      console.warn("[ai/chat] retryable AI error — minimal tools", err);
-      try {
-        const second = await run("minimal");
-        text = (second.text ?? "").trim();
-      } catch (err2) {
-        if (!isRetryableAiError(err2)) throw err2;
-        console.warn("[ai/chat] retryable again — text only");
-        const fallback = await generateText({
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const send = (ev: Ev) => controller.enqueue(encoder.encode(JSON.stringify(ev) + "\n"));
+      let emittedText = false;
+      let wrote = false;
+
+      async function run(mode: "auto" | "minimal" | "text") {
+        const tools = mode === "text" ? undefined : pickChatTools(allTools, userText, mode);
+        const result = streamText({
           model,
           maxRetries: 0,
-          ...samplingFor(sampling, 0.3),
-          system: `Você é o assistente do Melza. Em português.
-Não invente saldos nem valores. Explique que a consulta automática falhou e peça para tentar de novo com pergunta curta (ex.: "saldo das contas", "fatura do Nubank", "listar cartões").`,
+          ...samplingFor(sampling, 0.2),
+          system:
+            mode === "text"
+              ? `Você é o assistente do Melza. Em português.
+Não invente saldos nem valores. Explique que a consulta automática falhou e peça para tentar de novo com pergunta curta (ex.: "saldo das contas", "fatura do Nubank").`
+              : systemPrompt({ today, compact: mode === "minimal" }),
           messages: flatMessages,
+          ...(tools ? { tools, toolChoice: "auto" as const, stopWhen: stepCountIs(mode === "minimal" ? 4 : 6) } : {}),
         });
-        text = (fallback.text ?? "").trim();
+        const inputs = new Map<string, unknown>();
+        for await (const part of result.fullStream) {
+          if (part.type === "text-delta") {
+            if (part.text) {
+              emittedText = true;
+              send({ t: "text", v: part.text });
+            }
+          } else if (part.type === "tool-call") {
+            inputs.set(part.toolCallId, part.input);
+            send({ t: "status", v: TOOL_STATUS[part.toolName] ?? "Consultando seus dados…" });
+          } else if (part.type === "tool-result") {
+            const out = part.output as { needsConfirmation?: boolean; previewId?: string; preview?: unknown; success?: boolean } | null;
+            if (out?.needsConfirmation && out.previewId) {
+              send({
+                t: "confirm",
+                tool: part.toolName,
+                input: inputs.get(part.toolCallId) ?? null,
+                previewId: out.previewId,
+                preview: out.preview ?? null,
+              });
+            }
+            if (out?.success) wrote = true;
+          } else if (part.type === "error") {
+            throw part.error;
+          }
+        }
       }
-    }
 
-    if (!text) {
-      return new Response(
-        JSON.stringify({
-          error:
-            "A IA consultou os dados mas não gerou texto. Tente perguntar de novo.",
-          code: "EMPTY_RESPONSE",
-        }),
-        { status: 502, headers: { "Content-Type": "application/json" } }
-      );
-    }
-
-    return new Response(text, {
-      headers: {
-        "Content-Type": "text/plain; charset=utf-8",
-        "Cache-Control": "no-store",
-        "X-Melza-AI-Provider": provider,
-      },
-    });
-  } catch (err) {
-    console.error("[ai/chat]", err);
-    const mapped = mapAiProviderError(err);
-    return new Response(
-      JSON.stringify({ error: mapped.message, code: mapped.code }),
-      {
-        status: mapped.status,
-        headers: { "Content-Type": "application/json" },
+      try {
+        try {
+          await run("auto");
+        } catch (err) {
+          // Só re-tenta se ainda não mostrou texto (senão duplicaria a resposta)
+          if (emittedText || !isRetryableAiError(err)) throw err;
+          console.warn("[ai/chat] retryable AI error — minimal tools", err);
+          send({ t: "status", v: "Tentando de outro jeito…" });
+          try {
+            await run("minimal");
+          } catch (err2) {
+            if (emittedText || !isRetryableAiError(err2)) throw err2;
+            await run("text");
+          }
+        }
+        if (!emittedText) {
+          send({
+            t: "error",
+            v: "A IA consultou os dados mas não gerou texto. Tente perguntar de novo.",
+            code: "EMPTY_RESPONSE",
+          });
+        }
+        send({ t: "done", wrote });
+      } catch (err) {
+        console.error("[ai/chat]", err);
+        const mapped = mapAiProviderError(err);
+        send({ t: "error", v: mapped.message, code: mapped.code });
+      } finally {
+        controller.close();
       }
-    );
-  }
+    },
+  });
+
+  return new Response(stream, {
+    headers: {
+      "Content-Type": "application/x-ndjson; charset=utf-8",
+      "Cache-Control": "no-store, no-transform",
+      "X-Melza-AI-Provider": provider,
+    },
+  });
 }
+
+/** Texto curto mostrado enquanto cada tool roda. */
+const TOOL_STATUS: Record<string, string> = {
+  queryExpenses: "Somando seus gastos…",
+  listCards: "Vendo seus cartões…",
+  listSubscriptions: "Lendo suas contas fixas…",
+  getAccountBalances: "Conferindo saldos…",
+  getCardLimits: "Calculando limites…",
+  getInvoiceCycles: "Abrindo as faturas…",
+  getEntreNos: "Fazendo as contas do Entre Nós…",
+  getMonthlyReport: "Montando o relatório do mês…",
+  topCards: "Comparando cartões…",
+  openLoans: "Vendo empréstimos…",
+  getUpcomingBills: "Vendo o que vence…",
+  getMonthOutlook: "Projetando o fim do mês…",
+  getBudgets: "Conferindo orçamentos…",
+  getGoals: "Olhando suas metas…",
+  createTransaction: "Preparando o lançamento…",
+  payInvoice: "Preparando o pagamento da fatura…",
+  payBill: "Preparando o pagamento da conta…",
+  contributeGoal: "Preparando o aporte…",
+  createSubscription: "Preparando o cadastro…",
+  batchCategorize: "Categorizando…",
+  suggestCategory: "Pensando na categoria…",
+};
