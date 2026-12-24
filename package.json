@@ -17,6 +17,7 @@
   "dependencies": {
     "@ai-sdk/groq": "^4.0.11",
     "@ai-sdk/openai": "^4.0.13",
+    "@ai-sdk/openai-compatible": "^3.0.112",
     "@hookform/resolvers": "^5.4.0",
     "@radix-ui/react-avatar": "^1.2.2",
     "@radix-ui/react-checkbox": "^1.3.7",

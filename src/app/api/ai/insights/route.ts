@@ -4,7 +4,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentMember } from "@/lib/supabase/workspace";
 import { rateLimitShared } from "@/lib/security/rate-limit";
-import { getAiLanguageModel } from "@/lib/ai/provider";
+import { getAiLanguageModel, samplingFor } from "@/lib/ai/provider";
 import { mapAiProviderError } from "@/lib/ai/errors";
 import { fetchAllRowsResult } from "@/lib/supabase/fetch-all";
 import { addMonthsISO } from "@/lib/finance/recurring";
@@ -126,7 +126,7 @@ export async function POST(request: Request) {
   try {
     const result = await generateText({
       model: ai.model,
-      temperature: 0.3,
+      ...samplingFor(ai, 0.3),
       maxRetries: 1,
       output: Output.object({ schema: insightSchema }),
       system:

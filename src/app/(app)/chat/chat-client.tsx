@@ -84,6 +84,8 @@ export function ChatClient() {
             ? "A IA (Groq) não retornou texto. Tente de novo ou confirme a GROQ_API_KEY."
             : provider === "openai"
               ? "A IA (OpenAI) não retornou texto — quota/créditos ou chave inválida."
+              : provider === "proxy"
+                ? "O proxy de IA não retornou texto — confira AI_BASE_URL, AI_API_KEY e AI_MODEL_CHAT."
               : "A IA não retornou resposta. Confirme GROQ_API_KEY na Vercel e faça redeploy."
         );
       }

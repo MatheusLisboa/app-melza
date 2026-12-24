@@ -57,8 +57,14 @@ Bucket de Storage `avatars` (público de leitura) é necessário para foto de pe
 |----------|-----|
 | `GROQ_API_KEY` | Padrão — chat + categorização |
 | `OPENAI_API_KEY` | Alternativa / fallback com `AI_PROVIDER=auto` |
-| `AI_PROVIDER` | `groq` (padrão) · `openai` · `auto` |
-| `AI_VISION_MODEL` | Opcional — modelo com visão para escanear boletos (padrão Groq: `meta-llama/llama-4-scout-17b-16e-instruct`; OpenAI: `gpt-4o-mini`) |
+| `AI_PROVIDER` | `groq` (padrão) · `openai` · `proxy` · `auto` (proxy → Groq → OpenAI) |
+| `AI_BASE_URL` | Proxy compatível com OpenAI (LiteLLM, OpenRouter, Ollama…), ex.: `https://meu-proxy.com/v1` |
+| `AI_API_KEY` | Chave do proxy (enviada como `Authorization: Bearer`) |
+| `AI_MODEL_CHAT` | Modelo do chat, resumo e leitura de PDF (obrigatório no proxy) |
+| `AI_MODEL_FAST` | Modelo barato para categorizar (padrão: o do chat) |
+| `AI_MODEL_VISION` | Modelo com visão para escanear boletos (padrão: `AI_MODEL_FAST`) |
+| `AI_STRUCTURED_OUTPUTS` | `true` se o proxy suporta `json_schema` (senão usa JSON mode) |
+| `AI_TEMPERATURE` | `off` para nunca enviar temperature (Claude já é detectado pelo nome) |
 
 O chat usa tools (dados reais do workspace). Groq é rápido e gratuito, mas multi-turno + tools pode falhar às vezes; OpenAI/Gemini tendem a ser mais estáveis.
 

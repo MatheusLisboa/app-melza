@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getCurrentMember } from "@/lib/supabase/workspace";
 import { clientIp, rateLimitShared } from "@/lib/security/rate-limit";
 import { isRetryableAiError, mapAiProviderError } from "@/lib/ai/errors";
-import { getAiLanguageModel } from "@/lib/ai/provider";
+import { getAiLanguageModel, samplingFor } from "@/lib/ai/provider";
 import {
   buildChatTools,
   lastUserText,
@@ -105,6 +105,7 @@ export async function POST(request: Request) {
 
   const model = ai.model;
   const provider = ai.provider;
+  const sampling = { supportsTemperature: ai.supportsTemperature };
 
   const supabase = await createClient();
   const {
@@ -140,14 +141,21 @@ export async function POST(request: Request) {
   const allTools = buildChatTools({ supabase, member, workspaceId });
   const userText = lastUserText(messages);
   const today = todayISO();
-  const flatMessages = flattenMessagesForGroq(messages);
+  // Groq falha em multi-turno + tools: achata. Demais provedores usam o histórico real.
+  const flatMessages =
+    provider === "groq"
+      ? flattenMessagesForGroq(messages)
+      : messages
+          .filter((m) => (m.role === "user" || m.role === "assistant") && typeof m.content === "string" && m.content.trim())
+          .slice(-20)
+          .map((m) => ({ role: m.role as "user" | "assistant", content: m.content }));
 
   async function run(mode: "auto" | "core" | "minimal") {
     const tools = pickChatTools(allTools, userText, mode);
     return generateText({
       model,
       maxRetries: 0,
-      temperature: 0.2,
+      ...samplingFor(sampling, 0.2),
       system: systemPrompt({
         today,
         compact: mode === "minimal",
@@ -176,7 +184,7 @@ export async function POST(request: Request) {
         const fallback = await generateText({
           model,
           maxRetries: 0,
-          temperature: 0.3,
+          ...samplingFor(sampling, 0.3),
           system: `Você é o assistente do Melza. Em português.
 Não invente saldos nem valores. Explique que a consulta automática falhou e peça para tentar de novo com pergunta curta (ex.: "saldo das contas", "fatura do Nubank", "listar cartões").`,
           messages: flatMessages,

@@ -3,7 +3,7 @@ import { generateText, Output } from "ai";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { rateLimitShared } from "@/lib/security/rate-limit";
-import { getAiLanguageModel } from "@/lib/ai/provider";
+import { getAiLanguageModel, samplingFor } from "@/lib/ai/provider";
 import { mapAiProviderError } from "@/lib/ai/errors";
 
 export const maxDuration = 60;
@@ -68,7 +68,7 @@ export async function POST(request: Request) {
   try {
     const result = await generateText({
       model: ai.model,
-      temperature: 0,
+      ...samplingFor(ai, 0),
       maxRetries: 1,
       output: Output.object({ schema: resultSchema }),
       messages: [
