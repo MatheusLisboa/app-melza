@@ -7,16 +7,6 @@ import { ResponsiveSheet } from "@/components/design-system/responsive-sheet";
 import { Btn } from "@/components/design-system";
 import { MoneyInput } from "@/components/transactions/money-input";
 import { CardSelector } from "@/components/transactions/card-selector";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { createRecurringAction, updateRecurringAction } from "@/lib/actions/recurring";
 import { recurringSchema, type RecurringInput } from "@/lib/validations/recurring";
 import { CYCLE_LABEL } from "@/lib/finance/recurring";
@@ -26,6 +16,7 @@ import { haptic } from "@/lib/utils/haptics";
 import { cn } from "@/lib/utils";
 import type { Account, BillingCycle, Card, Category, RecurringKind, Subscription, WorkspaceMember } from "@/types";
 import { RECURRING_TEMPLATES, defaultIcon, type RecurringTemplate } from "./templates";
+import { Input, Label, Textarea, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/design-system/form";
 
 const CYCLES: BillingCycle[] = ["monthly", "bimonthly", "quarterly", "semiannual", "yearly", "weekly"];
 
@@ -199,7 +190,7 @@ export function RecurringFormSheet({
         <div className="space-y-5">
           {RECURRING_TEMPLATES.map((g) => (
             <div key={g.group}>
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+              <p className="mb-2 text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
                 {g.group}
               </p>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
@@ -211,11 +202,11 @@ export function RecurringFormSheet({
                     className="pressable flex flex-col items-center gap-1.5 rounded-xl border border-(--color-line) bg-card px-2 py-3 text-center hover:bg-(--color-chip)"
                   >
                     <span className="text-xl leading-none">{t.icon}</span>
-                    <span className="line-clamp-2 text-[12px] font-medium leading-tight text-(--color-text)">
+                    <span className="line-clamp-2 text-xs font-medium leading-tight text-(--color-text)">
                       {t.name}
                     </span>
                     {t.installments_total ? (
-                      <span className="text-[10px] text-(--color-text-2)">até {t.installments_total}x</span>
+                      <span className="text-micro text-(--color-text-2)">até {t.installments_total}x</span>
                     ) : null}
                   </button>
                 ))}
@@ -244,7 +235,7 @@ export function RecurringFormSheet({
                   }))
                 }
                 className={cn(
-                  "rounded-lg py-2 text-[13px] font-medium transition-colors",
+                  "rounded-lg py-2 text-footnote font-medium transition-colors",
                   form.kind === k
                     ? "bg-card text-(--color-text) shadow-xs"
                     : "text-(--color-text-2)"
@@ -294,7 +285,7 @@ export function RecurringFormSheet({
                   type="button"
                   onClick={() => set("amount_type", t)}
                   className={cn(
-                    "rounded-lg py-2 text-[13px] font-medium transition-colors",
+                    "rounded-lg py-2 text-footnote font-medium transition-colors",
                     form.amount_type === t
                       ? "bg-card text-(--color-text) shadow-xs"
                       : "text-(--color-text-2)"
@@ -358,7 +349,7 @@ export function RecurringFormSheet({
                     type="button"
                     onClick={() => set("installments_total", n)}
                     className={cn(
-                      "min-w-[44px] rounded-lg border px-3 py-2 text-[13px] font-medium",
+                      "min-w-[44px] rounded-lg border px-3 py-2 text-footnote font-medium",
                       form.installments_total === n
                         ? "border-(--color-text) bg-(--color-chip) text-(--color-text)"
                         : "border-(--color-line) text-(--color-text-2)"

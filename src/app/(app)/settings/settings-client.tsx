@@ -6,8 +6,6 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 import { toast } from "sonner";
 import { Btn } from "@/components/design-system";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Card,
   CardContent,
@@ -28,13 +26,7 @@ import { signOutAction } from "@/lib/actions/auth";
 import { clearPrivateClientData } from "@/lib/pwa/clear-private-data";
 import { deleteWorkspaceAction } from "@/lib/actions/workspace";
 import { useAppShell } from "@/components/shared/app-shell";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Input, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/design-system/form";
 
 const AVATAR_COLORS = [
   "#c0c0c0",

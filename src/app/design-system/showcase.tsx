@@ -23,11 +23,8 @@ import { BarChart } from "@/components/charts/bar-chart";
 import { Sparkline } from "@/components/charts/sparkline";
 import { ConfirmCard } from "@/components/chat/confirm-card";
 import { MarkdownLite } from "@/components/chat/markdown-lite";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { Input, Label, Textarea, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/design-system/form";
 
 const DONUT = [
   { key: "a", label: "Alimentação", value: 1240, color: "#3B82F6", emoji: "🍔" },
@@ -109,11 +106,11 @@ function Column({ dark }: { dark: boolean }) {
         <Section title="Campos">
           <InputField label="Descrição (InputField)" placeholder="Ex.: iFood" />
           <div className="space-y-1.5">
-            <Label>Nome (ui/input)</Label>
+            <Label>Nome (Input)</Label>
             <Input placeholder="Texto" />
           </div>
           <div className="space-y-1.5">
-            <Label>Categoria (ui/select)</Label>
+            <Label>Categoria (Select)</Label>
             <Select defaultValue="a">
               <SelectTrigger>
                 <SelectValue />
@@ -125,7 +122,7 @@ function Column({ dark }: { dark: boolean }) {
             </Select>
           </div>
           <div className="space-y-1.5">
-            <Label>Observações (ui/textarea)</Label>
+            <Label>Observações (Textarea)</Label>
             <Textarea placeholder="Opcional" />
           </div>
           <MoneyInput hero value={amount} onValueChange={setAmount} />
@@ -181,10 +178,10 @@ function Column({ dark }: { dark: boolean }) {
         </Section>
 
         <Section title="Chat">
-          <div className="ml-10 self-end rounded-3xl rounded-br-md bg-(--color-ink) px-4 py-2.5 text-[15px] text-white dark:bg-(--color-pearl) dark:text-(--color-ink)">
+          <div className="ml-10 self-end rounded-3xl rounded-br-md bg-(--color-ink) px-4 py-2.5 text-callout text-white dark:bg-(--color-pearl) dark:text-(--color-ink)">
             Paguei a luz, 187 reais
           </div>
-          <div className="text-[15px]">
+          <div className="text-callout">
             <MarkdownLite text={"Vou registrar o pagamento da **Energia**:\n- Valor: **R$ 187,43**\n- Conta: Nubank"} />
           </div>
           <ConfirmCard
@@ -198,6 +195,24 @@ function Column({ dark }: { dark: boolean }) {
             onConfirm={() => {}}
             onCancel={() => {}}
           />
+        </Section>
+
+        <Section title="Liquid Glass (moldura)">
+          <div className="relative h-44 overflow-hidden rounded-2xl border border-(--color-line) bg-card">
+            <div className="space-y-2 p-4">
+              {DONUT.map((d) => (
+                <div key={d.key} className="flex items-center gap-3">
+                  <span className="h-8 w-8 rounded-full" style={{ background: d.color }} />
+                  <span className="text-callout font-semibold">{d.label}</span>
+                </div>
+              ))}
+            </div>
+            <div className="glass glass-edge absolute inset-x-3 bottom-3 flex h-14 items-center justify-around rounded-4xl border text-footnote font-semibold">
+              <span>Início</span>
+              <span>Histórico</span>
+              <span>IA</span>
+            </div>
+          </div>
         </Section>
 
         <Section title="Estados">

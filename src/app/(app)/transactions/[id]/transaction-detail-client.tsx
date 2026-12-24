@@ -184,7 +184,7 @@ export function TransactionDetailClient({
 
         {(consumer || payer || cardOwner) && (
           <div className="mb-4 overflow-hidden rounded-xl border border-(--color-line) bg-card">
-            <p className="px-4 pb-3 pt-4 text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+            <p className="px-4 pb-3 pt-4 text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
               {isSettlement ? "Acerto" : "Atribuição"}
             </p>
             <Divider />
@@ -221,7 +221,7 @@ export function TransactionDetailClient({
                   <div className="flex items-center gap-3 px-4 py-3.5">
                     <Avatar member={row.m!} size={36} />
                     <div className="min-w-0 flex-1">
-                      <p className="text-[14px] font-medium text-(--color-text)">
+                      <p className="text-sm font-medium text-(--color-text)">
                         {row.m!.name}
                       </p>
                       <p className="mt-0.5 text-xs text-(--color-text-2)">

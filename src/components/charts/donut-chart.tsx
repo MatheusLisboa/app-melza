@@ -90,14 +90,14 @@ export function DonutChart({
           })}
         </svg>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-          <span className="truncate text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+          <span className="truncate text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
             {focused ? focused.label : centerLabel}
           </span>
-          <span className="font-money text-[17px] text-(--color-text)">
+          <span className="font-money text-headline text-(--color-text)">
             {formatCurrency(focused ? focused.value : total)}
           </span>
           {focused ? (
-            <span className="text-[11px] text-(--color-text-2)">
+            <span className="text-tiny text-(--color-text-2)">
               {Math.round((focused.value / total) * 100)}%
             </span>
           ) : null}
@@ -116,11 +116,11 @@ export function DonutChart({
               )}
             >
               <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: s.color }} />
-              <span className="min-w-0 flex-1 truncate text-[13px] text-(--color-text)">
+              <span className="min-w-0 flex-1 truncate text-footnote text-(--color-text)">
                 {"emoji" in s && s.emoji ? `${s.emoji} ` : ""}
                 {s.label}
               </span>
-              <span className="text-[12px] tabular-nums text-(--color-text-2)">
+              <span className="text-xs tabular-nums text-(--color-text-2)">
                 {Math.round((s.value / total) * 100)}%
               </span>
             </button>

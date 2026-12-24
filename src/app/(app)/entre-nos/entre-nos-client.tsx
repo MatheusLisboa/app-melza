@@ -287,10 +287,10 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
             <ChevronLeft size={18} strokeWidth={2} />
           </button>
           <div className="min-w-0 flex-1 px-2 text-center">
-            <p className="text-[14px] font-semibold capitalize text-(--color-text)">
+            <p className="text-sm font-semibold capitalize text-(--color-text)">
               {monthLabel}
             </p>
-            <p className="truncate text-[11px] text-(--color-text-2)">{cycleHint}</p>
+            <p className="truncate text-tiny text-(--color-text-2)">{cycleHint}</p>
           </div>
           <button
             type="button"
@@ -381,7 +381,7 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                     >
                       <Avatar member={toDsMember(m)} size={40} />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[14px] font-medium text-(--color-text)">
+                        <p className="truncate text-sm font-medium text-(--color-text)">
                           {m.display_name}
                         </p>
                         <p className="text-caption text-(--color-text-2)">
@@ -393,7 +393,7 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                         </p>
                       </div>
                       <span
-                        className={`shrink-0 font-mono text-[15px] font-semibold ${
+                        className={`shrink-0 font-mono text-callout font-semibold ${
                           owes
                             ? "text-(--color-expense)"
                             : receives
@@ -430,7 +430,7 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                         />
                       </div>
                     </div>
-                    <p className="text-[13px] font-medium text-(--color-text)">
+                    <p className="text-footnote font-medium text-(--color-text)">
                       {settlement.debtor!.member!.display_name}
                     </p>
                     <Badge
@@ -471,7 +471,7 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                         />
                       </div>
                     </div>
-                    <p className="text-[13px] font-medium text-(--color-text)">
+                    <p className="text-footnote font-medium text-(--color-text)">
                       {settlement.creditor!.member!.display_name}
                     </p>
                     <Badge
@@ -523,7 +523,7 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[14px] font-medium text-(--color-text)">
+                        <p className="truncate text-sm font-medium text-(--color-text)">
                           {card.cardName}
                         </p>
                         <p className="mt-0.5 text-caption text-(--color-text-2)">
@@ -535,7 +535,7 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                         </p>
                       </div>
                       <span
-                        className={`shrink-0 font-mono text-[14px] font-medium ${
+                        className={`shrink-0 font-mono text-sm font-medium ${
                           card.netAmount >= 1
                             ? "text-(--color-expense)"
                             : "text-(--color-text-2)"
@@ -557,10 +557,10 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
               className="flex w-full items-center justify-between rounded-xl border border-(--color-line) bg-card px-4 py-3.5 text-left"
             >
               <div>
-                <p className="text-[14px] font-medium text-(--color-text)">
+                <p className="text-sm font-medium text-(--color-text)">
                   Ver lançamentos
                 </p>
-                <p className="mt-0.5 text-[12px] text-(--color-text-2)">
+                <p className="mt-0.5 text-xs text-(--color-text-2)">
                   {settlement.debtTxs.length} lançamento
                   {settlement.debtTxs.length === 1 ? "" : "s"}
                   {cardPurchases.length > 0
@@ -580,7 +580,7 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
 
             {showDebtDetail && settlement.debtTxs.length > 0 && (
               <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">
-                <p className="px-4 pb-2 pt-4 text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+                <p className="px-4 pb-2 pt-4 text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
                   Lançamentos de {monthLabel}
                 </p>
                 <Divider />
@@ -601,41 +601,41 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                             : (item.categoryIcon ?? "💸")}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[14px] font-medium text-(--color-text)">
+                          <p className="truncate text-sm font-medium text-(--color-text)">
                             {item.isSettlement
                               ? "Acerto registrado"
                               : item.title}
                           </p>
                           <div className="mt-0.5 flex flex-col gap-0.5">
                             {item.isSettlement ? (
-                              <span className="text-[11px] text-(--color-text-2)">
+                              <span className="text-tiny text-(--color-text-2)">
                                 {item.payerName} pagou {item.consumerName}
                               </span>
                             ) : item.isSplit ? (
                               <>
-                                <span className="text-[11px] font-medium text-(--color-text)">
+                                <span className="text-tiny font-medium text-(--color-text)">
                                   Dividido · total{" "}
                                   {formatCurrency(item.grossAmount)}
                                 </span>
-                                <span className="text-[11px] text-(--color-text-2)">
+                                <span className="text-tiny text-(--color-text-2)">
                                   {item.consumerName} deve{" "}
                                   {formatCurrency(item.consumerShareAmount)}
                                 </span>
                               </>
                             ) : (
-                              <span className="text-[11px] text-(--color-text-2)">
+                              <span className="text-tiny text-(--color-text-2)">
                                 {item.consumerName} consumiu · {item.payerName}{" "}
                                 pagou
                               </span>
                             )}
                             <div className="flex flex-wrap items-center gap-x-1.5">
                               {item.cardName ? (
-                                <span className="inline-flex items-center gap-1 text-[11px] text-(--color-text-2)">
+                                <span className="inline-flex items-center gap-1 text-tiny text-(--color-text-2)">
                                   <CreditCard size={10} strokeWidth={2} />
                                   {item.cardName}
                                 </span>
                               ) : null}
-                              <span className="text-[11px] text-(--color-text-3)">
+                              <span className="text-tiny text-(--color-text-3)">
                                 {item.cardName ? "· " : ""}
                                 {formatDate(item.date)}
                               </span>
@@ -644,7 +644,7 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                         </div>
                         <div className="flex shrink-0 flex-col items-end gap-0.5">
                           <span
-                            className={`font-mono text-[14px] font-medium ${
+                            className={`font-mono text-sm font-medium ${
                               item.isSettlement || !towardCreditor
                                 ? "text-(--color-income)"
                                 : "text-(--color-expense)"
@@ -654,7 +654,7 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                             {formatCurrency(item.amount)}
                           </span>
                           {item.isSplit ? (
-                            <span className="text-[10px] text-(--color-text-2)">
+                            <span className="text-micro text-(--color-text-2)">
                               dívida
                             </span>
                           ) : (
@@ -670,26 +670,26 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
 
             {hasDebt && (
               <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">
-                <p className="px-4 pb-3 pt-4 text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+                <p className="px-4 pb-3 pt-4 text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
                   Resumo do período
                 </p>
                 <Divider />
                 <div className="flex items-center justify-between px-4 py-3.5">
-                  <p className="text-[13px] text-(--color-text-2)">
+                  <p className="text-footnote text-(--color-text-2)">
                     {settlement.creditor!.member!.display_name} pagou por{" "}
                     {settlement.debtor!.member!.display_name}
                   </p>
-                  <span className="font-mono text-[14px] font-medium text-(--color-expense)">
+                  <span className="font-mono text-sm font-medium text-(--color-expense)">
                     {formatCurrency(settlement.bPaidForA)}
                   </span>
                 </div>
                 <Divider />
                 <div className="flex items-center justify-between px-4 py-3.5">
-                  <p className="text-[13px] text-(--color-text-2)">
+                  <p className="text-footnote text-(--color-text-2)">
                     {settlement.debtor!.member!.display_name} pagou por{" "}
                     {settlement.creditor!.member!.display_name}
                   </p>
-                  <span className="font-mono text-[14px] font-medium text-(--color-income)">
+                  <span className="font-mono text-sm font-medium text-(--color-income)">
                     {formatCurrency(settlement.aPaidForB)}
                   </span>
                 </div>
@@ -697,18 +697,18 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                   <>
                     <Divider />
                     <div className="flex items-center justify-between px-4 py-3.5">
-                      <p className="text-[13px] text-(--color-text-2)">Já acertado</p>
-                      <span className="font-mono text-[14px] font-medium text-(--color-income)">
+                      <p className="text-footnote text-(--color-text-2)">Já acertado</p>
+                      <span className="font-mono text-sm font-medium text-(--color-income)">
                         −{formatCurrency(settlement.settledAmount)}
                       </span>
                     </div>
                   </>
                 ) : null}
                 <div className="flex items-center justify-between border-t border-(--color-line) px-4 py-3.5">
-                  <p className="text-[13px] font-medium text-(--color-text)">
+                  <p className="text-footnote font-medium text-(--color-text)">
                     Quanto falta acertar
                   </p>
-                  <span className="font-mono text-[15px] font-medium text-(--color-expense)">
+                  <span className="font-mono text-callout font-medium text-(--color-expense)">
                     {formatCurrency(settlement.netAmount)}
                   </span>
                 </div>
@@ -743,7 +743,7 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
             )}
 
             {cardFilterValue !== "all" && hasDebt && (
-              <p className="text-center text-[12px] text-(--color-text-2)">
+              <p className="text-center text-xs text-(--color-text-2)">
                 Para registrar acerto, volte ao filtro{" "}
                 <button
                   type="button"
@@ -793,7 +793,7 @@ function FilterChip({
     <button
       type="button"
       onClick={onClick}
-      className={`touch-target inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2.5 text-[13px] font-medium transition-all ${
+      className={`touch-target inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2.5 text-footnote font-medium transition-all ${
         active
           ? "border-(--color-ink) bg-(--color-ink) text-white shadow-card dark:border-(--color-pearl) dark:bg-(--color-pearl) dark:text-(--color-ink)"
           : "border-(--color-line) bg-card text-(--color-text-2) hover:bg-(--color-chip) active:bg-(--color-chip)"

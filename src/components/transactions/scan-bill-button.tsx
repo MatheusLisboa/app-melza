@@ -89,7 +89,7 @@ export function ScanBillButton({
         onClick={() => inputRef.current?.click()}
         disabled={loading}
         className={cn(
-          "pressable inline-flex h-9 items-center gap-1.5 rounded-full border border-(--color-line) bg-card px-3 text-[13px] font-medium text-(--color-text) disabled:opacity-60",
+          "pressable inline-flex h-9 items-center gap-1.5 rounded-full border border-(--color-line) bg-card px-3 text-footnote font-medium text-(--color-text) disabled:opacity-60",
           className
         )}
         aria-label="Escanear boleto, conta ou nota fiscal"

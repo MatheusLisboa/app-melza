@@ -27,18 +27,10 @@ import {
   toISODate,
 } from "@/lib/utils/format";
 import { workspaceAccent } from "@/lib/utils/workspace";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { collapseInstallmentPurchases } from "@/lib/finance/collapse-installments";
 import { cn } from "@/lib/utils";
 import { fetchAllRowsResult } from "@/lib/supabase/fetch-all";
+import { Input, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/design-system/form";
 
 const TransactionFormDialog = dynamic(
   () =>
@@ -241,7 +233,7 @@ export function TransactionsPageClient({ member }: { member: WorkspaceMember }) 
                 type="button"
                 onClick={() => setFilter(tab.id)}
                 className={cn(
-                  "rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all",
+                  "rounded-full px-3.5 py-1.5 text-footnote font-medium transition-all",
                   !active && "bg-(--color-chip) text-(--color-text-2)"
                 )}
                 style={

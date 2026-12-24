@@ -42,17 +42,17 @@ export function BarChart({
     <div className={cn("space-y-3", className)}>
       <div className="flex min-h-[38px] items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+          <p className="text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
             {focused?.label ?? "—"}
           </p>
-          <p className="font-money text-[17px] text-(--color-text)">
+          <p className="font-money text-headline text-(--color-text)">
             {formatCurrency(focused?.value ?? 0)}
           </p>
         </div>
         {hasSeries2 && focused ? (
           <div className="text-right">
-            <p className="text-[11px] text-(--color-text-2)">{series2Label}</p>
-            <p className="font-money text-[14px] text-(--color-income)">
+            <p className="text-tiny text-(--color-text-2)">{series2Label}</p>
+            <p className="font-money text-sm text-(--color-income)">
               {formatCurrency(focused.value2 ?? 0)}
             </p>
           </div>
@@ -96,7 +96,7 @@ export function BarChart({
                 </div>
                 <span
                   className={cn(
-                    "text-[10px] capitalize",
+                    "text-micro capitalize",
                     isActive ? "font-semibold text-(--color-text)" : "text-(--color-text-2)"
                   )}
                 >

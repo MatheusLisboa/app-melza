@@ -168,10 +168,10 @@ export function TransactionDetailSheet({
                 <p
                   className={
                     isIncome
-                      ? "font-mono text-[28px] font-extrabold text-(--color-income)"
+                      ? "font-mono text-display font-extrabold text-(--color-income)"
                       : isExpense
-                        ? "font-mono text-[28px] font-extrabold text-(--color-expense)"
-                        : "font-mono text-[28px] font-extrabold text-(--color-text)"
+                        ? "font-mono text-display font-extrabold text-(--color-expense)"
+                        : "font-mono text-display font-extrabold text-(--color-text)"
                   }
                 >
                   {isIncome ? "+" : isExpense ? "−" : ""}
@@ -181,7 +181,7 @@ export function TransactionDetailSheet({
 
               {(consumer || payer || cardOwner) && (
                 <div className="mb-4 overflow-hidden rounded-xl border border-(--color-line) bg-card">
-                  <p className="px-4 pb-2 pt-3 text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+                  <p className="px-4 pb-2 pt-3 text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
                     Atribuição
                   </p>
                   <Divider />
@@ -213,7 +213,7 @@ export function TransactionDetailSheet({
                               {row.desc}
                             </p>
                           </div>
-                          <span className="rounded-full bg-(--color-chip) px-2 py-0.5 text-[10px] font-semibold text-(--color-text-2)">
+                          <span className="rounded-full bg-(--color-chip) px-2 py-0.5 text-micro font-semibold text-(--color-text-2)">
                             {row.label}
                           </span>
                         </div>

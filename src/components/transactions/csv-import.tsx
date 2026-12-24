@@ -9,17 +9,9 @@ import { encodePaymentMethod } from "@/lib/utils/payment-method";
 import { invalidateFinanceQueries } from "@/lib/finance/invalidate";
 import { toast } from "sonner";
 import { Btn } from "@/components/design-system";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Card as UiCard, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Upload } from "lucide-react";
+import { Input, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/design-system/form";
 
 export function CsvImportCard({
   member,

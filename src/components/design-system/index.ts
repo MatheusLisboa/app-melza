@@ -12,8 +12,21 @@ export { WorkspaceAvatar } from "./workspace-avatar";
 export { Badge } from "./badge";
 export { Btn } from "./btn";
 export { Divider } from "./divider";
-export { StatusBar } from "./status-bar";
 export { BottomNav } from "./bottom-nav";
 export { EmptyState } from "./empty-state";
 export type { DsMember, DsWorkspaceVisual } from "./types";
 export { toDsMember } from "./types";
+export {
+  Input,
+  Textarea,
+  Label,
+  Field,
+  Select,
+  SelectGroup,
+  SelectValue,
+  SelectTrigger,
+  SelectContent,
+  SelectLabel,
+  SelectItem,
+  SelectSeparator,
+} from "./form";

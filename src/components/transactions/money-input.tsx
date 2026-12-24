@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import {
   centsDigitsToNumber,
@@ -10,6 +9,7 @@ import {
   formatCents,
   toCents,
 } from "@/lib/utils/format";
+import { Input } from "@/components/design-system/form";
 
 interface MoneyInputProps
   extends Omit<
@@ -79,7 +79,7 @@ export function MoneyInput({
         placeholder={props.placeholder ?? "0,00"}
         className={cn(
           "pl-10 font-money tabular-nums",
-          hero && "h-16 rounded-2xl pl-14 text-[30px] md:text-[30px]",
+          hero && "h-16 rounded-2xl pl-14 text-display-lg md:text-display-lg",
           className
         )}
         value={display}

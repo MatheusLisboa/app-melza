@@ -56,7 +56,7 @@ export function MonthOutlook({ member }: { member: WorkspaceMember }) {
         {hasAccounts ? (
           <Link href="/calendar" className="block px-4 pb-3 pt-4">
             <div className="flex items-center justify-between gap-3">
-              <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+              <p className="text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
                 Previsão para o fim do mês
               </p>
               <ChevronRight className="h-4 w-4 text-(--color-text-3)" />
@@ -69,14 +69,14 @@ export function MonthOutlook({ member }: { member: WorkspaceMember }) {
               )}
               <span
                 className={cn(
-                  "font-money text-[24px] leading-tight",
+                  "font-money text-2xl leading-tight",
                   positive ? "text-(--color-text)" : "text-(--color-expense)"
                 )}
               >
                 {formatCurrency(projection.projectedBalance)}
               </span>
             </div>
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12px] text-(--color-text-2)">
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-(--color-text-2)">
               <span>Hoje {formatCurrency(projection.startBalance)}</span>
               {projection.expectedIn > 0 ? (
                 <span className="text-(--color-income)">+ {formatCurrency(projection.expectedIn)}</span>
@@ -86,7 +86,7 @@ export function MonthOutlook({ member }: { member: WorkspaceMember }) {
               ) : null}
             </div>
             {dipsNegative ? (
-              <p className="mt-2 rounded-lg bg-(--color-expense)/10 px-2.5 py-1.5 text-[12px] font-medium text-(--color-expense)">
+              <p className="mt-2 rounded-lg bg-(--color-expense)/10 px-2.5 py-1.5 text-xs font-medium text-(--color-expense)">
                 Saldo fica negativo em {projection.lowestDate!.slice(8, 10)}/{projection.lowestDate!.slice(5, 7)} (
                 {formatCurrency(projection.lowestBalance)}) — antes de a receita entrar.
               </p>
@@ -96,19 +96,19 @@ export function MonthOutlook({ member }: { member: WorkspaceMember }) {
 
         <div className={cn(hasAccounts && "border-t border-(--color-line)")}>
           <div className="flex items-center justify-between px-4 pb-1 pt-3">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+            <p className="text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
               Contas a pagar
             </p>
-            <Link href="/subscriptions" className="text-[12px] font-medium text-(--color-text-2) hover:text-(--color-text)">
+            <Link href="/subscriptions" className="text-xs font-medium text-(--color-text-2) hover:text-(--color-text)">
               {noRecurring ? "Cadastrar" : "Ver todas"}
             </Link>
           </div>
           {noRecurring ? (
-            <Link href="/subscriptions" className="block px-4 pb-4 pt-1 text-[13px] text-(--color-text-2)">
+            <Link href="/subscriptions" className="block px-4 pb-4 pt-1 text-footnote text-(--color-text-2)">
               Cadastre energia, água, IPVA e salário para ver a previsão do mês.
             </Link>
           ) : upcoming.length === 0 ? (
-            <p className="px-4 pb-4 pt-1 text-[13px] text-(--color-text-2)">
+            <p className="px-4 pb-4 pt-1 text-footnote text-(--color-text-2)">
               Tudo pago até o fim do mês. 🎉
             </p>
           ) : (
@@ -124,16 +124,16 @@ export function MonthOutlook({ member }: { member: WorkspaceMember }) {
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-(--color-chip) text-base">
                         {o.recurring.icon ?? "🧾"}
                       </span>
-                      <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-(--color-text)">
+                      <span className="min-w-0 flex-1 truncate text-sm font-medium text-(--color-text)">
                         {o.name}
                         {o.installmentsTotal > 1 ? (
-                          <span className="ml-1 text-[12px] font-normal text-(--color-text-2)">
+                          <span className="ml-1 text-xs font-normal text-(--color-text-2)">
                             {o.installment}/{o.installmentsTotal}
                           </span>
                         ) : null}
                       </span>
-                      <span className={cn("text-[12px]", due.tone)}>{due.text}</span>
-                      <span className="w-[88px] text-right font-money text-[13px] text-(--color-text)">
+                      <span className={cn("text-xs", due.tone)}>{due.text}</span>
+                      <span className="w-[88px] text-right font-money text-footnote text-(--color-text)">
                         {o.recurring.amount_type === "estimated" ? "~" : ""}
                         {formatCurrency(o.amount)}
                       </span>

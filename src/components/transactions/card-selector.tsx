@@ -1,17 +1,9 @@
 "use client";
 
 import type { Account, AccountType, Card } from "@/types";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { encodePaymentMethod } from "@/lib/utils/payment-method";
 import { cn } from "@/lib/utils";
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/design-system/form";
 
 export { encodePaymentMethod, parsePaymentMethod } from "@/lib/utils/payment-method";
 

@@ -82,7 +82,7 @@ export function SignupForm() {
             <BrandMark size="md" />
             <div>
               <h2
-                className="text-[26px] font-semibold tracking-tight text-foreground"
+                className="text-display font-semibold tracking-tight text-foreground"
                 style={{ letterSpacing: "-0.025em" }}
               >
                 Bem-vindo ao Melza

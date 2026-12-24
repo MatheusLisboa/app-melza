@@ -8,8 +8,6 @@ import { accountSchema, type AccountInput } from "@/lib/validations/card";
 import type { Account, WorkspaceMember } from "@/types";
 import { Btn } from "@/components/design-system";
 import { MoneyInput } from "@/components/transactions/money-input";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   AdaptiveDialog as Dialog,
   AdaptiveDialogContent as DialogContent,
@@ -17,15 +15,9 @@ import {
   AdaptiveDialogTitle as DialogTitle,
   AdaptiveDialogTrigger as DialogTrigger,
 } from "@/components/design-system/adaptive-dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { Banknote, Landmark, PiggyBank, Plus, TrendingUp } from "lucide-react";
+import { Input, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/design-system/form";
 
 const TYPES: {
   value: AccountInput["account_type"];
@@ -40,7 +32,7 @@ const TYPES: {
 
 function FieldLabel({ children }: { children: React.ReactNode }) {
   return (
-    <Label className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground/80">
+    <Label className="text-tiny font-medium uppercase tracking-wide text-muted-foreground/80">
       {children}
     </Label>
   );
@@ -130,7 +122,7 @@ export function AccountFormDialog({
       </DialogTrigger>
       <DialogContent className="max-h-[92vh] gap-0 overflow-hidden border-border/60 bg-card p-0 sm:max-w-md sm:rounded-2xl">
         <DialogHeader className="border-b border-border/50 px-5 pb-4 pt-5 text-left">
-          <DialogTitle className="text-[17px] font-semibold tracking-tight">
+          <DialogTitle className="text-headline font-semibold tracking-tight">
             {isEdit ? "Editar conta" : "Nova conta"}
           </DialogTitle>
           <p className="text-sm text-muted-foreground">
@@ -167,7 +159,7 @@ export function AccountFormDialog({
                   type="button"
                   onClick={() => form.setValue("account_type", value)}
                   className={cn(
-                    "flex flex-col items-center gap-1 rounded-xl border px-1 py-2.5 text-[11px] font-medium transition-all active:scale-[0.97]",
+                    "flex flex-col items-center gap-1 rounded-xl border px-1 py-2.5 text-tiny font-medium transition-all active:scale-[0.97]",
                     accountType === value
                       ? "border-primary/40 bg-primary text-primary-foreground"
                       : "border-border/70 bg-muted/30 text-muted-foreground hover:bg-muted/55"
@@ -187,7 +179,7 @@ export function AccountFormDialog({
               onValueChange={(v) => form.setValue("current_balance", v)}
               className="mt-2 h-14 rounded-xl border-0 bg-transparent pl-11 text-2xl font-semibold tracking-tight shadow-none focus-visible:ring-0"
             />
-            <p className="mt-1 text-[11px] text-muted-foreground">
+            <p className="mt-1 text-tiny text-muted-foreground">
               Valor disponível nesta conta agora
             </p>
           </div>
@@ -245,14 +237,14 @@ export function AccountFormDialog({
                   type="button"
                   onClick={() => form.setValue("is_shared", true)}
                   className={cn(
-                    "rounded-xl border px-3 py-2.5 text-left text-[13px] transition-colors",
+                    "rounded-xl border px-3 py-2.5 text-left text-footnote transition-colors",
                     form.watch("is_shared") !== false
                       ? "border-(--color-ink) bg-(--color-ink) text-white dark:border-(--color-pearl) dark:bg-(--color-pearl) dark:text-(--color-ink)"
                       : "border-(--color-fog) bg-card text-(--color-text)"
                   )}
                 >
                   <span className="block font-medium">Compartilhada</span>
-                  <span className="mt-0.5 block text-[11px] opacity-70">
+                  <span className="mt-0.5 block text-tiny opacity-70">
                     Do workspace
                   </span>
                 </button>
@@ -260,14 +252,14 @@ export function AccountFormDialog({
                   type="button"
                   onClick={() => form.setValue("is_shared", false)}
                   className={cn(
-                    "rounded-xl border px-3 py-2.5 text-left text-[13px] transition-colors",
+                    "rounded-xl border px-3 py-2.5 text-left text-footnote transition-colors",
                     form.watch("is_shared") === false
                       ? "border-(--color-ink) bg-(--color-ink) text-white dark:border-(--color-pearl) dark:bg-(--color-pearl) dark:text-(--color-ink)"
                       : "border-(--color-fog) bg-card text-(--color-text)"
                   )}
                 >
                   <span className="block font-medium">Pessoal</span>
-                  <span className="mt-0.5 block text-[11px] opacity-70">
+                  <span className="mt-0.5 block text-tiny opacity-70">
                     Só do dono
                   </span>
                 </button>

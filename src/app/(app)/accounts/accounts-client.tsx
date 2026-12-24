@@ -93,10 +93,10 @@ export function AccountsPageClient({ member }: { member: WorkspaceMember }) {
       <div className="page-pad mt-6 space-y-5 md:px-6">
         {active.length > 0 && (
           <div className="rounded-2xl border border-(--color-line) bg-card p-4 shadow-card dark:shadow-card-dark">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+            <p className="text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
               Total nas contas
             </p>
-            <p className="mt-1 font-mono text-[22px] font-semibold text-(--color-text)">
+            <p className="mt-1 font-mono text-heading font-semibold text-(--color-text)">
               {formatCurrency(totalBalance)}
             </p>
           </div>
@@ -131,16 +131,16 @@ export function AccountsPageClient({ member }: { member: WorkspaceMember }) {
                   <div
                     className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
                     style={{
-                      backgroundColor: `${account.color ?? "#111111"}22`,
+                      backgroundColor: `color-mix(in srgb, ${account.color ?? "var(--color-text)"} 13%, transparent)`,
                     }}
                   >
                     <Wallet
                       size={18}
-                      style={{ color: account.color ?? "#111111" }}
+                      style={{ color: account.color ?? "var(--color-text)" }}
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[14px] font-semibold text-(--color-text)">
+                    <p className="truncate text-sm font-semibold text-(--color-text)">
                       {account.name}
                     </p>
                     <p className="mt-0.5 text-xs text-(--color-text-2)">
@@ -151,10 +151,10 @@ export function AccountsPageClient({ member }: { member: WorkspaceMember }) {
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="font-mono text-[14px] font-semibold text-(--color-text)">
+                    <p className="font-mono text-sm font-semibold text-(--color-text)">
                       {formatCurrency(Number(account.current_balance ?? 0))}
                     </p>
-                    <p className="text-[10px] text-(--color-text-2)">saldo</p>
+                    <p className="text-micro text-(--color-text-2)">saldo</p>
                   </div>
                   <AccountFormDialog
                     members={members}
@@ -185,7 +185,7 @@ export function AccountsPageClient({ member }: { member: WorkspaceMember }) {
                   />
                   <button
                     type="button"
-                    className="shrink-0 text-[11px] text-(--color-expense)/80"
+                    className="shrink-0 text-tiny text-(--color-expense)/80"
                     onClick={() => {
                       accountMutations.deactivate.mutate(account.id, {
                         onSuccess: () => toast.success("Conta desativada"),

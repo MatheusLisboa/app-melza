@@ -519,8 +519,8 @@ Refatora componentes de feature para usar design-system + shared primitivos.
 
 ---
 
-### **Fase 3: Design Tokens + Tailwind Sync** (2–3 dias)
-Garante que Tailwind config é fonte de verdade para design tokens.
+### **Fase 3: Design Tokens + Tailwind Sync** — ✅ feito em 2026-12-24 (Tailwind 4: tokens em `@theme` no `globals.css`; ver `docs/design-system.md`)
+Garante que o tema do Tailwind é fonte de verdade para design tokens.
 
 **3.1 CSS Variables → Tailwind**
 - [ ] Adicionar novo alias em `tailwind.config.ts`:
@@ -602,7 +602,7 @@ import { formatCurrency } from "@/lib/utils/format";
 // ❌ EVITAR (legado)
 import { Button } from "@/components/ui/button";        // Use Btn
 import { Badge } from "@/components/ui/badge";          // Use Badge
-import { Input } from "@/components/ui/input";          // Use InputField
+import { Input } from "@/components/ui/input";          // Removido: use InputField ou design-system/form
 ```
 
 **Tokens em código:**

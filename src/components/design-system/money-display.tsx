@@ -6,8 +6,8 @@ type MoneySize = "sm" | "md" | "xl" | "2xl";
 const SIZE: Record<MoneySize, string> = {
   sm: "text-sm",
   md: "text-lg",
-  xl: "text-[28px]",
-  "2xl": "text-[32px]",
+  xl: "text-display",
+  "2xl": "text-display-lg",
 };
 
 /**

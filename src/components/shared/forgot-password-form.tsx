@@ -48,7 +48,7 @@ export function ForgotPasswordForm() {
           <>
             <div>
               <h2
-                className="text-[26px] font-medium tracking-tight text-foreground"
+                className="text-display font-medium tracking-tight text-foreground"
                 style={{ letterSpacing: "-0.025em" }}
               >
                 Recuperar senha
@@ -73,7 +73,7 @@ export function ForgotPasswordForm() {
                 <Button
                   type="submit"
                   size="lg"
-                  className="h-[52px] w-full text-[15px]"
+                  className="h-[52px] w-full text-callout"
                   disabled={loading}
                 >
                   {loading ? "Enviando…" : "Enviar link"}

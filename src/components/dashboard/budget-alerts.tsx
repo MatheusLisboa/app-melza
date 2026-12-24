@@ -36,8 +36,8 @@ export function BudgetAlerts({
   return (
     <div className="mt-6 px-5 md:px-6">
       <div className="mb-2 flex items-center justify-between">
-        <p className="text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">Orçamentos</p>
-        <Link href="/budgets" className="text-[13px] font-medium text-(--color-text-2) hover:text-(--color-text)">
+        <p className="text-footnote font-medium uppercase tracking-wider text-(--color-text-2)">Orçamentos</p>
+        <Link href="/budgets" className="text-footnote font-medium text-(--color-text-2) hover:text-(--color-text)">
           Ver todos
         </Link>
       </div>
@@ -50,10 +50,10 @@ export function BudgetAlerts({
           >
             <div className="flex items-center gap-2.5">
               <span className="text-base">{c.icon}</span>
-              <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-(--color-text)">{c.name}</span>
+              <span className="min-w-0 flex-1 truncate text-sm font-medium text-(--color-text)">{c.name}</span>
               <span
                 className={cn(
-                  "text-[12px] font-semibold",
+                  "text-xs font-semibold",
                   st.level === "over" ? "text-(--color-expense)" : "text-(--color-warning)"
                 )}
               >
@@ -69,7 +69,7 @@ export function BudgetAlerts({
                 style={{ width: `${Math.min(100, st.pct)}%` }}
               />
             </div>
-            <p className="mt-1.5 text-[12px] text-(--color-text-2)">
+            <p className="mt-1.5 text-xs text-(--color-text-2)">
               {formatCurrency(s)} de {formatCurrency(Number(c.monthly_budget))}
               {st.remaining < 0
                 ? ` · estourou ${formatCurrency(-st.remaining)}`

@@ -9,8 +9,6 @@ import { useAccounts } from "@/lib/hooks/use-finance";
 import { formatCurrency, toISODate } from "@/lib/utils/format";
 import { MoneyInput } from "@/components/transactions/money-input";
 import { Btn } from "@/components/design-system";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Drawer,
   DrawerContent,
@@ -19,15 +17,9 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import type { WorkspaceMember } from "@/types";
+import { Input, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/design-system/form";
 
 export function SettleEntreNosDialog({
   open,
@@ -158,14 +150,14 @@ export function SettleEntreNosDialog({
 
         <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
           <div className="rounded-2xl border border-(--color-line) bg-(--color-chip) px-4 py-4">
-            <p className="text-[11px] font-medium uppercase tracking-wide text-(--color-text-2)">
+            <p className="text-tiny font-medium uppercase tracking-wide text-(--color-text-2)">
               Saldo a quitar
             </p>
-            <p className="mt-1 font-mono text-[28px] font-extrabold leading-none tracking-tight text-(--color-text) sm:text-[32px]">
+            <p className="mt-1 font-mono text-display font-extrabold leading-none tracking-tight text-(--color-text) sm:text-display-lg">
               {formatCurrency(remaining)}
             </p>
             {alreadySettled > 0 ? (
-              <p className="mt-3 text-[12px] text-(--color-text-2)">
+              <p className="mt-3 text-xs text-(--color-text-2)">
                 Já acertado antes: {formatCurrency(alreadySettled)}
               </p>
             ) : null}
@@ -182,8 +174,8 @@ export function SettleEntreNosDialog({
                   : "border-(--color-line) bg-card text-(--color-text) active:bg-(--color-chip)"
               )}
             >
-              <span className="block text-[11px] opacity-70">Quitar tudo</span>
-              <span className="mt-0.5 block font-mono text-[13px] font-semibold">
+              <span className="block text-tiny opacity-70">Quitar tudo</span>
+              <span className="mt-0.5 block font-mono text-footnote font-semibold">
                 {formatCurrency(fullTarget)}
               </span>
             </button>
@@ -197,15 +189,15 @@ export function SettleEntreNosDialog({
                   : "border-(--color-line) bg-card text-(--color-text) active:bg-(--color-chip)"
               )}
             >
-              <span className="block text-[11px] opacity-70">Metade</span>
-              <span className="mt-0.5 block font-mono text-[13px] font-semibold">
+              <span className="block text-tiny opacity-70">Metade</span>
+              <span className="mt-0.5 block font-mono text-footnote font-semibold">
                 {formatCurrency(halfTarget)}
               </span>
             </button>
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-[12px] font-medium text-(--color-text-2)">
+            <Label className="text-xs font-medium text-(--color-text-2)">
               Valor do acerto (parcial ok)
             </Label>
             <MoneyInput
@@ -216,7 +208,7 @@ export function SettleEntreNosDialog({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-[12px] font-medium text-(--color-text-2)">
+            <Label className="text-xs font-medium text-(--color-text-2)">
               Conta de saída (PIX / transferência)
             </Label>
             <Select value={accountId} onValueChange={setAccountId}>
@@ -242,7 +234,7 @@ export function SettleEntreNosDialog({
           </div>
 
           <div className="space-y-1.5">
-            <Label className="text-[12px] font-medium text-(--color-text-2)">
+            <Label className="text-xs font-medium text-(--color-text-2)">
               Data do pagamento
             </Label>
             <Input
@@ -254,7 +246,7 @@ export function SettleEntreNosDialog({
           </div>
 
           <div className="space-y-1.5 pb-1">
-            <Label className="text-[12px] font-medium text-(--color-text-2)">
+            <Label className="text-xs font-medium text-(--color-text-2)">
               Observação
               <span className="font-normal text-(--color-text-3)">
                 {" "}

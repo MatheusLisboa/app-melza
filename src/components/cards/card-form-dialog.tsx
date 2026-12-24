@@ -12,8 +12,6 @@ import {
   DayOfMonthInput,
   DigitMaskInput,
 } from "@/components/shared/masked-input";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   AdaptiveDialog as Dialog,
   AdaptiveDialogContent as DialogContent,
@@ -21,19 +19,13 @@ import {
   AdaptiveDialogTitle as DialogTitle,
   AdaptiveDialogTrigger as DialogTrigger,
 } from "@/components/design-system/adaptive-dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import { CreditCard, Plus } from "lucide-react";
+import { Input, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/design-system/form";
 
 function FieldLabel({ children }: { children: React.ReactNode }) {
   return (
-    <Label className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground/80">
+    <Label className="text-tiny font-medium uppercase tracking-wide text-muted-foreground/80">
       {children}
     </Label>
   );
@@ -53,7 +45,7 @@ function TypeChip({
       type="button"
       onClick={onClick}
       className={cn(
-        "inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border text-[13px] font-medium transition-all active:scale-[0.97]",
+        "inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border text-footnote font-medium transition-all active:scale-[0.97]",
         active
           ? "border-primary/40 bg-primary text-primary-foreground"
           : "border-border/70 bg-muted/30 text-muted-foreground hover:bg-muted/55"
@@ -154,7 +146,7 @@ export function CardFormDialog({
       </DialogTrigger>
       <DialogContent className="max-h-[92vh] gap-0 overflow-hidden border-border/60 bg-card p-0 sm:max-w-md sm:rounded-2xl">
         <DialogHeader className="border-b border-border/50 px-5 pb-4 pt-5 text-left">
-          <DialogTitle className="text-[17px] font-semibold tracking-tight">
+          <DialogTitle className="text-headline font-semibold tracking-tight">
             {isEdit ? "Editar cartão" : "Novo cartão"}
           </DialogTitle>
           <p className="text-sm text-muted-foreground">

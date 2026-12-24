@@ -26,3 +26,9 @@ Tokens CSS: `var(--color-*)` ou classes `melza-*` / hex explícitos do DS.
 - Card hero: fundo `#111111` + `rounded-2xl`
 - Nav ativa (mobile): pill `#111111` + texto branco
 - Sidebar ativa: `#F2F2F7` + texto ink
+
+## Escala e vidro (Tailwind 4)
+- Tamanhos: `text-micro|tiny|xs|footnote|sm|callout|base|headline|heading|display|display-lg`. Nunca `text-[Npx]`.
+- Cantos: `rounded-sm|md|lg|xl|2xl|3xl|4xl|full`. Nunca `rounded-[Npx]`.
+- Vidro (`glass`, `glass-thin`, `glass-edge`) só na moldura fixa (barra inferior, troca de mês, painéis). Nunca atrás de valores.
+- Formulários: importe de `@/components/design-system/form`.

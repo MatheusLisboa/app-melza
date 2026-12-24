@@ -20,10 +20,9 @@ import { ResponsiveSheet } from "@/components/design-system/responsive-sheet";
 import { SwipeRow } from "@/components/design-system/swipe-row";
 import { Btn, DsSkeleton, EmptyState } from "@/components/design-system";
 import { MoneyInput } from "@/components/transactions/money-input";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import type { Goal, WorkspaceMember } from "@/types";
+import { Input, Label } from "@/components/design-system/form";
 
 const GOAL_ICONS = ["🛟", "✈️", "🏠", "🚗", "🎓", "💍", "👶", "🏖️", "💻", "🎁"];
 
@@ -111,9 +110,9 @@ export function GoalsClient({ member }: { member: WorkspaceMember }) {
         <>
           {totals.target > 0 ? (
             <div className="mt-4 rounded-2xl bg-(--color-hero) p-4 text-(--color-hero-fg)">
-              <p className="text-[11px] font-medium uppercase tracking-wider text-white/60">Guardado nas metas</p>
-              <p className="font-money text-[26px]">{formatCurrency(totals.saved)}</p>
-              <p className="text-[12px] text-white/70">
+              <p className="text-tiny font-medium uppercase tracking-wider text-white/60">Guardado nas metas</p>
+              <p className="font-money text-display">{formatCurrency(totals.saved)}</p>
+              <p className="text-xs text-white/70">
                 {Math.round((totals.saved / totals.target) * 100)}% de {formatCurrency(totals.target)}
               </p>
             </div>
@@ -126,7 +125,7 @@ export function GoalsClient({ member }: { member: WorkspaceMember }) {
                 type="button"
                 onClick={() => setShowArchived(arch)}
                 className={cn(
-                  "rounded-full border px-3.5 py-1.5 text-[13px] font-medium",
+                  "rounded-full border px-3.5 py-1.5 text-footnote font-medium",
                   showArchived === arch
                     ? "border-(--color-text) bg-(--color-chip) text-(--color-text)"
                     : "border-(--color-line) text-(--color-text-2)"
@@ -185,13 +184,13 @@ export function GoalsClient({ member }: { member: WorkspaceMember }) {
                           {g.icon ?? "🎯"}
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[15px] font-semibold text-(--color-text)">{g.name}</p>
-                          <p className="text-[12px] text-(--color-text-2)">
+                          <p className="truncate text-callout font-semibold text-(--color-text)">{g.name}</p>
+                          <p className="text-xs text-(--color-text-2)">
                             {g.target_date ? `até ${formatDate(g.target_date)}` : "sem prazo"}
                             {need && !done ? ` · guarde ${formatCurrency(need)}/mês` : ""}
                           </p>
                         </div>
-                        <span className={cn("text-[13px] font-semibold", done ? "text-(--color-income)" : "text-(--color-text)")}>
+                        <span className={cn("text-footnote font-semibold", done ? "text-(--color-income)" : "text-(--color-text)")}>
                           {done ? "🎉" : `${pct}%`}
                         </span>
                       </div>
@@ -205,10 +204,10 @@ export function GoalsClient({ member }: { member: WorkspaceMember }) {
                         />
                       </div>
                       <div className="mt-2 flex items-baseline justify-between">
-                        <span className="font-money text-[16px] text-(--color-text)">
+                        <span className="font-money text-base text-(--color-text)">
                           {formatCurrency(Number(g.saved_amount))}
                         </span>
-                        <span className="text-[12px] text-(--color-text-2)">
+                        <span className="text-xs text-(--color-text-2)">
                           de {formatCurrency(Number(g.target_amount))}
                         </span>
                       </div>
@@ -234,7 +233,7 @@ export function GoalsClient({ member }: { member: WorkspaceMember }) {
               );
             })}
           </ul>
-          <p className="mt-4 text-center text-[11px] text-(--color-text-3) lg:hidden">
+          <p className="mt-4 text-center text-tiny text-(--color-text-3) lg:hidden">
             Arraste uma meta para a esquerda para editar ou arquivar.
           </p>
         </>

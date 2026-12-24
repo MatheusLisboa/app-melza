@@ -149,7 +149,7 @@ export function DashboardCardsSection({
           </h3>
           <Link
             href="/cards"
-            className="text-[13px] font-medium text-(--color-text-2) hover:text-(--color-text)"
+            className="text-footnote font-medium text-(--color-text-2) hover:text-(--color-text)"
           >
             Gerenciar
           </Link>
@@ -162,7 +162,7 @@ export function DashboardCardsSection({
             <CreditCard className="h-4 w-4 text-(--color-text)" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[14px] font-medium text-(--color-text)">
+            <p className="text-sm font-medium text-(--color-text)">
               Adicionar cartão
             </p>
             <p className="text-xs text-(--color-text-2)">
@@ -188,7 +188,7 @@ export function DashboardCardsSection({
         </div>
         <Link
           href="/cards"
-          className="text-[13px] font-medium text-(--color-text-2) transition-colors hover:text-(--color-text)"
+          className="text-footnote font-medium text-(--color-text-2) transition-colors hover:text-(--color-text)"
         >
           Ver todos
         </Link>
@@ -221,10 +221,10 @@ export function DashboardCardsSection({
                         <CreditCard className="h-4 w-4 text-(--color-text)" />
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate text-[15px] font-semibold text-(--color-text)">
+                        <p className="truncate text-callout font-semibold text-(--color-text)">
                           {card.name}
                         </p>
-                        <p className="mt-0.5 text-[11px] text-(--color-text-2)">
+                        <p className="mt-0.5 text-tiny text-(--color-text-2)">
                           {getBankName(card.bank)}
                           {cycle?.label ? ` · ${cycle.label}` : ""}
                           {card.last_four ? ` · ••${card.last_four}` : ""}
@@ -269,7 +269,7 @@ export function DashboardCardsSection({
 
                   {usedPct != null && (
                     <div className="mb-1">
-                      <div className="mb-1 flex items-center justify-between text-[10px] text-(--color-text-2)">
+                      <div className="mb-1 flex items-center justify-between text-micro text-(--color-text-2)">
                         <span>Comprometido</span>
                         <span className="font-mono">{usedPct}%</span>
                       </div>
@@ -293,7 +293,7 @@ export function DashboardCardsSection({
                         <li key={tx.id}>
                           <Link
                             href={`/transactions/${tx.id}`}
-                            className="flex items-center justify-between gap-2 text-[12px] transition-colors hover:text-(--color-text)"
+                            className="flex items-center justify-between gap-2 text-xs transition-colors hover:text-(--color-text)"
                           >
                             <span className="min-w-0 truncate text-(--color-text-2)">
                               {formatDate(tx.transaction_date)} ·{" "}
@@ -313,7 +313,7 @@ export function DashboardCardsSection({
                     </ul>
                   ) : (
                     !txLoading && (
-                      <p className="mt-2 text-[11px] text-(--color-text-3)">
+                      <p className="mt-2 text-tiny text-(--color-text-3)">
                         Nenhuma compra neste ciclo
                       </p>
                     )
@@ -341,12 +341,12 @@ function Metric({
 }) {
   return (
     <div className="rounded-xl bg-(--color-chip) px-2.5 py-2">
-      <p className="text-[10px] uppercase tracking-wide text-(--color-text-2)">
+      <p className="text-micro uppercase tracking-wide text-(--color-text-2)">
         {label}
       </p>
       <p
         className={cn(
-          "mt-0.5 font-mono text-[12px] font-medium sm:text-[13px]",
+          "mt-0.5 font-mono text-xs font-medium sm:text-footnote",
           muted && "text-(--color-text-3)",
           !muted && emphasis === "warn" && "text-(--color-expense)",
           !muted && emphasis === "ok" && "text-(--color-text)",

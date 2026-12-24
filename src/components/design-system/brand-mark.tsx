@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 const MARK = {
   sm: { px: 36, className: "h-9 w-9 rounded-lg" },
   md: { px: 56, className: "h-14 w-14 rounded-2xl" },
-  lg: { px: 80, className: "h-20 w-20 rounded-[22px]" },
+  lg: { px: 80, className: "h-20 w-20 rounded-3xl" },
 } as const;
 
 /**
@@ -52,9 +52,9 @@ export function BrandWordmark({
   markClassName?: string;
 }) {
   const text = {
-    sm: "text-[13px] tracking-[0.28em]",
-    md: "text-[17px] tracking-[0.32em]",
-    lg: "text-[22px] tracking-[0.36em]",
+    sm: "text-footnote tracking-[0.28em]",
+    md: "text-headline tracking-[0.32em]",
+    lg: "text-heading tracking-[0.36em]",
   };
 
   return (

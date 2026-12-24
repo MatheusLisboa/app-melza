@@ -158,9 +158,8 @@ export function BottomNav({
         <ul
           className={cn(
             "pointer-events-auto flex h-[64px] w-full max-w-md items-stretch justify-around gap-0.5",
-            "rounded-[24px] border border-(--color-line) px-1.5 py-1",
-            "bg-card/92 shadow-lg backdrop-blur-xl transition-all duration-200",
-            "dark:border-(--color-graphite) dark:bg-(--color-night)/92 dark:shadow-lg"
+            "rounded-4xl border px-1.5 py-1",
+            "glass glass-edge transition-all duration-200"
           )}
         >
           {PRIMARY.map(({ id, href, icon: Icon, label }) => {
@@ -189,7 +188,7 @@ export function BottomNav({
                   </span>
                   <span
                     className={cn(
-                      "max-w-full truncate text-[10.5px] leading-none",
+                      "max-w-full truncate text-micro leading-none",
                       isActive
                         ? "font-semibold text-(--color-text)"
                         : "font-medium text-(--color-text-2)"
@@ -228,7 +227,7 @@ export function BottomNav({
               </span>
               <span
                 className={cn(
-                  "max-w-full truncate text-[10.5px] leading-none",
+                  "max-w-full truncate text-micro leading-none",
                   active === "more"
                     ? "font-semibold text-(--color-text)"
                     : "font-medium text-(--color-text-2)"
@@ -244,7 +243,7 @@ export function BottomNav({
       <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
         <SheetContent
           side="bottom"
-          className="rounded-t-2xl border-(--color-line) bg-card pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:hidden"
+          className="glass glass-edge rounded-t-4xl border-x-0 border-b-0 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:hidden"
         >
           <SheetHeader className="text-left">
             <SheetTitle className="text-(--color-text)">

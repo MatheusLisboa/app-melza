@@ -68,7 +68,7 @@ export function TxRow({
 
   const content = (
     <>
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-(--color-icon) text-[13px] font-bold text-white">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-(--color-icon) text-footnote font-bold text-white">
         {iconLabel}
       </div>
       <div className="min-w-0 flex-1">

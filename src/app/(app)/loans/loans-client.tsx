@@ -21,8 +21,6 @@ import { formatCurrency, formatDate, toISODate } from "@/lib/utils/format";
 import { MoneyInput } from "@/components/transactions/money-input";
 import { CardSelector } from "@/components/transactions/card-selector";
 import { Btn, DsSkeleton, EmptyState } from "@/components/design-system";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/design-system";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -32,15 +30,9 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Plus } from "lucide-react";
 import { toast } from "sonner";
+import { Input, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/design-system/form";
 
 type LoanRow = Loan & { third_party?: ThirdParty | null };
 
@@ -200,7 +192,7 @@ export function LoansClient({ member }: { member: WorkspaceMember }) {
                     <p className="font-money text-base font-medium text-(--color-text)">
                       {formatCurrency(remaining)}
                     </p>
-                    <p className="text-[10px] text-(--color-text-2)">saldo</p>
+                    <p className="text-micro text-(--color-text-2)">saldo</p>
                     {(loan.status === "open" || loan.status === "partial") && (
                       <RepayDialog
                         loan={loan}

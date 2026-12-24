@@ -53,13 +53,13 @@ export function BalanceCard({
       <div className="relative mb-2 flex items-start justify-between gap-2">
         <div>
           <p
-            className="text-[11px] font-medium uppercase text-(--color-silver)"
+            className="text-tiny font-medium uppercase text-(--color-silver)"
             style={{ letterSpacing: "0.06em" }}
           >
             {title}
           </p>
           {subtitle ? (
-            <p className="mt-0.5 text-[11px] text-(--color-text-2)">{subtitle}</p>
+            <p className="mt-0.5 text-tiny text-(--color-text-2)">{subtitle}</p>
           ) : null}
         </div>
         <button
@@ -75,7 +75,7 @@ export function BalanceCard({
       {loading ? (
         <div className="relative mb-3 h-9 w-48 animate-pulse rounded-md bg-(--color-onyx)" />
       ) : (
-        <p className="relative mb-3 font-mono text-[32px] font-extrabold leading-none tracking-tight text-(--color-hero-fg) sm:text-[36px]">
+        <p className="relative mb-3 font-mono text-display-lg font-extrabold leading-none tracking-tight text-(--color-hero-fg) sm:text-4xl">
           {hide ? "••••••" : formatCurrency(animatedBalance)}
         </p>
       )}
@@ -89,20 +89,20 @@ export function BalanceCard({
 
       <div className="relative flex items-end justify-between gap-3">
         <div>
-          <div className="text-[10px] uppercase tracking-wide text-(--color-text-2)">
+          <div className="text-micro uppercase tracking-wide text-(--color-text-2)">
             Entradas
           </div>
-          <div className="mt-0.5 font-mono text-[13px] font-bold text-(--color-income)">
+          <div className="mt-0.5 font-mono text-footnote font-bold text-(--color-income)">
             {loading ? "—" : hide ? "••••" : formatCurrency(income)}
           </div>
         </div>
         <div className="text-center">
-          <div className="text-[10px] uppercase tracking-wide text-(--color-text-2)">
+          <div className="text-micro uppercase tracking-wide text-(--color-text-2)">
             Saldo do mês
           </div>
           <div
             className={cn(
-              "mt-0.5 font-mono text-[13px] font-bold",
+              "mt-0.5 font-mono text-footnote font-bold",
               loading
                 ? "text-(--color-silver)"
                 : net >= 0
@@ -118,10 +118,10 @@ export function BalanceCard({
           </div>
         </div>
         <div className="text-right">
-          <div className="text-[10px] uppercase tracking-wide text-(--color-text-2)">
+          <div className="text-micro uppercase tracking-wide text-(--color-text-2)">
             Saídas
           </div>
-          <div className="mt-0.5 font-mono text-[13px] font-bold text-(--color-expense)">
+          <div className="mt-0.5 font-mono text-footnote font-bold text-(--color-expense)">
             {loading ? "—" : hide ? "••••" : formatCurrency(expenses)}
           </div>
         </div>

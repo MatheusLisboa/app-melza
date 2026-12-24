@@ -36,7 +36,7 @@ export function AiInsightsCard({ month }: { month: string }) {
   return (
     <section className="rounded-xl border border-(--color-line) bg-card p-4">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="inline-flex items-center gap-2 text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
+        <h2 className="inline-flex items-center gap-2 text-footnote font-medium uppercase tracking-wider text-(--color-text-2)">
           <Sparkles className="h-4 w-4" /> Resumo do mês
         </h2>
         {!current.loading ? (
@@ -56,10 +56,10 @@ export function AiInsightsCard({ month }: { month: string }) {
         <p className="mt-3 text-sm text-(--color-expense)">{current.error}</p>
       ) : current.data ? (
         <div className="mt-3">
-          <p className="text-[15px] font-semibold text-(--color-text)">{current.data.headline}</p>
+          <p className="text-callout font-semibold text-(--color-text)">{current.data.headline}</p>
           <ul className="mt-2 space-y-2">
             {current.data.insights.map((i, idx) => (
-              <li key={idx} className="flex gap-2.5 text-[14px] leading-snug text-(--color-text)">
+              <li key={idx} className="flex gap-2.5 text-sm leading-snug text-(--color-text)">
                 <span className="text-base leading-5">{i.emoji}</span>
                 <span
                   className={cn(
@@ -72,7 +72,7 @@ export function AiInsightsCard({ month }: { month: string }) {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-[11px] text-(--color-text-3)">
+          <p className="mt-3 text-tiny text-(--color-text-3)">
             Números calculados pelo app; o texto é escrito por IA e pode ter imprecisões.
           </p>
         </div>

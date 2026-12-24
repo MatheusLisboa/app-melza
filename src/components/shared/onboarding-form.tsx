@@ -13,14 +13,8 @@ import {
 } from "@/lib/validations/auth";
 import { Button } from "@/components/ui/button";
 import { BrandMark, InputField } from "@/components/design-system";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { cn } from "@/lib/utils";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/design-system/form";
 
 const AVATAR_COLORS = [
   "#111111",
@@ -213,7 +207,7 @@ export function OnboardingForm({
             <button
               type="button"
               onClick={() => setPhase("setup")}
-              className="h-9 px-2 text-[13px] font-medium text-white/40 transition-colors hover:text-white/70"
+              className="h-9 px-2 text-footnote font-medium text-white/40 transition-colors hover:text-white/70"
             >
               Pular
             </button>
@@ -235,11 +229,11 @@ export function OnboardingForm({
 
           <div key={`copy-${step}`} className="animate-fade-up-lg">
             <h2
-              className="whitespace-pre-line text-[32px] font-bold leading-[1.1] tracking-tight text-white"
+              className="whitespace-pre-line text-display-lg font-bold leading-[1.1] tracking-tight text-white"
             >
               {current.title}
             </h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-white/55">
+            <p className="mt-4 text-callout leading-relaxed text-white/55">
               {current.desc}
             </p>
           </div>
@@ -247,7 +241,7 @@ export function OnboardingForm({
           <button
             type="button"
             onClick={() => (isLast ? setPhase("setup") : setStep((s) => s + 1))}
-            className="pressable flex h-[54px] w-full items-center justify-center rounded-2xl bg-white text-[15px] font-semibold text-[#111111] shadow-[0_8px_30px_rgba(255,255,255,0.15)] transition-all active:scale-[0.98]"
+            className="pressable flex h-[54px] w-full items-center justify-center rounded-2xl bg-white text-callout font-semibold text-[#111111] shadow-[0_8px_30px_rgba(255,255,255,0.15)] transition-all active:scale-[0.98]"
           >
             {isLast ? "Começar agora" : "Continuar"}
           </button>
@@ -262,10 +256,10 @@ export function OnboardingForm({
       <div className="mb-8 flex animate-fade-up-lg flex-col items-center gap-4 text-center">
         <BrandMark size="md" />
         <div>
-          <h1 className="text-[26px] font-bold tracking-tight text-(--color-text)">
+          <h1 className="text-display font-bold tracking-tight text-(--color-text)">
             Vamos configurar
           </h1>
-          <p className="mt-1.5 text-[14px] text-(--color-text-2)">
+          <p className="mt-1.5 text-sm text-(--color-text-2)">
             Crie um workspace, entre com convite ou continue no pessoal.
           </p>
         </div>
@@ -288,7 +282,7 @@ export function OnboardingForm({
               setError(null);
             }}
             className={cn(
-              "rounded-xl py-2.5 text-[13px] font-semibold transition-all duration-200",
+              "rounded-xl py-2.5 text-footnote font-semibold transition-all duration-200",
               mode === id
                 ? "bg-(--color-ink) text-white shadow-card dark:bg-(--color-pearl) dark:text-(--color-ink)"
                 : "text-(--color-text-2) active:bg-card"
@@ -474,8 +468,8 @@ function IntroWorkspacesVisual() {
             {ws.emoji}
           </div>
           <div className="flex-1">
-            <p className="text-[14px] font-semibold text-white">{ws.name}</p>
-            <p className="mt-0.5 text-[12px] text-white/40">{ws.type}</p>
+            <p className="text-sm font-semibold text-white">{ws.name}</p>
+            <p className="mt-0.5 text-xs text-white/40">{ws.type}</p>
           </div>
           <div className="h-2 w-2 rounded-full bg-white/40" />
         </div>
@@ -497,10 +491,10 @@ function IntroAttributionVisual() {
           🛒
         </div>
         <div>
-          <p className="text-[15px] font-semibold text-white">
+          <p className="text-callout font-semibold text-white">
             Supermercado Extra
           </p>
-          <p className="mt-0.5 font-mono text-[12px] text-white/45">
+          <p className="mt-0.5 font-mono text-xs text-white/45">
             R$ 287,40 · Hoje
           </p>
         </div>
@@ -516,13 +510,13 @@ function IntroAttributionVisual() {
               animationFillMode: "backwards",
             }}
           >
-            <span className="text-[9px] font-semibold uppercase tracking-wider text-white/35">
+            <span className="text-micro font-semibold uppercase tracking-wider text-white/35">
               {p.label}
             </span>
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-[11px] font-bold text-[#111111]">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-tiny font-bold text-[#111111]">
               {p.initial}
             </div>
-            <span className="text-[11px] font-medium text-white/70">
+            <span className="text-tiny font-medium text-white/70">
               {p.name}
             </span>
           </div>
@@ -544,8 +538,8 @@ function IntroReadyVisual() {
         <BrandMark size="lg" />
       </div>
       <div className="flex animate-fade-up flex-col items-center gap-2">
-        <p className="text-[16px] font-semibold text-white">Meu Financeiro</p>
-        <span className="rounded-full bg-white/8 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/50">
+        <p className="text-base font-semibold text-white">Meu Financeiro</p>
+        <span className="rounded-full bg-white/8 px-3 py-0.5 text-micro font-semibold uppercase tracking-wide text-white/50">
           Pessoal
         </span>
       </div>
@@ -560,7 +554,7 @@ function IntroReadyVisual() {
             }}
           >
             <span className="text-xl">{emoji}</span>
-            <span className="text-center text-[10px] leading-tight text-white/45">
+            <span className="text-center text-micro leading-tight text-white/45">
               {label}
             </span>
           </div>

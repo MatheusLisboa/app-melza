@@ -184,16 +184,16 @@ export function CardDetailClient({
         <div className="relative mx-auto mt-2 w-full max-w-[340px] overflow-hidden rounded-2xl bg-(--color-ink) p-5">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="truncate text-[10px] font-medium uppercase tracking-[0.14em] text-(--color-mist)">
+              <p className="truncate text-micro font-medium uppercase tracking-[0.14em] text-(--color-mist)">
                 {getBankName(card.bank)} · {typeLabel}
               </p>
-              <p className="mt-1 truncate text-[17px] font-semibold text-white">
+              <p className="mt-1 truncate text-headline font-semibold text-white">
                 {card.name}
               </p>
             </div>
             {owner && (
               <div
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-[11px] font-semibold text-white"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/15 text-tiny font-semibold text-white"
                 title={owner.display_name}
               >
                 {owner.display_name[0]}
@@ -203,7 +203,7 @@ export function CardDetailClient({
 
           <div className="mt-8 flex items-end justify-between gap-2">
             <div>
-              <p className="font-mono text-[15px] font-medium tracking-[0.16em] text-white">
+              <p className="font-mono text-callout font-medium tracking-[0.16em] text-white">
                 {showNumber
                   ? `•••• ${card.last_four ?? "····"}`
                   : "•••• ••••"}
@@ -211,10 +211,10 @@ export function CardDetailClient({
             </div>
             {limit != null && (
               <div className="text-right">
-                <p className="text-[9px] uppercase tracking-wider text-(--color-mist)">
+                <p className="text-micro uppercase tracking-wider text-(--color-mist)">
                   Limite
                 </p>
-                <p className="font-mono text-[13px] font-medium text-white">
+                <p className="font-mono text-footnote font-medium text-white">
                   {formatCurrency(limit)}
                 </p>
               </div>
@@ -249,14 +249,14 @@ export function CardDetailClient({
               key={label}
               type="button"
               onClick={onClick}
-              className="flex flex-col items-center gap-1 rounded-[12px] border border-(--color-line) bg-card py-2.5 transition-colors hover:bg-(--color-chip)"
+              className="flex flex-col items-center gap-1 rounded-xl border border-(--color-line) bg-card py-2.5 transition-colors hover:bg-(--color-chip)"
             >
               <Icon
                 size={16}
                 strokeWidth={1.75}
                 className="text-(--color-text-2)"
               />
-              <span className="text-[10px] font-medium text-(--color-text-2)">
+              <span className="text-micro font-medium text-(--color-text-2)">
                 {label}
               </span>
             </button>
@@ -268,17 +268,17 @@ export function CardDetailClient({
           <div className="mt-4 rounded-xl border border-(--color-line) bg-card p-4">
             <div className="mb-2 flex items-end justify-between gap-2">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+                <p className="text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
                   Limite comprometido
                 </p>
-                <p className="mt-0.5 font-mono text-[20px] font-semibold text-(--color-text)">
+                <p className="mt-0.5 font-mono text-xl font-semibold text-(--color-text)">
                   {usedPct}%
                 </p>
               </div>
-              <p className="text-right text-[11px] text-(--color-text-2)">
+              <p className="text-right text-tiny text-(--color-text-2)">
                 Disponível
                 <br />
-                <span className="font-mono text-[13px] font-medium text-(--color-text)">
+                <span className="font-mono text-footnote font-medium text-(--color-text)">
                   {available != null ? formatCurrency(available) : "—"}
                 </span>
               </p>
@@ -294,7 +294,7 @@ export function CardDetailClient({
                 style={{ width: `${usedPct}%` }}
               />
             </div>
-            <p className="mt-2 text-[11px] text-(--color-text-3)">
+            <p className="mt-2 text-tiny text-(--color-text-3)">
               Ciclo {formatCurrency(cycleSpend)}
               {futureCommitted > 0
                 ? ` · parcelas ${formatCurrency(futureCommitted)}`
@@ -347,11 +347,11 @@ export function CardDetailClient({
             </div>
           ))}
         </div>
-        <p className="mt-1.5 px-1 text-[11px] text-(--color-text-3)">
+        <p className="mt-1.5 px-1 text-tiny text-(--color-text-3)">
           Disponível = limite − ciclo atual − parcelas futuras.
         </p>
 
-        <h3 className="mb-2 mt-5 text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
+        <h3 className="mb-2 mt-5 text-footnote font-medium uppercase tracking-wider text-(--color-text-2)">
           Transações recentes
         </h3>
         {recent.length === 0 ? (

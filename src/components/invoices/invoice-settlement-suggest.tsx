@@ -21,16 +21,9 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
 import { createClient } from "@/lib/supabase/client";
 import type { WorkspaceMember } from "@/types";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Label } from "@/components/design-system/form";
 
 /** Soma o que `member` deve ao dono do cartão no ciclo da fatura. */
 export async function computeInvoiceOwedToCardOwner(params: {
@@ -159,7 +152,7 @@ export function InvoiceSettlementSuggestDialog({
 
         <div className="space-y-3 px-4 py-4 sm:px-5">
           <div className="space-y-1.5">
-            <Label className="text-[12px] text-(--color-text-2)">
+            <Label className="text-xs text-(--color-text-2)">
               Conta de saída
             </Label>
             <Select value={accountId} onValueChange={setAccountId}>

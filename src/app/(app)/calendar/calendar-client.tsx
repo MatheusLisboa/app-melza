@@ -167,18 +167,18 @@ export function CalendarClient({ member }: { member: WorkspaceMember }) {
 
       <div className="mt-3 grid grid-cols-2 gap-2.5">
         <div className="rounded-2xl border border-(--color-line) bg-card p-3">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+          <p className="text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
             {isCurrent ? "A pagar até o fim" : "Previsto a pagar"}
           </p>
-          <p className="mt-0.5 font-money text-[16px] text-(--color-text)">{formatCurrency(monthOut)}</p>
+          <p className="mt-0.5 font-money text-base text-(--color-text)">{formatCurrency(monthOut)}</p>
         </div>
         <div className="rounded-2xl border border-(--color-line) bg-card p-3">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+          <p className="text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
             {isCurrent ? "Fim do mês" : "A receber"}
           </p>
           <p
             className={cn(
-              "mt-0.5 font-money text-[16px]",
+              "mt-0.5 font-money text-base",
               isCurrent && projection.projectedBalance < 0 ? "text-(--color-expense)" : isCurrent ? "text-(--color-text)" : "text-(--color-income)"
             )}
           >
@@ -193,7 +193,7 @@ export function CalendarClient({ member }: { member: WorkspaceMember }) {
       >
         <div className="grid grid-cols-7 pb-1">
           {WEEKDAYS.map((d, i) => (
-            <span key={i} className="py-1 text-center text-[11px] font-medium text-(--color-text-3)">
+            <span key={i} className="py-1 text-center text-tiny font-medium text-(--color-text-3)">
               {d}
             </span>
           ))}
@@ -212,7 +212,7 @@ export function CalendarClient({ member }: { member: WorkspaceMember }) {
                 type="button"
                 onClick={() => setSelected(iso)}
                 className={cn(
-                  "flex aspect-square flex-col items-center justify-center gap-1 rounded-xl text-[14px] transition-colors",
+                  "flex aspect-square flex-col items-center justify-center gap-1 rounded-xl text-sm transition-colors",
                   isSel
                     ? "bg-(--color-ink) text-white dark:bg-(--color-pearl) dark:text-(--color-ink)"
                     : isToday
@@ -234,7 +234,7 @@ export function CalendarClient({ member }: { member: WorkspaceMember }) {
             );
           })}
         </div>
-        <div className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 border-t border-(--color-line) pt-2 text-[11px] text-(--color-text-2)">
+        <div className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 border-t border-(--color-line) pt-2 text-tiny text-(--color-text-2)">
           <Legend className={DOT.bill} label="Conta" />
           <Legend className={DOT.income} label="Receita" />
           <Legend className={DOT.card_due} label="Vence fatura" />
@@ -243,7 +243,7 @@ export function CalendarClient({ member }: { member: WorkspaceMember }) {
       </div>
 
       <section className="mt-5">
-        <h2 className="mb-2 text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
+        <h2 className="mb-2 text-footnote font-medium uppercase tracking-wider text-(--color-text-2)">
           {new Date(selected + "T12:00:00").toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}
         </h2>
         {dayEvents.length === 0 ? (
@@ -258,11 +258,11 @@ export function CalendarClient({ member }: { member: WorkspaceMember }) {
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-(--color-chip) text-base">
                     {e.icon}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-(--color-text)">{e.label}</span>
+                  <span className="min-w-0 flex-1 truncate text-sm font-medium text-(--color-text)">{e.label}</span>
                   {e.amount != null ? (
                     <span
                       className={cn(
-                        "font-money text-[14px]",
+                        "font-money text-sm",
                         e.kind === "income" ? "text-(--color-income)" : e.kind === "paid" ? "text-(--color-text-2)" : "text-(--color-text)"
                       )}
                     >
@@ -276,7 +276,7 @@ export function CalendarClient({ member }: { member: WorkspaceMember }) {
           </ul>
         )}
         {balanceByDay?.get(selected) != null ? (
-          <p className="mt-2 text-center text-[12px] text-(--color-text-2)">
+          <p className="mt-2 text-center text-xs text-(--color-text-2)">
             Saldo previsto ao fim do dia:{" "}
             <span className={cn("font-medium", balanceByDay.get(selected)! < 0 ? "text-(--color-expense)" : "text-(--color-text)")}>
               {formatCurrency(balanceByDay.get(selected)!)}

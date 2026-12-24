@@ -69,7 +69,7 @@ export function CollapsibleSection({
             )}
           />
           <span className="min-w-0">
-            <span className="block text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
+            <span className="block text-footnote font-medium uppercase tracking-wider text-(--color-text-2)">
               {title}
             </span>
             {subtitle && open ? (
@@ -77,11 +77,11 @@ export function CollapsibleSection({
             ) : null}
           </span>
           {!open && summary ? (
-            <span className="ml-auto pl-2 text-[13px] font-medium text-(--color-text)">{summary}</span>
+            <span className="ml-auto pl-2 text-footnote font-medium text-(--color-text)">{summary}</span>
           ) : null}
         </button>
         {href && open ? (
-          <Link href={href} className="shrink-0 text-[13px] font-medium text-(--color-text-2) hover:text-(--color-text)">
+          <Link href={href} className="shrink-0 text-footnote font-medium text-(--color-text-2) hover:text-(--color-text)">
             {linkLabel}
           </Link>
         ) : null}

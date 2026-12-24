@@ -6,13 +6,12 @@ import { ResponsiveSheet } from "@/components/design-system/responsive-sheet";
 import { Btn } from "@/components/design-system";
 import { MoneyInput } from "@/components/transactions/money-input";
 import { CardSelector } from "@/components/transactions/card-selector";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { payRecurringAction, skipRecurringAction } from "@/lib/actions/recurring";
 import { encodePaymentMethod } from "@/lib/utils/payment-method";
 import { formatCurrency, formatDate, toISODate } from "@/lib/utils/format";
 import { haptic } from "@/lib/utils/haptics";
 import type { Account, Card, Subscription } from "@/types";
+import { Input, Label } from "@/components/design-system/form";
 
 /**
  * "Paguei" / "Recebi": confirma o valor REAL (contas variáveis), a data e a

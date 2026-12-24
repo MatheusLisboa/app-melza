@@ -57,7 +57,7 @@ export function SwipeRow({
               setDx(0);
               a.onAction();
             }}
-            className={cn("flex h-full flex-col items-center justify-center gap-1 text-[11px] font-semibold", TONE[a.tone ?? "default"])}
+            className={cn("flex h-full flex-col items-center justify-center gap-1 text-tiny font-semibold", TONE[a.tone ?? "default"])}
             style={{ width: ACTION_W }}
           >
             {a.icon}

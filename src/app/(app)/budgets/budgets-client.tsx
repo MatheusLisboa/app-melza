@@ -125,10 +125,10 @@ export function BudgetsClient({ member }: { member: WorkspaceMember }) {
         <>
           {withBudget.length > 0 ? (
             <div className="mt-4 rounded-2xl bg-(--color-hero) p-4 text-(--color-hero-fg)">
-              <p className="text-[11px] font-medium uppercase tracking-wider text-white/60">Total orçado</p>
+              <p className="text-tiny font-medium uppercase tracking-wider text-white/60">Total orçado</p>
               <div className="flex items-baseline justify-between gap-3">
-                <p className="font-money text-[26px]">{formatCurrency(totalSpent)}</p>
-                <p className="text-[13px] text-white/70">de {formatCurrency(totalBudget)}</p>
+                <p className="font-money text-display">{formatCurrency(totalSpent)}</p>
+                <p className="text-footnote text-white/70">de {formatCurrency(totalBudget)}</p>
               </div>
               <div className="relative mt-3 h-2 overflow-hidden rounded-full bg-white/15">
                 <div
@@ -144,7 +144,7 @@ export function BudgetsClient({ member }: { member: WorkspaceMember }) {
                 ) : null}
               </div>
               {isCurrent ? (
-                <p className="mt-2 text-[12px] text-white/70">
+                <p className="mt-2 text-xs text-white/70">
                   {Math.round(monthProgress * 100)}% do mês passou ·{" "}
                   {totalSpent / totalBudget > monthProgress + 0.1
                     ? "gastando acima do ritmo"
@@ -161,7 +161,7 @@ export function BudgetsClient({ member }: { member: WorkspaceMember }) {
 
           {withBudget.length > 0 ? (
             <section className="mt-6">
-              <h2 className="mb-2 text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
+              <h2 className="mb-2 text-footnote font-medium uppercase tracking-wider text-(--color-text-2)">
                 Com orçamento
               </h2>
               <ul className="space-y-2">
@@ -176,12 +176,12 @@ export function BudgetsClient({ member }: { member: WorkspaceMember }) {
                       >
                         <div className="flex items-center gap-2.5">
                           <span className="text-lg">{c.icon}</span>
-                          <span className="min-w-0 flex-1 truncate text-[15px] font-medium text-(--color-text)">
+                          <span className="min-w-0 flex-1 truncate text-callout font-medium text-(--color-text)">
                             {c.name}
                           </span>
                           <span
                             className={cn(
-                              "text-[13px] font-semibold",
+                              "text-footnote font-semibold",
                               st.level === "over"
                                 ? "text-(--color-expense)"
                                 : st.level === "warn"
@@ -211,7 +211,7 @@ export function BudgetsClient({ member }: { member: WorkspaceMember }) {
                             />
                           ) : null}
                         </div>
-                        <div className="mt-1.5 flex justify-between text-[12px] text-(--color-text-2)">
+                        <div className="mt-1.5 flex justify-between text-xs text-(--color-text-2)">
                           <span>
                             {formatCurrency(s)} de {formatCurrency(Number(c.monthly_budget))}
                           </span>
@@ -220,7 +220,7 @@ export function BudgetsClient({ member }: { member: WorkspaceMember }) {
                           </span>
                         </div>
                         {aheadOfPace ? (
-                          <p className="mt-1 text-[11px] text-(--color-warning)">Acima do ritmo do mês</p>
+                          <p className="mt-1 text-tiny text-(--color-warning)">Acima do ritmo do mês</p>
                         ) : null}
                       </button>
                     </li>
@@ -231,7 +231,7 @@ export function BudgetsClient({ member }: { member: WorkspaceMember }) {
           ) : null}
 
           <section className="mt-6">
-            <h2 className="mb-2 text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
+            <h2 className="mb-2 text-footnote font-medium uppercase tracking-wider text-(--color-text-2)">
               Sem orçamento
             </h2>
             <ul className="overflow-hidden rounded-2xl border border-(--color-line) bg-card">
@@ -244,17 +244,17 @@ export function BudgetsClient({ member }: { member: WorkspaceMember }) {
                   >
                     <span className="text-lg">{c.icon}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[14px] font-medium text-(--color-text)">{c.name}</span>
+                      <span className="block truncate text-sm font-medium text-(--color-text)">{c.name}</span>
                       {avg3.get(c.id) ? (
-                        <span className="block text-[12px] text-(--color-text-2)">
+                        <span className="block text-xs text-(--color-text-2)">
                           média {formatCurrency(avg3.get(c.id)!)}/mês
                         </span>
                       ) : null}
                     </span>
-                    <span className="font-money text-[13px] text-(--color-text-2)">
+                    <span className="font-money text-footnote text-(--color-text-2)">
                       {formatCurrency(spent.get(c.id) ?? 0)}
                     </span>
-                    <span className="text-[13px] font-medium text-(--color-text)">Definir</span>
+                    <span className="text-footnote font-medium text-(--color-text)">Definir</span>
                   </button>
                 </li>
               ))}

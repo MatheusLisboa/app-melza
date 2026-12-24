@@ -50,7 +50,7 @@ const DialogContent = React.forwardRef<
         // Mobile-first: bottom sheet
         "fixed inset-x-0 bottom-0 z-50 flex w-full flex-col",
         "max-h-[min(94dvh,100%)] overflow-hidden",
-        "rounded-t-[22px] border border-b-0 border-(--color-line)",
+        "rounded-t-3xl border border-b-0 border-(--color-line)",
         "bg-(--color-modal) p-0 text-(--color-text)",
         "shadow-[0_-8px_40px_rgba(0,0,0,0.18)]",
         "duration-300",
@@ -117,7 +117,7 @@ const DialogTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
-      "text-[17px] font-semibold leading-none tracking-tight text-(--color-text)",
+      "text-headline font-semibold leading-none tracking-tight text-(--color-text)",
       className
     )}
     {...props}

@@ -74,22 +74,27 @@ Implementação app (referência, não redesenhar): `src/app/globals.css` (HSL e
 
 ## Tokens — Tipografia
 
-Fonte: `fonts.css` + `@layer base` em `theme.css` + `mono` no `App.tsx`.
+Fontes: Inter (UI) e JetBrains Mono (dinheiro), via `next/font` em `--font-inter` / `--font-jetbrains`.
+A escala vive em `@theme` no `src/app/globals.css` (Tailwind 4). **Não use `text-[Npx]`**: use os nomes abaixo.
 
-| Papel | Família | Spec Make |
-|-------|---------|-----------|
-| UI / corpo | **Inter** | base `--font-size: 16px`; pesos 400 / 500 (`--font-weight-*`) |
-| Dinheiro | **JetBrains Mono** | 400–600; `font-semibold` + tabular |
-| h1 | Inter | `2rem` / 600 / lh 1.15 / tracking `-0.035em` |
-| h2 | Inter | `1.5rem` / 600 / lh 1.2 / `-0.025em` |
-| h3 | Inter | `1.125rem` / 600 / lh 1.3 / `-0.015em` |
-| h4 | Inter | `1rem` / 500 / lh 1.4 |
-| label | Inter | `0.875rem` / 500 |
-| button | Inter | `0.875rem` / 500 |
-| input | Inter | `1rem` / 400 |
-| TopBar title | Inter | `17px` / 600 / tracking `-0.015em` |
-| Nav caption | Inter | `10px` / 500 |
-| Input label | Inter | `12px` (`text-xs`) / 500 / `white/50` |
+| Classe | Tamanho | Uso típico |
+|--------|---------|-----------|
+| `text-micro` | 10px | rótulos da barra inferior, contadores |
+| `text-tiny` | 11px | metadados, rótulos em caixa alta |
+| `text-xs` | 12px | legendas, dicas, erros de campo |
+| `text-footnote` | 13px | texto secundário, rótulos de campo |
+| `text-sm` | 14px | corpo de listas |
+| `text-callout` | 15px | corpo principal, mensagens do chat |
+| `text-base` | 16px | campos (evita zoom no iOS) |
+| `text-headline` | 17px | títulos de seção, TopBar |
+| `text-lg` / `text-xl` | 18 / 20px | destaques |
+| `text-heading` | 22px | título de página |
+| `text-2xl` | 24px | números médios |
+| `text-display` | 28px | valor de destaque |
+| `text-display-lg` | 32px | saldo do hero |
+
+Classes semânticas continuam em `globals.css` (`text-page-title`, `text-title`, `text-label`, `text-money-lg`…).
+O `cn()` (`src/lib/utils.ts`) conhece a escala: `cn("text-footnote", "text-(--color-text-2)")` mantém as duas.
 
 `MoneyDisplay`: `R$` (0.55em, opacity 60%) + inteiro + `,cc` (0.65em, opacity 60%).
 
@@ -118,18 +123,38 @@ Padrões recorrentes no Make (`App.tsx`), não Variable Collection Figma:
 
 ## Tokens — Radius
 
-Fonte: `theme.css` `--radius: 0.875rem` (14px).
+| Classe | Valor | Uso |
+|--------|-------|-----|
+| `rounded-sm` | 6px | marcas pequenas |
+| `rounded-md` | 8px | itens de menu |
+| `rounded-lg` | 10px | botões pequenos, ícones |
+| `rounded-xl` | 14px | campos, botões, chips |
+| `rounded-2xl` | 16px | cards e linhas |
+| `rounded-3xl` | 20px | hero, painéis |
+| `rounded-4xl` | 24px | barra inferior (vidro), topo de painéis |
+| `rounded-full` | — | avatares, pills, badges |
 
-| Token / classe | Valor | Uso Make |
-|----------------|-------|----------|
-| `--radius` / `--radius-lg` | `0.875rem` | Base |
-| `--radius-sm` | `calc(var(--radius) - 4px)` | Pequeno |
-| `--radius-md` | `calc(var(--radius) - 2px)` | Médio |
-| `--radius-xl` | `calc(var(--radius) + 4px)` | Extra |
-| `rounded-xl` | ~14px | Btn, InputField, chips |
-| `rounded-2xl` | 16px | WorkspaceAvatar, FAB, Empty icon, rows |
-| `rounded-3xl` | 24px | Balance / hero / feature card |
-| `rounded-full` | 9999 | Avatar membro, badges |
+Não use `rounded-[Npx]`.
+
+---
+
+## Liquid Glass (só na moldura)
+
+Utilitários em `globals.css`: `glass` (barra inferior, painel "Mais"), `glass-thin` (troca de mês fixa) e `glass-edge` (reflexo na borda superior).
+
+- Use **só em elementos fixos sobre conteúdo que rola**. Nunca atrás de valores, cards ou formulários.
+- Sem `backdrop-filter`, ou com "reduzir transparência" no sistema, vira superfície sólida (`--glass-solid`).
+- Tokens por tema: `--glass-bg`, `--glass-bg-thin`, `--glass-border`, `--glass-highlight`, `--glass-shadow`.
+
+## Formulários
+
+Um só módulo: `@/components/design-system/form` — `Input`, `Textarea`, `Label`, `Field`, `Select*`.
+Todos com 48px de altura, `rounded-xl`, borda `--color-line`, `text-base` e o mesmo foco. `InputField` usa a mesma superfície (`fieldSurface`).
+Os antigos `components/ui/{input,label,select,textarea}` foram removidos.
+
+## Vitrine
+
+`/design-system` mostra todos os componentes nos dois temas lado a lado, com dados fictícios. Fica liberada em dev; em produção só com `DS_SHOWCASE=1`.
 
 ---
 
@@ -168,7 +193,7 @@ Somente estes primitivos/shell são o DS de produto do Make.
 |--|--|
 | Props | `variant`, `size`, `wsColor?`, `fullWidth?`, `icon?`, `disabled?`, `onClick?` |
 | Variantes | `primary` \| `secondary` \| `ghost` \| `destructive` |
-| Sizes | `sm` → `h-8 px-3 text-xs`; `md` → `h-11 px-4 text-sm`; `lg` → `h-[52px] px-5 text-[15px]` |
+| Sizes | `sm` → `h-8 px-3 text-xs`; `md` → `h-11 px-4 text-sm`; `lg` → `h-[52px] px-5 text-callout` |
 | Primary bg | `wsColor` ou `#6366F1` |
 | Secondary | `bg-white/[0.07]` hover `0.11` |
 | Ghost | texto `white/50` hover `white/80` + bg `white/[0.06]` |
@@ -357,3 +382,4 @@ Accent de workspace: `workspaceAccent()` em `lib/utils/workspace.ts` (PERSONAL/C
 |------|--------|---------|
 | 2026-07-14 | MCP Make | Extração SoT documentada |
 | 2026-07-14 | MCP Make | Primitivos Make implementados em `design-system/`; BottomNav Make no shell mobile |
+| 2026-12-24 | Código | Tailwind 4; escala tipográfica e de cantos nomeada; Liquid Glass na moldura; formulários unificados; vitrine `/design-system` |

@@ -186,17 +186,17 @@ function CompactCardRow({
           <CreditCard size={18} strokeWidth={1.75} />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[14px] font-semibold text-(--color-text)">
+          <p className="truncate text-sm font-semibold text-(--color-text)">
             {card.name}
           </p>
-          <p className="mt-0.5 truncate text-[12px] text-(--color-text-2)">
+          <p className="mt-0.5 truncate text-xs text-(--color-text-2)">
             {getBankName(card.bank)} · {typeLabel}
             {owner ? ` · ${owner.display_name}` : ""}
             {` · fecha ${card.closing_day ?? "—"}`}
             {card.last_four ? ` · ••${card.last_four}` : ""}
           </p>
           {card.credit_limit != null && (
-            <p className="mt-1 font-mono text-[12px] font-medium text-(--color-text)">
+            <p className="mt-1 font-mono text-xs font-medium text-(--color-text)">
               Limite {formatCurrency(Number(card.credit_limit))}
             </p>
           )}
@@ -222,7 +222,7 @@ function CompactCardRow({
           type="button"
           variant="ghost"
           size="sm"
-          className="min-h-0! px-1.5 py-1 text-[10px] text-(--color-expense)"
+          className="min-h-0! px-1.5 py-1 text-micro text-(--color-expense)"
           onClick={onDeactivate}
         >
           Excluir

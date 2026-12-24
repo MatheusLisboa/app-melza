@@ -1,9 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { digitsOnly, parseDayOfMonth } from "@/lib/utils/format";
+import { Input } from "@/components/design-system/form";
 
 type BaseOmit = Omit<
   React.InputHTMLAttributes<HTMLInputElement>,

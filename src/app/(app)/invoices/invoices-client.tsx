@@ -284,7 +284,7 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
       ) : (
         <>
           <div>
-            <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+            <p className="mb-2 text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
               Cartão
             </p>
             <div className="scroll-fade-x -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-none [&::-webkit-scrollbar]:hidden">
@@ -315,12 +315,12 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
                         )}
                       />
                       <span
-                        className="truncate text-[13px] font-medium text-(--color-text)"
+                        className="truncate text-footnote font-medium text-(--color-text)"
                       >
                         {c.name}
                       </span>
                     </span>
-                    <span className="mt-0.5 truncate text-[11px] text-(--color-text-2)">
+                    <span className="mt-0.5 truncate text-tiny text-(--color-text-2)">
                       {c.bank ? getBankName(c.bank) : "Cartão"}
                       {c.closing_day ? ` · fecha ${c.closing_day}` : ""}
                     </span>
@@ -342,7 +342,7 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
                         type="button"
                         onClick={() => setCycleKey(c.key)}
                         className={cn(
-                          "touch-target shrink-0 rounded-lg px-3 py-2 text-[13px] font-medium capitalize transition-colors",
+                          "touch-target shrink-0 rounded-lg px-3 py-2 text-footnote font-medium capitalize transition-colors",
                           active
                             ? "bg-(--color-ink) text-white dark:bg-(--color-pearl) dark:text-(--color-ink)"
                             : "bg-(--color-chip) text-(--color-text-2)"
@@ -357,7 +357,7 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
               </div>
 
               <div className="bg-(--color-ink) px-5 py-5">
-                <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-3)">
+                <p className="text-tiny font-medium uppercase tracking-wider text-(--color-text-3)">
                   {selectedCard?.name} · {invoicePaymentMonthLabel(cycle)}
                 </p>
                 <p className="mt-2 font-mono text-3xl font-extrabold text-white">
@@ -382,14 +382,14 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
                     type="button"
                     onClick={() => setPayOpen(true)}
                     disabled={total <= 0}
-                    className="rounded-lg bg-white px-3 py-2.5 text-[12px] font-semibold text-(--color-text) disabled:opacity-40"
+                    className="rounded-lg bg-white px-3 py-2.5 text-xs font-semibold text-(--color-text) disabled:opacity-40"
                   >
                     Pagar fatura
                   </button>
                   <button
                     type="button"
                     onClick={onOpenPdfPreview}
-                    className="rounded-lg border border-white/25 px-3 py-2.5 text-[12px] font-semibold text-white"
+                    className="rounded-lg border border-white/25 px-3 py-2.5 text-xs font-semibold text-white"
                   >
                     Ver PDF
                   </button>
@@ -475,7 +475,7 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
 
           {payments.length > 0 && (
             <div>
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+              <p className="mb-2 text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
                 Pagamentos registrados
               </p>
               <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">

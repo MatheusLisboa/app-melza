@@ -127,7 +127,7 @@ export function InvoicePdfPreviewDialog({
         )}
 
         <div className="shrink-0 space-y-2 border-t border-(--color-line) bg-(--color-modal) px-4 pt-3 pb-[max(0.85rem,env(safe-area-inset-bottom))] sm:px-5">
-          <p className="text-center text-[11px] leading-relaxed text-(--color-text-3) sm:text-left">
+          <p className="text-center text-tiny leading-relaxed text-(--color-text-3) sm:text-left">
             Confira a fatura acima. Depois escolha{" "}
             <span className="font-medium text-(--color-text-2)">
               Salvar como PDF

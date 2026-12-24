@@ -9,8 +9,6 @@ import { useAccounts } from "@/lib/hooks/use-finance";
 import { formatCurrency, toISODate } from "@/lib/utils/format";
 import { MoneyInput } from "@/components/transactions/money-input";
 import { Btn } from "@/components/design-system";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import {
   Drawer,
   DrawerContent,
@@ -19,19 +17,13 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 import type { WorkspaceMember } from "@/types";
 import {
   InvoiceSettlementSuggestDialog,
   computeInvoiceOwedToCardOwner,
 } from "@/components/invoices/invoice-settlement-suggest";
+import { Input, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/design-system/form";
 
 export function PayInvoiceDialog({
   open,
@@ -170,22 +162,22 @@ export function PayInvoiceDialog({
 
           <div className="min-h-0 flex-1 space-y-5 overflow-y-auto overscroll-contain px-4 py-4 sm:px-5">
             <div className="rounded-2xl bg-(--color-ink) px-4 py-4">
-              <p className="text-[11px] font-medium uppercase tracking-wide text-(--color-text-3)">
+              <p className="text-tiny font-medium uppercase tracking-wide text-(--color-text-3)">
                 Restante a pagar
               </p>
-              <p className="mt-1 font-mono text-[28px] font-extrabold leading-none tracking-tight text-white sm:text-[32px]">
+              <p className="mt-1 font-mono text-display font-extrabold leading-none tracking-tight text-white sm:text-display-lg">
                 {formatCurrency(remaining)}
               </p>
               <div className="mt-4 grid grid-cols-2 gap-3 border-t border-white/15 pt-3">
                 <div className="min-w-0">
-                  <p className="text-[11px] text-(--color-text-2)">Total</p>
-                  <p className="mt-0.5 truncate font-mono text-[13px] font-semibold text-white">
+                  <p className="text-tiny text-(--color-text-2)">Total</p>
+                  <p className="mt-0.5 truncate font-mono text-footnote font-semibold text-white">
                     {formatCurrency(invoiceTotal)}
                   </p>
                 </div>
                 <div className="min-w-0 text-right">
-                  <p className="text-[11px] text-(--color-text-2)">Já pago</p>
-                  <p className="mt-0.5 truncate font-mono text-[13px] font-semibold text-white">
+                  <p className="text-tiny text-(--color-text-2)">Já pago</p>
+                  <p className="mt-0.5 truncate font-mono text-footnote font-semibold text-white">
                     {formatCurrency(alreadyPaid)}
                   </p>
                 </div>
@@ -203,10 +195,10 @@ export function PayInvoiceDialog({
                     : "border-(--color-line) bg-card text-(--color-text)"
                 )}
               >
-                <span className="block text-[11px] opacity-70">
+                <span className="block text-tiny opacity-70">
                   Total restante
                 </span>
-                <span className="mt-0.5 block font-mono text-[13px] font-semibold">
+                <span className="mt-0.5 block font-mono text-footnote font-semibold">
                   {formatCurrency(fullTarget)}
                 </span>
               </button>
@@ -220,15 +212,15 @@ export function PayInvoiceDialog({
                     : "border-(--color-line) bg-card text-(--color-text)"
                 )}
               >
-                <span className="block text-[11px] opacity-70">Metade</span>
-                <span className="mt-0.5 block font-mono text-[13px] font-semibold">
+                <span className="block text-tiny opacity-70">Metade</span>
+                <span className="mt-0.5 block font-mono text-footnote font-semibold">
                   {formatCurrency(halfTarget)}
                 </span>
               </button>
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-[12px] font-medium text-(--color-text-2)">
+              <Label className="text-xs font-medium text-(--color-text-2)">
                 Valor do pagamento
               </Label>
               <MoneyInput
@@ -239,7 +231,7 @@ export function PayInvoiceDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-[12px] font-medium text-(--color-text-2)">
+              <Label className="text-xs font-medium text-(--color-text-2)">
                 Conta de saída
               </Label>
               <Select value={accountId} onValueChange={setAccountId}>
@@ -265,7 +257,7 @@ export function PayInvoiceDialog({
             </div>
 
             <div className="space-y-1.5">
-              <Label className="text-[12px] font-medium text-(--color-text-2)">
+              <Label className="text-xs font-medium text-(--color-text-2)">
                 Data
               </Label>
               <Input
@@ -277,7 +269,7 @@ export function PayInvoiceDialog({
             </div>
 
             <div className="space-y-1.5 pb-1">
-              <Label className="text-[12px] font-medium text-(--color-text-2)">
+              <Label className="text-xs font-medium text-(--color-text-2)">
                 Observação
                 <span className="font-normal text-(--color-text-3)">
                   {" "}

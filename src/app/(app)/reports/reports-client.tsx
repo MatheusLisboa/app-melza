@@ -20,15 +20,6 @@ import {
 } from "@/lib/utils/format";
 import { downloadCsv, toCsv } from "@/lib/utils/csv";
 import { Btn, DsSkeleton, EmptyState } from "@/components/design-system";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Download, SlidersHorizontal, TrendingDown, TrendingUp } from "lucide-react";
 import { MonthSwitcher } from "@/components/shared/month-switcher";
 import { DonutChart, type DonutSlice } from "@/components/charts/donut-chart";
@@ -37,6 +28,7 @@ import { AiInsightsCard } from "@/components/reports/ai-insights-card";
 import { CsvImportCard } from "@/components/transactions/csv-import";
 import { cn } from "@/lib/utils";
 import { fetchAllRowsResult } from "@/lib/supabase/fetch-all";
+import { Input, Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/design-system/form";
 
 export function ReportsClient({ member }: { member: WorkspaceMember }) {
   const now = useMemo(() => new Date(), []);
@@ -355,7 +347,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
 
       <MonthSwitcher month={month} onChange={pickMonth} className="-mt-1!" />
       {customRange ? (
-        <p className="-mt-3 text-center text-[12px] text-(--color-text-2)">
+        <p className="-mt-3 text-center text-xs text-(--color-text-2)">
           Período personalizado: {formatDate(from)} → {formatDate(to)}
         </p>
       ) : null}
@@ -363,7 +355,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
       {/* Gráficos */}
       <div className="grid gap-3 lg:grid-cols-2">
         <section className="rounded-xl border border-(--color-line) bg-card p-4">
-          <h2 className="mb-3 text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
+          <h2 className="mb-3 text-footnote font-medium uppercase tracking-wider text-(--color-text-2)">
             Para onde foi o dinheiro
           </h2>
           {donut.length ? (
@@ -373,11 +365,11 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
           )}
         </section>
         <section className="rounded-xl border border-(--color-line) bg-card p-4">
-          <h2 className="mb-3 text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
+          <h2 className="mb-3 text-footnote font-medium uppercase tracking-wider text-(--color-text-2)">
             Últimos 6 meses
           </h2>
           <BarChart data={trend} />
-          <div className="mt-3 flex gap-4 text-[11px] text-(--color-text-2)">
+          <div className="mt-3 flex gap-4 text-tiny text-(--color-text-2)">
             <span className="inline-flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-sm bg-(--color-text)" /> Despesas
             </span>
@@ -393,7 +385,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
       {/* Comparativo — hero ink + 2 cards */}
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-xl bg-(--color-hero) px-5 py-4 sm:col-span-1">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+          <p className="text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
             Este mês · {formatMonthYear(now)}
           </p>
           <p className="mt-2 font-mono text-2xl font-extrabold text-white">
@@ -402,7 +394,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
           <p className="mt-1 text-xs text-(--color-text-3)">Despesas</p>
         </div>
         <div className="rounded-xl border border-(--color-line) bg-card px-5 py-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+          <p className="text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
             Mês passado
           </p>
           <p className="mt-2 font-mono text-2xl font-extrabold text-(--color-text)">
@@ -410,7 +402,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
           </p>
         </div>
         <div className="rounded-xl border border-(--color-line) bg-card px-5 py-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
+          <p className="text-tiny font-medium uppercase tracking-wider text-(--color-text-2)">
             Variação
           </p>
           <p
@@ -442,14 +434,14 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
       <button
         type="button"
         onClick={() => setShowFilters((v) => !v)}
-        className="flex w-full items-center justify-between rounded-xl border border-(--color-line) bg-card px-4 py-3 text-[14px] font-medium text-(--color-text) md:hidden"
+        className="flex w-full items-center justify-between rounded-xl border border-(--color-line) bg-card px-4 py-3 text-sm font-medium text-(--color-text) md:hidden"
         aria-expanded={showFilters}
       >
         <span className="inline-flex items-center gap-2">
           <SlidersHorizontal className="h-4 w-4" />
           Filtros{activeFilters || customRange ? ` (${activeFilters + (customRange ? 1 : 0)})` : ""}
         </span>
-        <span className="text-[12px] text-(--color-text-2)">{showFilters ? "Fechar" : "Abrir"}</span>
+        <span className="text-xs text-(--color-text-2)">{showFilters ? "Fechar" : "Abrir"}</span>
       </button>
       <div
         className={cn(
@@ -605,7 +597,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
                   i > 0 && "border-t border-(--color-line-soft)"
                 )}
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-(--color-icon) text-[13px] font-bold text-white">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-(--color-icon) text-footnote font-bold text-white">
                   {initial}
                 </div>
                 <div className="min-w-0 flex-1">

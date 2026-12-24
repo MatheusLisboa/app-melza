@@ -18,7 +18,6 @@ import { createClient } from "@/lib/supabase/client";
 import { toast } from "sonner";
 import { Btn } from "@/components/design-system";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Label } from "@/components/ui/label";
 import {
   Dialog,
   DialogContent,
@@ -26,14 +25,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Loader2, Upload } from "lucide-react";
+import { Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/design-system/form";
 
 type LineStatus = "new" | "exists" | "update";
 
@@ -409,10 +402,10 @@ export function NubankInvoiceImportDialog({
                         className="mt-1"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[13px] font-medium text-(--color-text)">
+                        <p className="truncate text-footnote font-medium text-(--color-text)">
                           {line.description}
                         </p>
-                        <p className="text-[11px] text-(--color-text-2)">
+                        <p className="text-tiny text-(--color-text-2)">
                           {formatDate(line.date)}
                           {line.installmentCurrent && line.installmentTotal
                             ? ` · ${line.installmentCurrent}/${line.installmentTotal}`
@@ -421,7 +414,7 @@ export function NubankInvoiceImportDialog({
                           {st === "update" ? " · atualizar" : ""}
                         </p>
                       </div>
-                      <span className="shrink-0 font-mono text-[13px] font-medium text-(--color-expense)">
+                      <span className="shrink-0 font-mono text-footnote font-medium text-(--color-expense)">
                         {formatCurrency(line.amount)}
                       </span>
                     </li>

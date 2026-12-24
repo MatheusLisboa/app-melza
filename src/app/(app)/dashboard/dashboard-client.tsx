@@ -104,8 +104,8 @@ function SectionHeader({
           className={cn(
             "tracking-tight text-(--color-text)",
             large
-              ? "text-[17px] font-semibold"
-              : "text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)"
+              ? "text-headline font-semibold"
+              : "text-footnote font-medium uppercase tracking-wider text-(--color-text-2)"
           )}
         >
           {title}
@@ -117,7 +117,7 @@ function SectionHeader({
       {href ? (
         <Link
           href={href}
-          className="shrink-0 text-[13px] font-medium text-(--color-text-2) transition-colors hover:text-(--color-text)"
+          className="shrink-0 text-footnote font-medium text-(--color-text-2) transition-colors hover:text-(--color-text)"
         >
           {linkLabel}
         </Link>
@@ -473,15 +473,15 @@ export function DashboardClient({
       {/* Saudação compacta */}
       <div className="px-5 pt-3 md:px-6">
         <div className="flex items-baseline justify-between gap-2">
-          <h1 className="truncate text-[20px] font-semibold leading-tight tracking-tight text-(--color-text)">
+          <h1 className="truncate text-xl font-semibold leading-tight tracking-tight text-(--color-text)">
             {greet}, {name}
           </h1>
-          <p className="shrink-0 text-[12px] capitalize text-(--color-text-2)">
+          <p className="shrink-0 text-xs capitalize text-(--color-text-2)">
             {todayLabel}
           </p>
         </div>
         {member.workspace?.name ? (
-          <p className="mt-2 truncate text-[12px] text-(--color-text-2)">
+          <p className="mt-2 truncate text-xs text-(--color-text-2)">
             {member.workspace.name}
             {isShared ? " · compartilhado" : ""}
           </p>
@@ -531,7 +531,7 @@ export function DashboardClient({
             <p className="text-sm text-(--color-text-2)">
               Nenhum lançamento recente.
             </p>
-            <p className="mt-1 text-[12px] text-(--color-text-3)">
+            <p className="mt-1 text-xs text-(--color-text-3)">
               Toque no + para registrar a primeira despesa.
             </p>
           </div>
@@ -617,7 +617,7 @@ export function DashboardClient({
                   className="text-(--color-text)"
                 />
               </div>
-              <span className="text-center text-[13px] font-semibold text-(--color-text)">
+              <span className="text-center text-footnote font-semibold text-(--color-text)">
                 {label}
               </span>
             </Link>
@@ -644,7 +644,7 @@ export function DashboardClient({
               {workspaceAccent(sharedCta.workspace.type).emoji}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[14px] font-medium text-(--color-text)">
+              <p className="truncate text-sm font-medium text-(--color-text)">
                 {sharedCta.workspace.name}
               </p>
               <p className="text-xs text-(--color-text-2)">
@@ -678,28 +678,28 @@ export function DashboardClient({
             <div className="rounded-xl border border-(--color-line) bg-card p-3.5">
               <div className="mb-2 flex items-center gap-1.5">
                 <QrCode className="h-3.5 w-3.5 text-(--color-text-2)" />
-                <span className="text-[10px] font-medium uppercase tracking-wide text-(--color-text-2)">
+                <span className="text-micro font-medium uppercase tracking-wide text-(--color-text-2)">
                   Saiu da conta
                 </span>
               </div>
-              <p className="font-mono text-[17px] font-semibold text-(--color-text)">
+              <p className="font-mono text-headline font-semibold text-(--color-text)">
                 {formatCurrency(spendByChannel.cashOut)}
               </p>
-              <p className="mt-1 text-[11px] text-(--color-text-2)">
+              <p className="mt-1 text-tiny text-(--color-text-2)">
                 PIX, débito e dinheiro
               </p>
             </div>
             <div className="rounded-xl border border-(--color-line) bg-card p-3.5">
               <div className="mb-2 flex items-center gap-1.5">
                 <CreditCard className="h-3.5 w-3.5 text-(--color-text-2)" />
-                <span className="text-[10px] font-medium uppercase tracking-wide text-(--color-text-2)">
+                <span className="text-micro font-medium uppercase tracking-wide text-(--color-text-2)">
                   No cartão
                 </span>
               </div>
-              <p className="font-mono text-[17px] font-semibold text-(--color-text)">
+              <p className="font-mono text-headline font-semibold text-(--color-text)">
                 {formatCurrency(spendByChannel.onCard)}
               </p>
-              <p className="mt-1 text-[11px] text-(--color-text-2)">
+              <p className="mt-1 text-tiny text-(--color-text-2)">
                 Compras na fatura
               </p>
             </div>
@@ -726,18 +726,18 @@ export function DashboardClient({
                         <Icon className="h-3.5 w-3.5 text-(--color-text)" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-[14px] font-medium text-(--color-text)">
+                        <p className="text-sm font-medium text-(--color-text)">
                           {row.label}
                         </p>
-                        <p className="text-[11px] text-(--color-text-2)">
+                        <p className="text-tiny text-(--color-text-2)">
                           {row.hint}
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="font-mono text-[13px] font-medium text-(--color-text)">
+                        <p className="font-mono text-footnote font-medium text-(--color-text)">
                           {formatCurrency(row.total)}
                         </p>
-                        <p className="text-[10px] text-(--color-text-2)">
+                        <p className="text-micro text-(--color-text-2)">
                           {pct}%
                         </p>
                       </div>
@@ -779,7 +779,7 @@ export function DashboardClient({
                       size={36}
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[14px] font-medium text-(--color-text)">
+                      <p className="truncate text-sm font-medium text-(--color-text)">
                         {m.display_name}
                       </p>
                       <p className="text-xs text-(--color-text-2)">
@@ -788,10 +788,10 @@ export function DashboardClient({
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="font-mono text-[13px] font-medium text-(--color-text)">
+                      <p className="font-mono text-footnote font-medium text-(--color-text)">
                         {formatCurrency(expenses)}
                       </p>
-                      <p className="text-[10px] text-(--color-text-2)">
+                      <p className="text-micro text-(--color-text-2)">
                         gastos
                       </p>
                     </div>
@@ -802,7 +802,7 @@ export function DashboardClient({
                       style={{ width: `${Math.min(pct, 100)}%` }}
                     />
                   </div>
-                  <p className="mt-1.5 text-[10px] text-(--color-text-3)">
+                  <p className="mt-1.5 text-micro text-(--color-text-3)">
                     {pct}% da renda comprometida
                   </p>
                 </div>
@@ -835,10 +835,10 @@ export function DashboardClient({
                   <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-(--color-chip) text-base">
                     {emoji}
                   </span>
-                  <p className="flex-1 text-[14px] font-medium text-(--color-text)">
+                  <p className="flex-1 text-sm font-medium text-(--color-text)">
                     {catName}
                   </p>
-                  <span className="font-mono text-[13px] font-medium text-(--color-text)">
+                  <span className="font-mono text-footnote font-medium text-(--color-text)">
                     {formatCurrency(total)}
                   </span>
                 </div>

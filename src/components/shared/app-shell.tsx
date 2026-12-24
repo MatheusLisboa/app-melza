@@ -187,15 +187,15 @@ function ShellChrome({
             className="flex items-center justify-between gap-3 border-b border-(--color-line) bg-card px-4 py-2.5"
           >
             <div className="min-w-0">
-              <p className="text-[13px] font-medium text-(--color-text)">
+              <p className="text-footnote font-medium text-(--color-text)">
                 Lembrete Entre Nós
               </p>
-              <p className="truncate text-[12px] text-(--color-text-2)">
+              <p className="truncate text-xs text-(--color-text-2)">
                 Saldo de {formatCurrency(debt.netAmount)} há {debt.daysOpen}{" "}
                 dias
               </p>
             </div>
-            <span className="shrink-0 text-[12px] font-medium text-(--color-text)">
+            <span className="shrink-0 text-xs font-medium text-(--color-text)">
               Ver →
             </span>
           </Link>
