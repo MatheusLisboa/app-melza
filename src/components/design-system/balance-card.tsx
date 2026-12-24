@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { formatCurrency } from "@/lib/utils/format";
+import { useCountUp } from "@/lib/hooks/use-count-up";
 import { cn } from "@/lib/utils";
 
 /** Card hero Melza — ink, barra, Entradas | Saídas */
@@ -28,6 +29,7 @@ export function BalanceCard({
   className?: string;
 }) {
   const [hide, setHide] = useState(false);
+  const animatedBalance = useCountUp(balance);
   const progress =
     income > 0 ? Math.min(100, Math.round((expenses / income) * 100)) : 0;
   const net = income - expenses;
@@ -74,7 +76,7 @@ export function BalanceCard({
         <div className="relative mb-3 h-9 w-48 animate-pulse rounded-md bg-[var(--color-onyx)]" />
       ) : (
         <p className="relative mb-3 font-mono text-[32px] font-extrabold leading-none tracking-tight text-[var(--color-hero-fg)] sm:text-[36px]">
-          {hide ? "••••••" : formatCurrency(balance)}
+          {hide ? "••••••" : formatCurrency(animatedBalance)}
         </p>
       )}
 

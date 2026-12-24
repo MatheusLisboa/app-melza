@@ -12,6 +12,9 @@ interface UiState {
   /** Dias de antecedência para alerta de assinatura */
   subscriptionAlertDays: number;
   setSubscriptionAlertDays: (days: number) => void;
+  /** Modo discreto: esconde valores */
+  hideValues: boolean;
+  toggleHideValues: () => void;
 }
 
 export const useUiStore = create<UiState>()(
@@ -24,6 +27,8 @@ export const useUiStore = create<UiState>()(
       subscriptionAlertDays: 7,
       setSubscriptionAlertDays: (subscriptionAlertDays) =>
         set({ subscriptionAlertDays }),
+      hideValues: false,
+      toggleHideValues: () => set({ hideValues: !get().hideValues }),
     }),
     { name: "melza-ui" }
   )

@@ -27,10 +27,14 @@ Abra [http://localhost:3000](http://localhost:3000).
 ## O que o app faz
 
 - Workspaces `PERSONAL` | `COUPLE` | `FAMILY` | `SHARED`
-- Contas, cartões, lançamentos, faturas por ciclo, assinaturas, empréstimos
+- Contas, cartões, lançamentos, faturas por ciclo, empréstimos
+- **Contas fixas** (`/subscriptions`): energia, água, IPVA/IPTU parcelados, assinaturas e receitas fixas; valor fixo ou estimado pela média, vencimento por mês, "Paguei" gera o lançamento
+- **Calendário** (`/calendar`), **Orçamentos** por categoria (`/budgets`), **Metas / caixinhas** (`/goals`)
+- Previsão do saldo até o fim do mês no dashboard; modo discreto (esconde valores)
 - **Entre Nós** (acerto entre membros no workspace compartilhado)
-- Relatórios, importação Nubank (PDF), prévia / PDF da fatura
+- Relatórios com gráficos e resumo mensal por IA, importação Nubank (PDF), prévia / PDF da fatura
 - Chat IA (`/chat`): consulta saldos/limites/faturas, criar lançamento, pagar fatura, etc.
+- Escanear boleto / conta / nota fiscal pela câmera no "Novo lançamento" (IA com visão)
 - Tema claro/escuro, PWA, perfil com avatar
 
 ## Supabase
@@ -43,7 +47,7 @@ Abra [http://localhost:3000](http://localhost:3000).
 |----------|------------|
 | Banco **novo** | `001_initial_schema.sql` (+ `005`…`008` se não estiverem no 001) |
 | Ainda tem `families` | `004_migrate_families_complete.sql` (ver README do Supabase) |
-| Já em workspaces | garantir `005` → … → `013`, depois **`014_security_hardening.sql`** e **`015_ai_pending_writes_and_rate_limits.sql`** |
+| Já em workspaces | garantir `005` → … → `013`, depois **`014_security_hardening.sql`**, **`015_ai_pending_writes_and_rate_limits.sql`** e **`016_contas_fixas_budgets_goals.sql`** |
 
 Bucket de Storage `avatars` (público de leitura) é necessário para foto de perfil — ver nota em `008_avatar_url.sql`.
 
@@ -54,6 +58,7 @@ Bucket de Storage `avatars` (público de leitura) é necessário para foto de pe
 | `GROQ_API_KEY` | Padrão — chat + categorização |
 | `OPENAI_API_KEY` | Alternativa / fallback com `AI_PROVIDER=auto` |
 | `AI_PROVIDER` | `groq` (padrão) · `openai` · `auto` |
+| `AI_VISION_MODEL` | Opcional — modelo com visão para escanear boletos (padrão Groq: `meta-llama/llama-4-scout-17b-16e-instruct`; OpenAI: `gpt-4o-mini`) |
 
 O chat usa tools (dados reais do workspace). Groq é rápido e gratuito, mas multi-turno + tools pode falhar às vezes; OpenAI/Gemini tendem a ser mais estáveis.
 

@@ -17,6 +17,11 @@ const FINANCE_ROOTS = new Set([
   "categories",
   "workspace-members",
   "app-shell",
+  "card-dues",
+  "goals",
+  "budgets",
+  "calendar",
+  "projection",
 ]);
 
 /**

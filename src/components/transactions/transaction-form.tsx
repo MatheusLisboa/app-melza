@@ -14,6 +14,8 @@ import { toast } from "sonner";
 import { createTransactionAction } from "@/lib/actions/transactions";
 import { invalidateFinanceQueries } from "@/lib/finance/invalidate";
 import { MoneyInput } from "@/components/transactions/money-input";
+import { ScanBillButton, type ScannedBill } from "@/components/transactions/scan-bill-button";
+import { haptic } from "@/lib/utils/haptics";
 import { CardSelector } from "@/components/transactions/card-selector";
 import { useAccounts, useCards, useWorkspaceMembers } from "@/lib/hooks/use-finance";
 import type { AccountType, Category, WorkspaceMember } from "@/types";
@@ -279,6 +281,28 @@ export function TransactionFormDialog({
     return () => clearTimeout(handle);
   }, [description, amount, open, txType, member.workspace_id, form]);
 
+  function applyScan(r: ScannedBill) {
+    if (txType !== "expense" && txType !== "income") setType("expense");
+    if (r.amount && r.amount > 0) form.setValue("amount", r.amount, { shouldValidate: true });
+    if (r.description) form.setValue("description", r.description.slice(0, 120), { shouldValidate: true });
+    const date = r.date ?? r.due_date;
+    if (date && /^\d{4}-\d{2}-\d{2}$/.test(date)) form.setValue("transaction_date", date);
+    if (r.category_hint) {
+      const hint = r.category_hint.toLowerCase();
+      const match = categories.find(
+        (c) => c.type === "expense" && (c.name.toLowerCase().includes(hint) || hint.includes(c.name.toLowerCase()))
+      );
+      if (match) {
+        form.setValue("category_id", match.id);
+        setAiHint(`Foto: ${match.name}`);
+      }
+    }
+    if (r.barcode) {
+      const notes = form.getValues("notes");
+      if (!notes) form.setValue("notes", `Linha digitável: ${r.barcode}`);
+    }
+  }
+
   const filteredCategories = categories.filter((c) => {
     if (txType === "income" || txType === "loan_received") return c.type === "income";
     if (txType === "transfer") return true;
@@ -348,6 +372,7 @@ export function TransactionFormDialog({
     setAiHint(null);
     form.reset(defaults);
     invalidateFinanceQueries(qc);
+    haptic("success");
     toast.success("Lançamento salvo");
   }
 
@@ -374,10 +399,15 @@ export function TransactionFormDialog({
       </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader className="border-b border-[var(--color-line)]">
-          <DrawerTitle>Novo lançamento</DrawerTitle>
-          <p className="text-sm text-[var(--color-text-2)]">
-            Gasto, receita ou transferência
-          </p>
+          <div className="flex items-start justify-between gap-3">
+            <div className="text-left">
+              <DrawerTitle>Novo lançamento</DrawerTitle>
+              <p className="text-sm text-[var(--color-text-2)]">
+                Gasto, receita ou transferência
+              </p>
+            </div>
+            <ScanBillButton onResult={applyScan} />
+          </div>
         </DrawerHeader>
 
         <form

@@ -29,7 +29,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Download, TrendingDown, TrendingUp } from "lucide-react";
+import { Download, SlidersHorizontal, TrendingDown, TrendingUp } from "lucide-react";
+import { MonthSwitcher } from "@/components/shared/month-switcher";
+import { DonutChart, type DonutSlice } from "@/components/charts/donut-chart";
+import { BarChart, type BarDatum } from "@/components/charts/bar-chart";
+import { AiInsightsCard } from "@/components/reports/ai-insights-card";
 import { CsvImportCard } from "@/components/transactions/csv-import";
 import { cn } from "@/lib/utils";
 import { fetchAllRowsResult } from "@/lib/supabase/fetch-all";
@@ -38,10 +42,21 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
   const now = useMemo(() => new Date(), []);
   const [from, setFrom] = useState(toISODate(startOfMonth(now)));
   const [to, setTo] = useState(toISODate(endOfMonth(now)));
+  const [month, setMonth] = useState(() => startOfMonth(now));
+  const [customRange, setCustomRange] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
   const [cardId, setCardId] = useState("all");
   const [memberId, setMemberId] = useState("all");
   const [categoryId, setCategoryId] = useState("all");
   const [txType, setTxType] = useState("all");
+  const activeFilters = [cardId, memberId, categoryId, txType].filter((v) => v !== "all").length;
+
+  function pickMonth(m: Date) {
+    setMonth(m);
+    setCustomRange(false);
+    setFrom(toISODate(startOfMonth(m)));
+    setTo(toISODate(endOfMonth(m)));
+  }
 
   const { data: cards = [] } = useCards(member.workspace_id);
   const activeCards = useMemo(
@@ -127,6 +142,25 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
     );
   }, [rawTransactions, cardId, inactiveCardIds]);
 
+  const donut = useMemo(() => {
+    const map = new Map<string, DonutSlice>();
+    for (const t of transactions) {
+      if (t.transaction_type !== "expense" && t.transaction_type !== "loan_given") continue;
+      if (t.status === "scheduled" || t.tags?.includes("invoice_payment")) continue;
+      const key = t.category_id ?? "none";
+      const prev = map.get(key) ?? {
+        key,
+        label: t.category?.name ?? "Sem categoria",
+        emoji: t.category?.icon ?? null,
+        color: t.category?.color ?? "var(--color-mist)",
+        value: 0,
+      };
+      prev.value += Number(t.amount);
+      map.set(key, prev);
+    }
+    return Array.from(map.values()).sort((a, b) => b.value - a.value);
+  }, [transactions]);
+
   const prevMonth = addMonths(now, -1);
   const prevFrom = toISODate(startOfMonth(prevMonth));
   const prevTo = toISODate(endOfMonth(prevMonth));
@@ -158,6 +192,62 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
       }[];
     },
   });
+
+  const trendFrom = toISODate(startOfMonth(addMonths(month, -5)));
+  const trendTo = toISODate(endOfMonth(month));
+  const { data: trendRaw = [] } = useQuery({
+    queryKey: ["reports-trend", member.workspace_id, trendFrom, trendTo],
+    queryFn: async () => {
+      const supabase = createClient();
+      const { data, error: qError } = await fetchAllRowsResult<{
+        amount: number;
+        transaction_type: string;
+        transaction_date: string;
+        tags: string[] | null;
+        card_id: string | null;
+      }>(() =>
+        supabase
+          .from("transactions")
+          .select("amount, transaction_type, transaction_date, tags, card_id")
+          .eq("workspace_id", member.workspace_id)
+          .in("transaction_type", ["expense", "income", "loan_given"])
+          .neq("status", "cancelled")
+          .neq("status", "scheduled")
+          .gte("transaction_date", trendFrom)
+          .lte("transaction_date", trendTo)
+          .order("transaction_date")
+          .order("id")
+      );
+      if (qError) throw new Error(qError.message);
+      return data ?? [];
+    },
+  });
+
+  const trend = useMemo(() => {
+    const out: BarDatum[] = [];
+    for (let i = 5; i >= 0; i--) {
+      const m = startOfMonth(addMonths(month, -i));
+      const key = toISODate(m).slice(0, 7);
+      let exp = 0;
+      let inc = 0;
+      for (const t of trendRaw) {
+        if (t.transaction_date.slice(0, 7) !== key) continue;
+        if (t.card_id && inactiveCardIds.has(t.card_id)) continue;
+        // Pagamento de fatura não é gasto novo (as compras já contam)
+        if (t.tags?.includes("invoice_payment")) continue;
+        if (t.transaction_type === "income") inc += Number(t.amount);
+        else exp += Number(t.amount);
+      }
+      out.push({
+        key,
+        label: m.toLocaleDateString("pt-BR", { month: "long" }),
+        value: Math.round(exp * 100) / 100,
+        value2: Math.round(inc * 100) / 100,
+        highlight: i === 0,
+      });
+    }
+    return out;
+  }, [trendRaw, month, inactiveCardIds]);
 
   const compareTx = useMemo(() => {
     if (inactiveCardIds.size === 0) return compareRaw;
@@ -263,6 +353,43 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
         </Btn>
       </div>
 
+      <MonthSwitcher month={month} onChange={pickMonth} className="!-mt-1" />
+      {customRange ? (
+        <p className="-mt-3 text-center text-[12px] text-[var(--color-text-2)]">
+          Período personalizado: {formatDate(from)} → {formatDate(to)}
+        </p>
+      ) : null}
+
+      {/* Gráficos */}
+      <div className="grid gap-3 lg:grid-cols-2">
+        <section className="rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-4">
+          <h2 className="mb-3 text-[13px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+            Para onde foi o dinheiro
+          </h2>
+          {donut.length ? (
+            <DonutChart data={donut} centerLabel="Despesas" />
+          ) : (
+            <p className="py-6 text-center text-sm text-[var(--color-text-2)]">Sem despesas no período.</p>
+          )}
+        </section>
+        <section className="rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-4">
+          <h2 className="mb-3 text-[13px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+            Últimos 6 meses
+          </h2>
+          <BarChart data={trend} />
+          <div className="mt-3 flex gap-4 text-[11px] text-[var(--color-text-2)]">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-sm bg-[var(--color-text)]" /> Despesas
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-sm bg-[var(--color-income)]" /> Receitas
+            </span>
+          </div>
+        </section>
+      </div>
+
+      <AiInsightsCard month={toISODate(month).slice(0, 7)} />
+
       {/* Comparativo — hero ink + 2 cards */}
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-[14px] bg-[var(--color-hero)] px-5 py-4 sm:col-span-1">
@@ -311,15 +438,46 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
         </div>
       </div>
 
-      {/* Filtros */}
-      <div className="grid gap-3 rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
+      {/* Filtros (recolhidos no mobile) */}
+      <button
+        type="button"
+        onClick={() => setShowFilters((v) => !v)}
+        className="flex w-full items-center justify-between rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] px-4 py-3 text-[14px] font-medium text-[var(--color-text)] md:hidden"
+        aria-expanded={showFilters}
+      >
+        <span className="inline-flex items-center gap-2">
+          <SlidersHorizontal className="h-4 w-4" />
+          Filtros{activeFilters || customRange ? ` (${activeFilters + (customRange ? 1 : 0)})` : ""}
+        </span>
+        <span className="text-[12px] text-[var(--color-text-2)]">{showFilters ? "Fechar" : "Abrir"}</span>
+      </button>
+      <div
+        className={cn(
+          "grid gap-3 rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6",
+          !showFilters && "hidden md:grid"
+        )}
+      >
         <div className="space-y-1.5">
           <Label className="text-[var(--color-text-2)]">De</Label>
-          <Input type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
+          <Input
+            type="date"
+            value={from}
+            onChange={(e) => {
+              setCustomRange(true);
+              setFrom(e.target.value);
+            }}
+          />
         </div>
         <div className="space-y-1.5">
           <Label className="text-[var(--color-text-2)]">Até</Label>
-          <Input type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+          <Input
+            type="date"
+            value={to}
+            onChange={(e) => {
+              setCustomRange(true);
+              setTo(e.target.value);
+            }}
+          />
         </div>
         <div className="space-y-1.5">
           <Label className="text-[var(--color-text-2)]">Cartão</Label>

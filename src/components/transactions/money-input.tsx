@@ -20,6 +20,8 @@ interface MoneyInputProps
   onValueChange: (value: number) => void;
   /** Máx. dígitos de centavos (12 = até 9.999.999.999,99) */
   maxDigits?: number;
+  /** Valor em destaque (topo de formulário mobile) */
+  hero?: boolean;
 }
 
 /**
@@ -31,6 +33,7 @@ export function MoneyInput({
   onValueChange,
   className,
   maxDigits = 12,
+  hero = false,
   onFocus,
   onBlur,
   ...props
@@ -59,7 +62,12 @@ export function MoneyInput({
 
   return (
     <div className="relative">
-      <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm font-medium text-[var(--color-text-2)]">
+      <span
+        className={cn(
+          "pointer-events-none absolute top-1/2 -translate-y-1/2 font-medium text-[var(--color-text-2)]",
+          hero ? "left-4 text-lg" : "left-3 text-sm"
+        )}
+      >
         R$
       </span>
       <Input
@@ -67,7 +75,13 @@ export function MoneyInput({
         type="text"
         inputMode="numeric"
         autoComplete="off"
-        className={cn("pl-10 font-money tabular-nums", className)}
+        enterKeyHint="done"
+        placeholder={props.placeholder ?? "0,00"}
+        className={cn(
+          "pl-10 font-money tabular-nums",
+          hero && "h-16 rounded-2xl pl-14 text-[30px] md:text-[30px]",
+          className
+        )}
         value={display}
         onFocus={(e) => {
           focusedRef.current = true;

@@ -8,8 +8,11 @@ import {
   CreditCard,
   Receipt,
   BarChart3,
+  CalendarClock,
+  CalendarDays,
+  PiggyBank,
+  Target,
   Settings,
-  Repeat,
   HandCoins,
   MessageCircle,
   Users,
@@ -19,6 +22,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { MemberAvatar } from "@/components/shared/member-avatar";
+import { PrivacyToggle } from "@/components/shared/privacy-toggle";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { BrandMark, BottomNav } from "@/components/design-system";
 import {
@@ -40,7 +44,10 @@ const SIDEBAR_NAV: {
   { href: "/accounts", label: "Contas", icon: Wallet },
   { href: "/entre-nos", label: "Entre Nós", icon: Users, sharedOnly: true },
   { href: "/invoices", label: "Faturas", icon: Receipt },
-  { href: "/subscriptions", label: "Assinaturas", icon: Repeat },
+  { href: "/subscriptions", label: "Contas fixas", icon: CalendarClock },
+  { href: "/calendar", label: "Calendário", icon: CalendarDays },
+  { href: "/budgets", label: "Orçamentos", icon: Target },
+  { href: "/goals", label: "Metas", icon: PiggyBank },
   { href: "/loans", label: "Empréstimos", icon: HandCoins },
   { href: "/chat", label: "Chat IA", icon: MessageCircle },
   { href: "/reports", label: "Relatórios", icon: BarChart3 },
@@ -171,13 +178,8 @@ export function MobileHeader({
         />
       </div>
       <div className="flex shrink-0 items-center gap-1.5">
-        <Link
-          href="/chat"
-          aria-label="Chat IA"
-          className="touch-target pressable inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-text-2)] hover:bg-[var(--color-chip)] hover:text-[var(--color-text)]"
-        >
-          <MessageCircle className="h-5 w-5" />
-        </Link>
+        {/* Chat já está na barra inferior — aqui fica o modo discreto */}
+        <PrivacyToggle />
         <ThemeToggle />
         <Link href="/settings" aria-label="Perfil" className="pressable">
           <MemberAvatar

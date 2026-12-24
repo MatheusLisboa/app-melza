@@ -3,7 +3,14 @@ export type WorkspaceType = "PERSONAL" | "COUPLE" | "FAMILY" | "SHARED";
 export type CardType = "credit" | "debit";
 export type AccountType = "checking" | "savings" | "cash" | "investment";
 export type CategoryType = "expense" | "income" | "transfer";
-export type BillingCycle = "monthly" | "yearly" | "weekly";
+export type BillingCycle =
+  | "weekly"
+  | "monthly"
+  | "bimonthly"
+  | "quarterly"
+  | "semiannual"
+  | "yearly";
+export type RecurringKind = "subscription" | "bill" | "income";
 export type TransactionType =
   | "expense"
   | "income"
@@ -99,6 +106,8 @@ export interface Category {
   color: string;
   type: CategoryType;
   parent_id: string | null;
+  /** Orçamento mensal (migration 016) */
+  monthly_budget?: number | null;
   created_at: string;
 }
 
@@ -116,6 +125,40 @@ export interface Subscription {
   is_active: boolean;
   notes: string | null;
   logo_url: string | null;
+  created_at: string;
+  /** Contas fixas (migration 016) — opcionais p/ bancos sem a migration */
+  kind?: RecurringKind;
+  flow?: "expense" | "income";
+  amount_type?: "fixed" | "estimated";
+  icon?: string | null;
+  due_day?: number | null;
+  installments_total?: number;
+  installment_current?: number;
+  paid_by_member_id?: string | null;
+  consumer_share_percent?: number;
+}
+
+export interface Goal {
+  id: string;
+  workspace_id: string;
+  name: string;
+  icon: string | null;
+  target_amount: number;
+  saved_amount: number;
+  target_date: string | null;
+  is_archived: boolean;
+  created_by_member_id: string | null;
+  created_at: string;
+}
+
+export interface GoalContribution {
+  id: string;
+  goal_id: string;
+  workspace_id: string;
+  member_id: string | null;
+  amount: number;
+  note: string | null;
+  contributed_at: string;
   created_at: string;
 }
 

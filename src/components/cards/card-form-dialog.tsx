@@ -15,12 +15,12 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+  AdaptiveDialog as Dialog,
+  AdaptiveDialogContent as DialogContent,
+  AdaptiveDialogHeader as DialogHeader,
+  AdaptiveDialogTitle as DialogTitle,
+  AdaptiveDialogTrigger as DialogTrigger,
+} from "@/components/design-system/adaptive-dialog";
 import {
   Select,
   SelectContent,
@@ -145,7 +145,7 @@ export function CardFormDialog({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
+      <DialogTrigger>
         {trigger ?? (
           <Btn size="sm" icon={<Plus className="h-4 w-4" />}>
             Novo cartão

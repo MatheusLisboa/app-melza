@@ -16,7 +16,7 @@ export type AiProviderId = "groq" | "openai";
  * do adapter OpenAI-compat em multi-turno + tools).
  */
 export function getAiLanguageModel(
-  purpose: "chat" | "categorize" = "chat"
+  purpose: "chat" | "categorize" | "vision" = "chat"
 ):
   | { ok: true; provider: AiProviderId; model: LanguageModel }
   | { ok: false; code: "MISSING_API_KEY"; error: string } {
@@ -26,10 +26,14 @@ export function getAiLanguageModel(
 
   const groqModel = () => {
     const groq = createGroq({ apiKey: groqKey! });
+    // Visão (foto de boleto/nota): sobrescreva com AI_VISION_MODEL se o
+    // modelo for descontinuado no Groq.
     const id =
-      purpose === "chat"
-        ? "llama-3.3-70b-versatile"
-        : "llama-3.1-8b-instant";
+      purpose === "vision"
+        ? process.env.AI_VISION_MODEL?.trim() || "meta-llama/llama-4-scout-17b-16e-instruct"
+        : purpose === "chat"
+          ? "llama-3.3-70b-versatile"
+          : "llama-3.1-8b-instant";
     return {
       ok: true as const,
       provider: "groq" as const,
@@ -42,7 +46,9 @@ export function getAiLanguageModel(
     return {
       ok: true as const,
       provider: "openai" as const,
-      model: openai("gpt-4o-mini") as LanguageModel,
+      model: openai(
+        purpose === "vision" ? process.env.AI_VISION_MODEL?.trim() || "gpt-4o-mini" : "gpt-4o-mini"
+      ) as LanguageModel,
     };
   };
 

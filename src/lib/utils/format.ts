@@ -26,7 +26,21 @@ export function centsDigitsToNumber(digits: string): number {
   return parseInt(cleaned, 10) / 100;
 }
 
+/**
+ * Modo discreto: quando ligado (só no client), valores viram "R$ •••••".
+ * Setado por ThemeSync a partir do ui-store. Servidor sempre mostra valores.
+ */
+let hideValues = false;
+export const HIDDEN_AMOUNT = "R$ •••••";
+export function setHideValues(next: boolean) {
+  hideValues = next;
+}
+export function areValuesHidden() {
+  return hideValues;
+}
+
 export function formatCurrency(value: number, currency = "BRL"): string {
+  if (hideValues) return HIDDEN_AMOUNT;
   return new Intl.NumberFormat("pt-BR", {
     style: "currency",
     currency,

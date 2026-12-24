@@ -12,7 +12,7 @@ import {
   type SubscriptionInput,
 } from "@/lib/validations/subscriptions-loans";
 import { parsePaymentMethod } from "@/lib/utils/payment-method";
-import { addMonths, appToday, toISODate, todayISO } from "@/lib/utils/format";
+import { todayISO } from "@/lib/utils/format";
 
 export async function createSubscriptionAction(raw: SubscriptionInput) {
   const parsed = subscriptionSchema.safeParse(raw);
@@ -41,98 +41,6 @@ export async function createSubscriptionAction(raw: SubscriptionInput) {
   revalidatePath("/subscriptions");
   revalidatePath("/dashboard");
   return { success: true };
-}
-
-export async function toggleSubscriptionAction(id: string, isActive: boolean) {
-  const member = await requireMember();
-  const supabase = await createClient();
-  const { error } = await supabase
-    .from("subscriptions")
-    .update({ is_active: isActive })
-    .eq("id", id)
-    .eq("workspace_id", member.workspace_id);
-  if (error) return { error: error.message };
-  revalidatePath("/subscriptions");
-  return { success: true };
-}
-
-/**
- * Marca assinatura como paga neste ciclo:
- * cria lançamento + avança next_billing_date.
- */
-export async function paySubscriptionAction(subscriptionId: string) {
-  const member = await requireMember();
-  const supabase = await createClient();
-
-  const { data: sub, error: subError } = await supabase
-    .from("subscriptions")
-    .select("*")
-    .eq("id", subscriptionId)
-    .eq("workspace_id", member.workspace_id)
-    .single();
-
-  if (subError || !sub) {
-    return { error: subError?.message ?? "Assinatura não encontrada" };
-  }
-  if (!sub.is_active) {
-    return { error: "Assinatura inativa" };
-  }
-  if (!sub.card_id && !sub.account_id) {
-    return { error: "Defina cartão ou conta na assinatura antes de pagar" };
-  }
-
-  const payDate = sub.next_billing_date
-    ? sub.next_billing_date
-    : todayISO();
-
-  const { error: txError } = await supabase.from("transactions").insert({
-    workspace_id: member.workspace_id,
-    created_by_member_id: member.id,
-    paid_by_member_id: member.id,
-    consumer_member_id: member.id,
-    amount: Number(sub.amount),
-    currency: sub.currency || "BRL",
-    transaction_type: "expense",
-    description: sub.name,
-    notes: sub.notes,
-    category_id: sub.category_id,
-    card_id: sub.card_id,
-    account_id: sub.account_id,
-    subscription_id: sub.id,
-    is_recurring: true,
-    transaction_date: payDate,
-    status: "confirmed",
-    paid_at: new Date().toISOString(),
-  });
-
-  if (txError) return { error: txError.message };
-
-  const base = sub.next_billing_date
-    ? new Date(sub.next_billing_date + "T12:00:00")
-    : appToday();
-  let next = new Date(base);
-  if (sub.billing_cycle === "yearly") {
-    next = addMonths(base, 12);
-  } else if (sub.billing_cycle === "weekly") {
-    next = new Date(base);
-    next.setDate(next.getDate() + 7);
-  } else {
-    next = addMonths(base, 1);
-  }
-
-  const { error: updError } = await supabase
-    .from("subscriptions")
-    .update({ next_billing_date: toISODate(next) })
-    .eq("id", sub.id)
-    .eq("workspace_id", member.workspace_id);
-
-  if (updError) return { error: updError.message };
-
-  revalidatePath("/subscriptions");
-  revalidatePath("/transactions");
-  revalidatePath("/dashboard");
-  revalidatePath("/invoices");
-  return { success: true, next_billing_date: toISODate(next) };
 }
 
 export async function createLoanAction(raw: LoanInput) {

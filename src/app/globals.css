@@ -292,6 +292,13 @@
     font-family: var(--font-mono);
   }
 
+  /* Modo discreto: até o JS mascarar os valores, desfoca números */
+  html.privacy-boot .font-money,
+  html.privacy-boot .font-mono,
+  html.privacy-boot [data-money] {
+    filter: blur(8px);
+  }
+
   /* Soft overrides — inputs/selects legíveis em light e dark */
   input:not([type="checkbox"]):not([type="radio"]),
   textarea,

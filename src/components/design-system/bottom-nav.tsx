@@ -11,7 +11,10 @@ import {
   LayoutGrid,
   Wallet,
   Receipt,
-  Repeat,
+  CalendarClock,
+  CalendarDays,
+  PiggyBank,
+  Target,
   HandCoins,
   Users,
   BarChart3,
@@ -54,6 +57,9 @@ const MORE_PATHS = [
   "/accounts",
   "/invoices",
   "/subscriptions",
+  "/calendar",
+  "/goals",
+  "/budgets",
   "/loans",
   "/reports",
   "/entre-nos",
@@ -70,7 +76,10 @@ type MoreLink = {
 const MORE_LINKS: MoreLink[] = [
   { href: "/accounts", label: "Contas", icon: Wallet },
   { href: "/invoices", label: "Faturas", icon: Receipt },
-  { href: "/subscriptions", label: "Assinaturas", icon: Repeat },
+  { href: "/subscriptions", label: "Contas fixas", icon: CalendarClock },
+  { href: "/calendar", label: "Calendário", icon: CalendarDays },
+  { href: "/budgets", label: "Orçamentos", icon: Target },
+  { href: "/goals", label: "Metas", icon: PiggyBank },
   { href: "/loans", label: "Empréstimos", icon: HandCoins },
   { href: "/reports", label: "Relatórios", icon: BarChart3 },
   { href: "/entre-nos", label: "Entre Nós", icon: Users, sharedOnly: true },
@@ -148,7 +157,7 @@ export function BottomNav({
       >
         <ul
           className={cn(
-            "pointer-events-auto flex h-[60px] w-full max-w-md items-stretch justify-around gap-0.5",
+            "pointer-events-auto flex h-[64px] w-full max-w-md items-stretch justify-around gap-0.5",
             "rounded-[24px] border border-[var(--color-line)] px-1.5 py-1",
             "bg-[var(--color-card)]/92 shadow-lg backdrop-blur-xl transition-all duration-200",
             "dark:border-[var(--color-graphite)] dark:bg-[var(--color-night)]/92 dark:shadow-lg"
@@ -170,18 +179,23 @@ export function BottomNav({
                 >
                   <span
                     className={cn(
-                      "inline-flex max-w-full items-center gap-1 rounded-full px-3 py-1.5 transition-colors",
+                      "inline-flex max-w-full items-center gap-1 rounded-full px-3.5 py-1 transition-colors",
                       isActive
                         ? "bg-[var(--color-ink)] text-white dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
                         : "text-[var(--color-text-2)]"
                     )}
                   >
                     <Icon size={18} strokeWidth={isActive ? 2.25 : 1.75} />
-                    {isActive && (
-                      <span className="max-w-[3.75rem] truncate text-[10px] font-semibold tracking-wide">
-                        {label}
-                      </span>
+                  </span>
+                  <span
+                    className={cn(
+                      "max-w-full truncate text-[10.5px] leading-none",
+                      isActive
+                        ? "font-semibold text-[var(--color-text)]"
+                        : "font-medium text-[var(--color-text-2)]"
                     )}
+                  >
+                    {label}
                   </span>
                 </Link>
               </li>
@@ -201,7 +215,7 @@ export function BottomNav({
               ) : null}
               <span
                 className={cn(
-                  "inline-flex max-w-full items-center gap-1 rounded-full px-3 py-1.5 transition-colors",
+                  "inline-flex max-w-full items-center gap-1 rounded-full px-3.5 py-1 transition-colors",
                   active === "more"
                     ? "bg-[var(--color-ink)] text-white dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
                     : "text-[var(--color-text-2)]"
@@ -211,17 +225,17 @@ export function BottomNav({
                   size={18}
                   strokeWidth={active === "more" ? 2.25 : 1.75}
                 />
-                {active === "more" && (
-                  <span className="max-w-[3.75rem] truncate text-[10px] font-semibold tracking-wide">
-                    Mais
-                  </span>
-                )}
               </span>
-              {active !== "more" && (
-                <span className="mt-0.5 max-w-full truncate text-[9px] font-medium text-[var(--color-text-3)]">
-                  Mais
-                </span>
-              )}
+              <span
+                className={cn(
+                  "max-w-full truncate text-[10.5px] leading-none",
+                  active === "more"
+                    ? "font-semibold text-[var(--color-text)]"
+                    : "font-medium text-[var(--color-text-2)]"
+                )}
+              >
+                Mais
+              </span>
             </button>
           </li>
         </ul>

@@ -22,7 +22,6 @@ import {
 import type {
   WorkspaceMember,
   TransactionWithRelations,
-  Subscription,
 } from "@/types";
 import type { MembershipOption } from "@/components/shared/workspace-switcher";
 import {
@@ -44,6 +43,10 @@ import {
 import { workspaceAccent } from "@/lib/utils/workspace";
 import { setActiveWorkspaceAction } from "@/lib/actions/workspace";
 import { DashboardCardsSection } from "@/components/dashboard/cards-overview";
+import { MonthOutlook } from "@/components/dashboard/month-outlook";
+import { BudgetAlerts } from "@/components/dashboard/budget-alerts";
+import { CollapsibleSection } from "@/components/design-system/collapsible-section";
+import { spentByCategory } from "@/lib/finance/projection";
 import {
   paymentMethodCaption,
   resolvePaymentChannel,
@@ -237,25 +240,6 @@ export function DashboardClient({
     },
   });
 
-  const { data: upcoming = [] } = useQuery({
-    queryKey: ["dashboard", "subs", member.workspace_id],
-    staleTime: 2 * 60_000,
-    queryFn: async () => {
-      const supabase = createClient();
-      const { data, error } = await supabase
-        .from("subscriptions")
-        .select(
-          "id, name, amount, billing_cycle, next_billing_date, is_active, notes"
-        )
-        .eq("workspace_id", member.workspace_id)
-        .eq("is_active", true)
-        .order("next_billing_date", { ascending: true })
-        .limit(3);
-      if (error) throw error;
-      return (data ?? []) as Subscription[];
-    },
-  });
-
   /** Recentes: 90 dias (inclui fatura fora do mês civil) */
   const recentFrom = useMemo(() => {
     const d = new Date();
@@ -414,6 +398,8 @@ export function DashboardClient({
     }));
   }, [confirmedMonth]);
 
+  const spentMap = useMemo(() => spentByCategory(confirmedMonth), [confirmedMonth]);
+
   /** Despesas do mês agrupadas por forma de pagamento */
   const spendByChannel = useMemo(() => {
     const totals: Record<PaymentChannel, number> = {
@@ -513,6 +499,9 @@ export function DashboardClient({
           title={`Disponível · ${monthShort}`}
         />
       </div>
+
+      {/* Previsão do mês + contas a pagar */}
+      <MonthOutlook member={member} />
 
       {/* Recentes — MOVIDO PARA CIMA (mais importante) */}
       <div className="mt-6 px-5 md:px-6">
@@ -670,15 +659,20 @@ export function DashboardClient({
       {/* Cartões: ciclo atual, limite e gasto (sumiu na reorganização 7a11264) */}
       <DashboardCardsSection member={member} />
 
+      {/* Orçamentos perto do limite */}
+      <BudgetAlerts member={member} spent={spentMap} />
+
       {/* Como pagou este mês */}
       {(spendByChannel.cashOut > 0 ||
         spendByChannel.onCard > 0 ||
         spendByChannel.rows.length > 0) && (
-        <div className="mt-6 px-5 md:px-6">
-          <SectionHeader
-            title="Como você pagou"
-            subtitle={monthLabel}
-          />
+        <CollapsibleSection
+          title="Como você pagou"
+          subtitle={monthLabel}
+          storageKey="dash-channels"
+          defaultOpen={false}
+          summary={formatCurrency(spendByChannel.cashOut + spendByChannel.onCard)}
+        >
 
           <div className="mb-2.5 grid grid-cols-2 gap-2.5">
             <div className="rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-3.5">
@@ -759,13 +753,12 @@ export function DashboardClient({
               })}
             </div>
           )}
-        </div>
+        </CollapsibleSection>
       )}
 
       {/* Shared: por membro */}
       {isShared && byPerson.length > 0 && (
-        <div className="mt-6 px-5 md:px-6">
-          <SectionHeader title="Por membro" subtitle={monthLabel} />
+        <CollapsibleSection title="Por membro" subtitle={monthLabel} storageKey="dash-members">
           <div className="flex flex-col gap-2.5">
             {byPerson.map(({ member: m, income, expenses }) => {
               const saved = income - expenses;
@@ -816,18 +809,19 @@ export function DashboardClient({
               );
             })}
           </div>
-        </div>
+        </CollapsibleSection>
       )}
 
       {/* Categorias */}
       {byCategory.length > 0 && (
-        <div className="mt-6 px-5 md:px-6">
-          <SectionHeader
-            title="Categorias"
-            subtitle={`Maiores gastos · ${monthLabel}`}
-            href="/reports"
-            linkLabel="Relatório"
-          />
+        <CollapsibleSection
+          title="Categorias"
+          subtitle={`Maiores gastos · ${monthLabel}`}
+          storageKey="dash-categories"
+          href="/reports"
+          linkLabel="Relatório"
+          summary={byCategory[0] ? `${byCategory[0].emoji} ${byCategory[0].name}` : undefined}
+        >
           <div className="overflow-hidden rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] px-4 py-1">
             {byCategory.map(({ emoji, name: catName, total, pct }, i) => (
               <div
@@ -857,60 +851,8 @@ export function DashboardClient({
               </div>
             ))}
           </div>
-        </div>
+        </CollapsibleSection>
       )}
-
-      {/* Próximas contas */}
-      <div className="mt-6 px-5 md:px-6">
-        <SectionHeader
-          title="Próximas contas"
-          large
-          href="/subscriptions"
-          linkLabel="Ver todas"
-        />
-        {upcoming.length === 0 ? (
-          <div className="rounded-[14px] border border-dashed border-[var(--color-line)] bg-[var(--color-card)] px-4 py-5">
-            <p className="text-sm text-[var(--color-text-2)]">
-              Nenhuma assinatura próxima.
-            </p>
-            <Link
-              href="/subscriptions"
-              className="mt-1 inline-block text-[13px] font-medium text-[var(--color-text)] underline-offset-2 hover:underline"
-            >
-              Cadastrar assinatura
-            </Link>
-          </div>
-        ) : (
-          <div className="overflow-hidden rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)]">
-            {upcoming.map((item, i) => (
-              <div
-                key={item.id}
-                className={cn(
-                  "flex items-center gap-3 px-4 py-3.5",
-                  i > 0 && "border-t border-[var(--color-line)]"
-                )}
-              >
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-chip)] text-base">
-                  🔁
-                </div>
-                <p className="min-w-0 flex-1 truncate text-[14px] font-medium text-[var(--color-text)]">
-                  {item.name}
-                </p>
-                <div className="text-right">
-                  <p className="font-mono text-[13px] font-medium text-[var(--color-text)]">
-                    {formatCurrency(Number(item.amount))}
-                  </p>
-                  <p className="text-[11px] text-[var(--color-text-2)]">
-                    {item.next_billing_date
-                      ? formatDate(item.next_billing_date)
-                      : "—"}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
 
       <TransactionFormDialog
         member={member}

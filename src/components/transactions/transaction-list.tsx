@@ -2,8 +2,13 @@
 
 import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import { useQuery } from "@tanstack/react-query";
-import { Search, SlidersHorizontal } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Eye, Search, SlidersHorizontal, Trash2 } from "lucide-react";
+import { toast } from "sonner";
+import { deleteTransactionAction } from "@/lib/actions/transactions";
+import { invalidateFinanceQueries } from "@/lib/finance/invalidate";
+import { SwipeRow } from "@/components/design-system/swipe-row";
+import { haptic } from "@/lib/utils/haptics";
 import { createClient } from "@/lib/supabase/client";
 import { useCards, useWorkspaceMembers } from "@/lib/hooks/use-finance";
 import type { Category, WorkspaceMember, TransactionWithRelations } from "@/types";
@@ -70,6 +75,16 @@ export function TransactionsPageClient({ member }: { member: WorkspaceMember }) 
   const [search, setSearch] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [detailId, setDetailId] = useState<string | null>(null);
+  const qc = useQueryClient();
+
+  async function quickDelete(id: string, label: string) {
+    if (!window.confirm(`Excluir "${label}"?`)) return;
+    const res = await deleteTransactionAction(id);
+    if (res?.error) return toast.error(res.error);
+    haptic("success");
+    toast.success("Lançamento excluído");
+    invalidateFinanceQueries(qc);
+  }
   const [createOpen, setCreateOpen] = useState(false);
 
   const { data: cards = [] } = useCards(member.workspace_id);
@@ -387,6 +402,28 @@ export function TransactionsPageClient({ member }: { member: WorkspaceMember }) 
                           i > 0 && "border-t border-[var(--color-line-soft)]"
                         )}
                       >
+                        <SwipeRow
+                          actions={[
+                            {
+                              key: "open",
+                              label: "Detalhes",
+                              icon: <Eye className="h-4 w-4" />,
+                              onAction: () => setDetailId(tx.id),
+                            },
+                            // Compra parcelada agrupada / acerto: excluir só pelo detalhe
+                            ...(tx.purchaseInstallments || isSettlement
+                              ? []
+                              : [
+                                  {
+                                    key: "delete",
+                                    label: "Excluir",
+                                    tone: "danger" as const,
+                                    icon: <Trash2 className="h-4 w-4" />,
+                                    onAction: () => quickDelete(tx.id, tx.displayDescription),
+                                  },
+                                ]),
+                          ]}
+                        >
                         <TxRow
                           embedded
                           emoji={
@@ -422,6 +459,7 @@ export function TransactionsPageClient({ member }: { member: WorkspaceMember }) 
                           cardOwner={cardOwner}
                           onClick={() => setDetailId(tx.id)}
                         />
+                        </SwipeRow>
                       </div>
                     );
                   })}

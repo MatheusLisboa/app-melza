@@ -21,6 +21,7 @@ import { WorkspaceRealtime } from "@/components/shared/workspace-realtime";
 import { useEntreNosDebt } from "@/lib/hooks/use-entre-nos";
 import { formatCurrency } from "@/lib/utils/format";
 import Link from "next/link";
+import { PullToRefresh } from "@/components/shared/pull-to-refresh";
 
 type ShellData = {
   member: WorkspaceMember;
@@ -199,9 +200,9 @@ function ShellChrome({
             </span>
           </Link>
         ) : null}
-        <main className="app-main min-h-0 flex-1 overflow-y-auto overscroll-y-contain">
+        <PullToRefresh className="app-main min-h-0 flex-1 overflow-y-auto overscroll-y-contain">
           {children}
-        </main>
+        </PullToRefresh>
         <MobileNav
           wsColor={wsColor}
           showEntreNos={showEntreNos}

@@ -70,6 +70,14 @@ export default function RootLayout({
       className={cn(inter.variable, jetbrainsMono.variable)}
       suppressHydrationWarning
     >
+      <head>
+        {/* Modo discreto sem "piscar" valores antes da hidratação */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var s=JSON.parse(localStorage.getItem("melza-ui")||"{}");if(s&&s.state&&s.state.hideValues){document.documentElement.classList.add("privacy","privacy-boot")}}catch(e){}`,
+          }}
+        />
+      </head>
       <body
         className={cn(
           "min-h-screen bg-[var(--color-page)] font-sans text-[var(--color-text)] antialiased",

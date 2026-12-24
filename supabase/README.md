@@ -22,6 +22,7 @@ Migrations adicionais:
 - `010`–`013` — tipo settlement, split/contas pessoais, realtime, push
 - **`014_security_hardening.sql`** — **obrigatória**: bloqueia INSERT direto em `workspace_members` (antes qualquer usuário logado podia entrar num workspace pelo UUID), UPDATE de workspace/convite só owner
 - **`015_ai_pending_writes_and_rate_limits.sql`** — prévias do chat IA e rate limit compartilhados entre instâncias
+- **`016_contas_fixas_budgets_goals.sql`** — contas fixas (tipo, valor estimado, parcelas, ciclos bimestral/trimestral/semestral), orçamento mensal por categoria, metas e aportes
 Confirme antes (SQL):
 
 ```sql
