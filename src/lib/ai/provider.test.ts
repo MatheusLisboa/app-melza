@@ -1,7 +1,7 @@
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { createServer, type Server } from "node:http";
 import { generateText } from "ai";
-import { getAiLanguageModel, samplingFor } from "./provider";
+import { getAiLanguageModel, normalizeBaseUrl, samplingFor } from "./provider";
 
 let server: Server;
 let port = 0;
@@ -76,6 +76,24 @@ describe("AI provider proxy", () => {
     await generateText({ model: ai.model, prompt: "oi", ...samplingFor(ai, 0.2) });
     expect(seen[0].body?.temperature).toBe(0.2);
     expect(seen[0].auth).toBeUndefined();
+  });
+
+  it("normaliza AI_BASE_URL colado com /models ou /chat/completions", () => {
+    expect(normalizeBaseUrl("https://p.example/v1/models")).toBe("https://p.example/v1");
+    expect(normalizeBaseUrl("https://p.example/v1/models/")).toBe("https://p.example/v1");
+    expect(normalizeBaseUrl("https://p.example/v1/chat/completions")).toBe("https://p.example/v1");
+    expect(normalizeBaseUrl("https://p.example/v1/")).toBe("https://p.example/v1");
+    expect(normalizeBaseUrl("https://p.example/api/openai/v1")).toBe("https://p.example/api/openai/v1");
+  });
+
+  it("chama /v1/chat/completions mesmo com base em /models", async () => {
+    process.env.AI_PROVIDER = "proxy";
+    process.env.AI_BASE_URL = `http://127.0.0.1:${port}/v1/models`;
+    process.env.AI_MODEL_CHAT = "m";
+    const ai = getAiLanguageModel("chat");
+    if (!ai.ok) throw new Error(ai.error);
+    await generateText({ model: ai.model, prompt: "oi" });
+    expect(seen[0].url).toBe("/v1/chat/completions");
   });
 
   it("auto prefere o proxy configurado", () => {

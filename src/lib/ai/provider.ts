@@ -20,6 +20,16 @@ type Result =
 const env = (k: string) => process.env[k]?.trim() || undefined;
 
 /**
+ * Normaliza AI_BASE_URL para a raiz da API (…/v1). Aceita enganos comuns:
+ * colar a URL de /models ou de /chat/completions.
+ */
+export function normalizeBaseUrl(url: string): string {
+  let u = url.trim().replace(/\/+$/, "");
+  u = u.replace(/\/(chat\/completions|completions|models|responses)$/i, "");
+  return u.replace(/\/+$/, "");
+}
+
+/**
  * Modelo por finalidade. Sobrescreva com:
  * - AI_MODEL_CHAT   — chat, resumo do mês, leitura de fatura PDF
  * - AI_MODEL_FAST   — categorização (barata e rápida)
@@ -91,7 +101,7 @@ export function getAiLanguageModel(purpose: AiPurpose = "chat"): Result {
     const modelId = modelFor(purpose, { chat, categorize: chat, vision: chat });
     const provider = createOpenAICompatible({
       name: "proxy",
-      baseURL: proxyUrl.replace(/\/+$/, ""),
+      baseURL: normalizeBaseUrl(proxyUrl),
       apiKey: env("AI_API_KEY"),
       includeUsage: true,
       // json_schema nativo só se o proxy/modelo suportar; senão usa JSON mode

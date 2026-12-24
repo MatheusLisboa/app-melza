@@ -74,9 +74,20 @@ export function mapAiProviderError(error: unknown): {
   ) {
     return {
       message:
-        "Chave de IA inválida. Verifique GROQ_API_KEY (console.groq.com) no .env.local / Vercel e reinicie.",
+        "Chave de IA inválida. Verifique AI_API_KEY (proxy) ou GROQ_API_KEY na Vercel e faça redeploy.",
       code: "INVALID_API_KEY",
       status: 401,
+    };
+  }
+
+  if (statusCode === 404 || statusCode === 405) {
+    return {
+      message:
+        statusCode === 405
+          ? "O servidor de IA recusou a chamada (405). Confira se AI_BASE_URL aponta para a raiz da API, terminando em /v1."
+          : "Modelo ou endereço da IA não encontrado (404). Confira AI_MODEL_CHAT e AI_BASE_URL.",
+      code: "AI_ENDPOINT",
+      status: 502,
     };
   }
 
