@@ -28,7 +28,10 @@ export async function updateSession(request: NextRequest) {
     pathname.startsWith("/forgot-password") ||
     pathname.startsWith("/reset-password") ||
     pathname.startsWith("/terms") ||
-    pathname.startsWith("/privacy");
+    pathname.startsWith("/privacy") ||
+    // Vitrine do design system: só em dev ou com DS_SHOWCASE=1
+    (pathname.startsWith("/design-system") &&
+      (process.env.NODE_ENV !== "production" || process.env.DS_SHOWCASE === "1"));
 
   const isPublicAsset =
     pathname.startsWith("/_next") ||
