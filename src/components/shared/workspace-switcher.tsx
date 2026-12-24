@@ -115,7 +115,7 @@ export function WorkspaceSwitcher({
         </DropdownMenuContent>
       </DropdownMenu>
       {error && (
-        <p className="mt-1 px-2 text-[11px] text-[#EF4444]">{error}</p>
+        <p className="mt-1 px-2 text-[11px] text-[var(--color-expense)]">{error}</p>
       )}
     </div>
   );

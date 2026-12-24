@@ -5,7 +5,6 @@ import { useQuery } from "@tanstack/react-query";
 import { createClient } from "@/lib/supabase/client";
 import { useCards, useWorkspaceMembers } from "@/lib/hooks/use-finance";
 import {
-  ENTRE_NOS_TX_LIMIT,
   ENTRE_NOS_TX_SELECT,
   computeEntreNosSettlement,
   enrichEntreNosTxsWithCards,
@@ -16,6 +15,7 @@ import {
 import { isSharedWorkspace } from "@/lib/utils/workspace";
 import { startOfMonth } from "@/lib/utils/format";
 import type { WorkspaceMember } from "@/types";
+import { fetchAllRowsResult } from "@/lib/supabase/fetch-all";
 
 const REMINDER_DAYS = 7;
 
@@ -39,16 +39,18 @@ export function useEntreNosDebt(member: WorkspaceMember | null | undefined) {
     queryFn: async () => {
       const supabase = createClient();
       const range = entreNosMonthQueryRange(startOfMonth(new Date()));
-      const { data, error } = await supabase
-        .from("transactions")
-        .select(ENTRE_NOS_TX_SELECT)
-        .eq("workspace_id", workspaceId!)
-        .in("transaction_type", ["expense", "loan_given", "settlement"])
-        .neq("status", "cancelled")
-        .gte("transaction_date", range.from)
-        .lte("transaction_date", range.to)
-        .order("transaction_date", { ascending: false })
-        .limit(ENTRE_NOS_TX_LIMIT);
+      const { data, error } = await fetchAllRowsResult(() =>
+        supabase
+          .from("transactions")
+          .select(ENTRE_NOS_TX_SELECT)
+          .eq("workspace_id", workspaceId!)
+          .in("transaction_type", ["expense", "loan_given", "settlement"])
+          .neq("status", "cancelled")
+          .gte("transaction_date", range.from)
+          .lte("transaction_date", range.to)
+          .order("transaction_date", { ascending: false })
+          .order("id")
+      );
       if (error) throw new Error(error.message);
       return (data ?? []) as EntreNosTx[];
     },

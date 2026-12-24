@@ -33,6 +33,7 @@ import {
 } from "@/components/ui/select";
 import { collapseInstallmentPurchases } from "@/lib/finance/collapse-installments";
 import { cn } from "@/lib/utils";
+import { fetchAllRowsResult } from "@/lib/supabase/fetch-all";
 
 const TransactionFormDialog = dynamic(
   () =>
@@ -113,28 +114,31 @@ export function TransactionsPageClient({ member }: { member: WorkspaceMember }) 
     queryFn: async () => {
       const supabase = createClient();
       // Sem embed de accounts — há 2 FKs (account_id / transfer_to_account_id)
-      let query = supabase
-        .from("transactions")
-        .select(
+      const build = () => {
+        let query = supabase
+          .from("transactions")
+          .select(
+            `
+            *,
+            category:categories(id, name, icon, color),
+            card:cards(id, name, owner_member_id, bank)
           `
-          *,
-          category:categories(id, name, icon, color),
-          card:cards(id, name, owner_member_id, bank)
-        `
-        )
-        .eq("workspace_id", member.workspace_id)
-        .gte("transaction_date", from)
-        .lte("transaction_date", to)
-        .neq("status", "cancelled")
-        .order("transaction_date", { ascending: false })
-        .limit(500);
+          )
+          .eq("workspace_id", member.workspace_id)
+          .gte("transaction_date", from)
+          .lte("transaction_date", to)
+          .neq("status", "cancelled")
+          .order("transaction_date", { ascending: false })
+          .order("id");
 
-      if (cardId !== "all") query = query.eq("card_id", cardId);
-      if (categoryId !== "all") query = query.eq("category_id", categoryId);
-      if (paidBy !== "all") query = query.eq("paid_by_member_id", paidBy);
-      if (txType !== "all") query = query.eq("transaction_type", txType);
+        if (cardId !== "all") query = query.eq("card_id", cardId);
+        if (categoryId !== "all") query = query.eq("category_id", categoryId);
+        if (paidBy !== "all") query = query.eq("paid_by_member_id", paidBy);
+        if (txType !== "all") query = query.eq("transaction_type", txType);
+        return query;
+      };
 
-      const { data, error: qError } = await query;
+      const { data, error: qError } = await fetchAllRowsResult(build);
       if (qError) throw new Error(qError.message);
       return data as TransactionWithRelations[];
     },

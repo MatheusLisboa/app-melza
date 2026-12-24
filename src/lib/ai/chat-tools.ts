@@ -19,14 +19,14 @@ import {
 } from "@/lib/finance/card-cycle";
 import {
   computeEntreNosSettlement,
-  ENTRE_NOS_TX_LIMIT,
   ENTRE_NOS_TX_SELECT,
   entreNosMonthQueryRange,
   filterEntreNosTxsForMonth,
 } from "@/lib/finance/entre-nos";
 import { listInvoiceCycles } from "@/lib/utils/invoice-cycle";
 import { encodePaymentMethod } from "@/lib/utils/payment-method";
-import { toISODate, startOfMonth } from "@/lib/utils/format";
+import { appToday, startOfMonth, toISODate, todayISO } from "@/lib/utils/format";
+import { fetchAllRowsResult } from "@/lib/supabase/fetch-all";
 
 type Supabase = Awaited<ReturnType<typeof createClient>>;
 
@@ -333,7 +333,7 @@ export function buildChatTools(opts: {
 
         return {
           cards: list.map((c) => {
-            const cycle = getCurrentInvoiceCycle(c);
+            const cycle = getCurrentInvoiceCycle(c, appToday());
             const cardTxs = byCard.get(c.id) ?? [];
             const { cycleSpend, futureCommitted, committed } =
               sumCardCommittedLimit(cardTxs, cycle);
@@ -392,12 +392,12 @@ export function buildChatTools(opts: {
             const cycles = listInvoiceCycles(card.closing_day, card.due_day, {
               past: 4,
               future: 2,
-            });
+            }, appToday());
             const cycle =
               (cycleKey
                 ? cycles.find((c) => c.key === cycleKey)
                 : cycles.find((c) => c.isCurrent)) ??
-              getCurrentInvoiceCycle(card);
+              getCurrentInvoiceCycle(card, appToday());
             if (!cycle) return null;
             return { card, cycle };
           })
@@ -496,18 +496,20 @@ export function buildChatTools(opts: {
           };
         }
 
-        const month = startOfMonth(new Date());
+        const month = startOfMonth(appToday());
         const range = entreNosMonthQueryRange(month);
-        const { data: txsRaw, error } = await supabase
-          .from("transactions")
-          .select(ENTRE_NOS_TX_SELECT)
-          .eq("workspace_id", workspaceId)
-          .in("transaction_type", ["expense", "loan_given", "settlement"])
-          .neq("status", "cancelled")
-          .gte("transaction_date", range.from)
-          .lte("transaction_date", range.to)
-          .order("transaction_date", { ascending: false })
-          .limit(ENTRE_NOS_TX_LIMIT);
+        const { data: txsRaw, error } = await fetchAllRowsResult(() =>
+          supabase
+            .from("transactions")
+            .select(ENTRE_NOS_TX_SELECT)
+            .eq("workspace_id", workspaceId)
+            .in("transaction_type", ["expense", "loan_given", "settlement"])
+            .neq("status", "cancelled")
+            .gte("transaction_date", range.from)
+            .lte("transaction_date", range.to)
+            .order("transaction_date", { ascending: false })
+            .order("id")
+        );
         if (error) return { error: error.message };
 
         const txs = filterEntreNosTxsForMonth(
@@ -703,7 +705,7 @@ export function buildChatTools(opts: {
           description,
           amount,
           type,
-          date: date || toISODate(new Date()),
+          date: date || todayISO(),
           payment: resolvedName,
           channel,
           payment_method,
@@ -712,7 +714,7 @@ export function buildChatTools(opts: {
         };
 
         if (!doConfirm) {
-          const id = stashAiWritePreview({
+          const id = await stashAiWritePreview(supabase, {
             memberId: member.id,
             workspaceId,
             kind: "createTransaction",
@@ -735,7 +737,7 @@ export function buildChatTools(opts: {
           };
         }
 
-        const gate = consumeAiWritePreview({
+        const gate = await consumeAiWritePreview(supabase, {
           previewId,
           memberId: member.id,
           workspaceId,
@@ -748,7 +750,7 @@ export function buildChatTools(opts: {
           description,
           amount,
           transaction_type: type,
-          transaction_date: date || toISODate(new Date()),
+          transaction_date: date || todayISO(),
           category_id,
           paid_by_member_id: member.id,
           consumer_member_id: member.id,
@@ -829,12 +831,12 @@ export function buildChatTools(opts: {
         const cycles = listInvoiceCycles(card.closing_day, card.due_day, {
           past: 4,
           future: 1,
-        });
+        }, appToday());
         const cycle =
           (cycleKey
             ? cycles.find((c) => c.key === cycleKey)
             : cycles.find((c) => c.isCurrent)) ??
-          getCurrentInvoiceCycle(card);
+          getCurrentInvoiceCycle(card, appToday());
         if (!cycle) return { error: "Ciclo não encontrado" };
 
         const { data: txs } = await supabase
@@ -890,7 +892,7 @@ export function buildChatTools(opts: {
         };
 
         if (!doConfirm) {
-          const id = stashAiWritePreview({
+          const id = await stashAiWritePreview(supabase, {
             memberId: member.id,
             workspaceId,
             kind: "payInvoice",
@@ -911,7 +913,7 @@ export function buildChatTools(opts: {
           };
         }
 
-        const gate = consumeAiWritePreview({
+        const gate = await consumeAiWritePreview(supabase, {
           previewId,
           memberId: member.id,
           workspaceId,
@@ -928,7 +930,7 @@ export function buildChatTools(opts: {
           cycleFrom: cycle.from,
           cycleTo: cycle.to,
           cardName: card.name,
-          paymentDate: toISODate(new Date()),
+          paymentDate: todayISO(),
           notes: "Pago via Chat IA",
         });
 
@@ -1014,7 +1016,7 @@ export function buildChatTools(opts: {
         };
 
         if (!doConfirm) {
-          const id = stashAiWritePreview({
+          const id = await stashAiWritePreview(supabase, {
             memberId: member.id,
             workspaceId,
             kind: "createSubscription",
@@ -1035,7 +1037,7 @@ export function buildChatTools(opts: {
           };
         }
 
-        const gate = consumeAiWritePreview({
+        const gate = await consumeAiWritePreview(supabase, {
           previewId,
           memberId: member.id,
           workspaceId,
@@ -1116,7 +1118,7 @@ export function buildChatTools(opts: {
         };
 
         if (!doConfirm) {
-          const id = stashAiWritePreview({
+          const id = await stashAiWritePreview(supabase, {
             memberId: member.id,
             workspaceId,
             kind: "batchCategorize",
@@ -1131,7 +1133,7 @@ export function buildChatTools(opts: {
           };
         }
 
-        const gate = consumeAiWritePreview({
+        const gate = await consumeAiWritePreview(supabase, {
           previewId,
           memberId: member.id,
           workspaceId,

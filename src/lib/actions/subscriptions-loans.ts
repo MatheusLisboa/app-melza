@@ -12,7 +12,7 @@ import {
   type SubscriptionInput,
 } from "@/lib/validations/subscriptions-loans";
 import { parsePaymentMethod } from "@/lib/utils/payment-method";
-import { addMonths, toISODate } from "@/lib/utils/format";
+import { addMonths, appToday, toISODate, todayISO } from "@/lib/utils/format";
 
 export async function createSubscriptionAction(raw: SubscriptionInput) {
   const parsed = subscriptionSchema.safeParse(raw);
@@ -83,7 +83,7 @@ export async function paySubscriptionAction(subscriptionId: string) {
 
   const payDate = sub.next_billing_date
     ? sub.next_billing_date
-    : toISODate(new Date());
+    : todayISO();
 
   const { error: txError } = await supabase.from("transactions").insert({
     workspace_id: member.workspace_id,
@@ -109,7 +109,7 @@ export async function paySubscriptionAction(subscriptionId: string) {
 
   const base = sub.next_billing_date
     ? new Date(sub.next_billing_date + "T12:00:00")
-    : new Date();
+    : appToday();
   let next = new Date(base);
   if (sub.billing_cycle === "yearly") {
     next = addMonths(base, 12);
@@ -207,7 +207,7 @@ export async function createLoanAction(raw: LoanInput) {
         account_id: payment.kind === "account" ? payment.id : null,
         third_party_id,
         loan_id: loan.id,
-        transaction_date: new Date().toISOString().slice(0, 10),
+        transaction_date: todayISO(),
         status: "confirmed",
         paid_at: new Date().toISOString(),
       });

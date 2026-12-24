@@ -28,6 +28,7 @@ import {
 } from "@/components/design-system";
 import { cn } from "@/lib/utils";
 import { formatCurrency, formatDate } from "@/lib/utils/format";
+import { fetchAllRowsResult } from "@/lib/supabase/fetch-all";
 
 const NubankInvoiceImportDialog = dynamic(
   () =>
@@ -104,25 +105,27 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
     enabled: Boolean(effectiveCardId && cycle),
     queryFn: async () => {
       const supabase = createClient();
-      const { data, error: qError } = await supabase
-        .from("transactions")
-        .select(
+      const { data, error: qError } = await fetchAllRowsResult(() =>
+        supabase
+          .from("transactions")
+          .select(
+            `
+            id, amount, description, transaction_type, status, transaction_date,
+            category_id, card_id, paid_by_member_id, consumer_member_id,
+            consumer_share_percent, is_installment, installment_number,
+            total_installments,
+            category:categories(id, name, icon, color),
+            card:cards(id, name, owner_member_id, bank)
           `
-          id, amount, description, transaction_type, status, transaction_date,
-          category_id, card_id, paid_by_member_id, consumer_member_id,
-          consumer_share_percent, is_installment, installment_number,
-          total_installments,
-          category:categories(id, name, icon, color),
-          card:cards(id, name, owner_member_id, bank)
-        `
-        )
-        .eq("workspace_id", member.workspace_id)
-        .eq("card_id", effectiveCardId)
-        .gte("transaction_date", cycle!.from)
-        .lte("transaction_date", cycle!.to)
-        .neq("status", "cancelled")
-        .order("transaction_date", { ascending: false })
-        .limit(400);
+          )
+          .eq("workspace_id", member.workspace_id)
+          .eq("card_id", effectiveCardId)
+          .gte("transaction_date", cycle!.from)
+          .lte("transaction_date", cycle!.to)
+          .neq("status", "cancelled")
+          .order("transaction_date", { ascending: false })
+          .order("id")
+      );
       if (qError) throw new Error(qError.message);
       return data as TransactionWithRelations[];
     },
@@ -298,7 +301,7 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
                     className={cn(
                       "touch-target flex min-w-[132px] shrink-0 flex-col justify-center rounded-xl border px-3.5 py-2.5 text-left transition-colors",
                       active
-                        ? "border-[var(--color-ink)] bg-[var(--color-chip)]"
+                        ? "border-[var(--color-text)] bg-[var(--color-chip)]"
                         : "border-[var(--color-line)] bg-[var(--color-card)]"
                     )}
                   >
@@ -312,12 +315,7 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
                         )}
                       />
                       <span
-                        className={cn(
-                          "truncate text-[13px] font-medium",
-                          active
-                            ? "text-[var(--color-text)]"
-                            : "text-[var(--color-night)]"
-                        )}
+                        className="truncate text-[13px] font-medium text-[var(--color-text)]"
                       >
                         {c.name}
                       </span>
@@ -346,7 +344,7 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
                         className={cn(
                           "touch-target shrink-0 rounded-lg px-3 py-2 text-[13px] font-medium capitalize transition-colors",
                           active
-                            ? "bg-[var(--color-ink)] text-white"
+                            ? "bg-[var(--color-ink)] text-white dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
                             : "bg-[var(--color-chip)] text-[var(--color-text-2)]"
                         )}
                       >

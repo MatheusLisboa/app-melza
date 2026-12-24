@@ -19,6 +19,9 @@ Migrations adicionais:
 - **`007_delete_workspace_rpc.sql`** — exclusão real via RPC (necessária)
 - **`008_avatar_url.sql`** — `avatar_url` + política/bucket `avatars` (foto de perfil)
 - **`009_security_rls.sql`** — endurece invites + roles (obrigatória)
+- `010`–`013` — tipo settlement, split/contas pessoais, realtime, push
+- **`014_security_hardening.sql`** — **obrigatória**: bloqueia INSERT direto em `workspace_members` (antes qualquer usuário logado podia entrar num workspace pelo UUID), UPDATE de workspace/convite só owner
+- **`015_ai_pending_writes_and_rate_limits.sql`** — prévias do chat IA e rate limit compartilhados entre instâncias
 Confirme antes (SQL):
 
 ```sql

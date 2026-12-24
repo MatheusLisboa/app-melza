@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { generateObject } from "ai";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
-import { clientIp, rateLimit } from "@/lib/security/rate-limit";
+import { clientIp, rateLimitShared } from "@/lib/security/rate-limit";
 import { getAiLanguageModel } from "@/lib/ai/provider";
 
 const bodySchema = z.object({
@@ -18,7 +18,7 @@ const bodySchema = z.object({
  */
 export async function POST(request: Request) {
   try {
-    const limited = rateLimit({
+    const limited = await rateLimitShared({
       key: `ai-cat:${clientIp(request)}`,
       limit: 30,
       windowMs: 60 * 1000,

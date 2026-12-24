@@ -3,7 +3,7 @@ import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { requireMember } from "@/lib/supabase/workspace";
 import { parsePaymentMethod } from "@/lib/utils/payment-method";
-import { clientIp, rateLimit } from "@/lib/security/rate-limit";
+import { clientIp, rateLimitShared } from "@/lib/security/rate-limit";
 
 const bodySchema = z.object({
   paymentMethod: z.string().min(1),
@@ -26,7 +26,7 @@ const bodySchema = z.object({
  */
 export async function POST(request: Request) {
   try {
-    const limited = rateLimit({
+    const limited = await rateLimitShared({
       key: `import:${clientIp(request)}`,
       limit: 10,
       windowMs: 60 * 60 * 1000,

@@ -247,7 +247,7 @@ export function AccountFormDialog({
                   className={cn(
                     "rounded-xl border px-3 py-2.5 text-left text-[13px] transition-colors",
                     form.watch("is_shared") !== false
-                      ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white"
+                      ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white dark:border-[var(--color-pearl)] dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
                       : "border-[var(--color-fog)] bg-[var(--color-card)] text-[var(--color-text)]"
                   )}
                 >
@@ -262,7 +262,7 @@ export function AccountFormDialog({
                   className={cn(
                     "rounded-xl border px-3 py-2.5 text-left text-[13px] transition-colors",
                     form.watch("is_shared") === false
-                      ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white"
+                      ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white dark:border-[var(--color-pearl)] dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
                       : "border-[var(--color-fog)] bg-[var(--color-card)] text-[var(--color-text)]"
                   )}
                 >

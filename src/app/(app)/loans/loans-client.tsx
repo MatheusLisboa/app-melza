@@ -352,7 +352,7 @@ function LoanFormDialog({
               onChange={(v) => form.setValue("payment_method", v)}
             />
           </div>
-          {error && <p className="text-sm text-[#EF4444]">{error}</p>}
+          {error && <p className="text-sm text-[var(--color-expense)]">{error}</p>}
           <Btn type="submit" fullWidth disabled={submitting}>
             {submitting ? "Salvando…" : "Salvar"}
           </Btn>
@@ -445,7 +445,7 @@ function RepayDialog({
             <Label>Data</Label>
             <Input type="date" {...form.register("transaction_date")} />
           </div>
-          {error && <p className="text-sm text-[#EF4444]">{error}</p>}
+          {error && <p className="text-sm text-[var(--color-expense)]">{error}</p>}
           <Btn type="submit" fullWidth disabled={submitting}>
             {submitting ? "Salvando…" : "Confirmar"}
           </Btn>

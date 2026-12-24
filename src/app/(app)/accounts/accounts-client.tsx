@@ -185,7 +185,7 @@ export function AccountsPageClient({ member }: { member: WorkspaceMember }) {
                   />
                   <button
                     type="button"
-                    className="shrink-0 text-[11px] text-[#EF4444]/80"
+                    className="shrink-0 text-[11px] text-[var(--color-expense)]/80"
                     onClick={() => {
                       accountMutations.deactivate.mutate(account.id, {
                         onSuccess: () => toast.success("Conta desativada"),

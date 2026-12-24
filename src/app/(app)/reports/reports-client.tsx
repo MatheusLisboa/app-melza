@@ -32,6 +32,7 @@ import {
 import { Download, TrendingDown, TrendingUp } from "lucide-react";
 import { CsvImportCard } from "@/components/transactions/csv-import";
 import { cn } from "@/lib/utils";
+import { fetchAllRowsResult } from "@/lib/supabase/fetch-all";
 
 export function ReportsClient({ member }: { member: WorkspaceMember }) {
   const now = useMemo(() => new Date(), []);
@@ -87,30 +88,33 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
     ],
     queryFn: async () => {
       const supabase = createClient();
-      let q = supabase
-        .from("transactions")
-        .select(
+      const build = () => {
+        let q = supabase
+          .from("transactions")
+          .select(
+            `
+            id, amount, description, transaction_type, status, transaction_date,
+            category_id, card_id, account_id, paid_by_member_id, consumer_member_id,
+            tags,
+            category:categories(id, name, icon, color),
+            card:cards(id, name)
           `
-          id, amount, description, transaction_type, status, transaction_date,
-          category_id, card_id, account_id, paid_by_member_id, consumer_member_id,
-          tags,
-          category:categories(id, name, icon, color),
-          card:cards(id, name)
-        `
-        )
-        .eq("workspace_id", member.workspace_id)
-        .gte("transaction_date", from)
-        .lte("transaction_date", to)
-        .neq("status", "cancelled")
-        .order("transaction_date", { ascending: false })
-        .limit(800);
+          )
+          .eq("workspace_id", member.workspace_id)
+          .gte("transaction_date", from)
+          .lte("transaction_date", to)
+          .neq("status", "cancelled")
+          .order("transaction_date", { ascending: false })
+          .order("id");
 
-      if (cardId !== "all") q = q.eq("card_id", cardId);
-      if (memberId !== "all") q = q.eq("paid_by_member_id", memberId);
-      if (categoryId !== "all") q = q.eq("category_id", categoryId);
-      if (txType !== "all") q = q.eq("transaction_type", txType);
+        if (cardId !== "all") q = q.eq("card_id", cardId);
+        if (memberId !== "all") q = q.eq("paid_by_member_id", memberId);
+        if (categoryId !== "all") q = q.eq("category_id", categoryId);
+        if (txType !== "all") q = q.eq("transaction_type", txType);
+        return q;
+      };
 
-      const { data, error: qError } = await q;
+      const { data, error: qError } = await fetchAllRowsResult(build);
       if (qError) throw new Error(qError.message);
       return data as TransactionWithRelations[];
     },
@@ -133,14 +137,16 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
     queryKey: ["reports-compare", member.workspace_id, prevFrom, curTo],
     queryFn: async () => {
       const supabase = createClient();
-      const { data, error: qError } = await supabase
-        .from("transactions")
-        .select("amount, transaction_type, transaction_date, status, category_id, card_id")
-        .eq("workspace_id", member.workspace_id)
-        .gte("transaction_date", prevFrom)
-        .lte("transaction_date", curTo)
-        .neq("status", "cancelled")
-        .limit(800);
+      const { data, error: qError } = await fetchAllRowsResult(() =>
+        supabase
+          .from("transactions")
+          .select("amount, transaction_type, transaction_date, status, category_id, card_id")
+          .eq("workspace_id", member.workspace_id)
+          .gte("transaction_date", prevFrom)
+          .lte("transaction_date", curTo)
+          .neq("status", "cancelled")
+          .order("id")
+      );
       if (qError) throw new Error(qError.message);
       return data as {
         amount: number;
@@ -260,13 +266,13 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
       {/* Comparativo — hero ink + 2 cards */}
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="rounded-[14px] bg-[var(--color-hero)] px-5 py-4 sm:col-span-1">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[#8E8E93]">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
             Este mês · {formatMonthYear(now)}
           </p>
           <p className="mt-2 font-mono text-2xl font-extrabold text-white">
             {formatCurrency(compare.current)}
           </p>
-          <p className="mt-1 text-xs text-[#636366]">Despesas</p>
+          <p className="mt-1 text-xs text-[var(--color-text-3)]">Despesas</p>
         </div>
         <div className="rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] px-5 py-4">
           <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
@@ -284,9 +290,9 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
             className={cn(
               "mt-2 flex items-center gap-1.5 font-mono text-2xl font-extrabold",
               compare.delta > 0
-                ? "text-[#EF4444]"
+                ? "text-[var(--color-expense)]"
                 : compare.delta < 0
-                  ? "text-[#22C55E]"
+                  ? "text-[var(--color-income)]"
                   : "text-[var(--color-text)]"
             )}
           >
@@ -382,13 +388,13 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
       <div className="flex flex-wrap gap-4 text-sm">
         <span className="text-[var(--color-text-2)]">
           Despesas:{" "}
-          <strong className="font-mono font-bold text-[#EF4444]">
+          <strong className="font-mono font-bold text-[var(--color-expense)]">
             {formatCurrency(expenseTotal)}
           </strong>
         </span>
         <span className="text-[var(--color-text-2)]">
           Receitas:{" "}
-          <strong className="font-mono font-bold text-[#22C55E]">
+          <strong className="font-mono font-bold text-[var(--color-income)]">
             {formatCurrency(incomeTotal)}
           </strong>
         </span>
@@ -405,7 +411,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
           <DsSkeleton h="h-14" className="rounded-xl" />
         </div>
       ) : isError ? (
-        <p className="text-sm text-[#EF4444]">
+        <p className="text-sm text-[var(--color-expense)]">
           {error instanceof Error ? error.message : "Erro ao carregar"}
         </p>
       ) : transactions.length === 0 ? (
@@ -463,9 +469,9 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
                   className={cn(
                     "shrink-0 font-mono text-sm font-bold",
                     isExpense
-                      ? "text-[#EF4444]"
+                      ? "text-[var(--color-expense)]"
                       : isIncome
-                        ? "text-[#22C55E]"
+                        ? "text-[var(--color-income)]"
                         : "text-[var(--color-text)]"
                   )}
                 >

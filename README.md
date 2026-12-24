@@ -1,6 +1,6 @@
 # Melza
 
-App de finanças pessoais e compartilhadas (workspaces) — Next.js 14, Supabase, PWA.
+App de finanças pessoais e compartilhadas (workspaces) — Next.js 15, React 19, Supabase, PWA.
 
 ## Setup rápido
 
@@ -18,7 +18,8 @@ Abra [http://localhost:3000](http://localhost:3000).
 
 ## Stack
 
-- **App:** Next.js 14 (App Router) + TypeScript + Tailwind
+- **App:** Next.js 15 (App Router) + React 19 + TypeScript + Tailwind
+- **Node:** 22+ (CI usa 24)
 - **Dados / auth:** Supabase (Postgres, Auth, Storage, RLS)
 - **IA:** Groq por padrão (`@ai-sdk/groq`); OpenAI opcional via `AI_PROVIDER`
 - **UI:** Design System Melza (preto / branco / prata)
@@ -42,7 +43,7 @@ Abra [http://localhost:3000](http://localhost:3000).
 |----------|------------|
 | Banco **novo** | `001_initial_schema.sql` (+ `005`…`008` se não estiverem no 001) |
 | Ainda tem `families` | `004_migrate_families_complete.sql` (ver README do Supabase) |
-| Já em workspaces | garantir `005` → `006` → `007` → `008` → **`009_security_rls.sql`** |
+| Já em workspaces | garantir `005` → … → `013`, depois **`014_security_hardening.sql`** e **`015_ai_pending_writes_and_rate_limits.sql`** |
 
 Bucket de Storage `avatars` (público de leitura) é necessário para foto de perfil — ver nota em `008_avatar_url.sql`.
 
@@ -63,7 +64,8 @@ O chat usa tools (dados reais do workspace). Groq é rápido e gratuito, mas mul
 | `npm run dev` | Dev server |
 | `npm run build` | Build produção |
 | `npm run start` | Serve build |
-| `npm run lint` | ESLint |
+| `npm run lint` | ESLint (zero warnings) |
+| `npm run typecheck` | `tsc --noEmit` |
 | `npm test` | Testes unitários (vitest) |
 | `npm run test:watch` | Vitest em watch |
 
@@ -78,7 +80,9 @@ O chat usa tools (dados reais do workspace). Groq é rápido e gratuito, mas mul
 
 - Checklist: [`docs/SMOKE_CHECKLIST.md`](docs/SMOKE_CHECKLIST.md)
 - CI: GitHub Actions (`.github/workflows/ci.yml`)
-- Headers / PWA: `vercel.json`
+- Headers / PWA / agendamento: `vercel.json` (Vercel Schedules `push-reminders`, 9h em `America/Sao_Paulo`, autenticado com `Authorization: Bearer $CRON_SECRET`)
+- Datas de "hoje" no servidor usam `todayISO()` / `appToday()` (`src/lib/utils/format.ts`) — a Vercel roda em UTC
+- Rate limit e prévias do chat IA ficam no Postgres (migration `015`); rate limit compartilhado exige `SUPABASE_SERVICE_ROLE_KEY`
 - LGPD: export/delete em Configurações; páginas `/privacy` e `/terms`
 - Variáveis na Vercel: mesmas do `.env.local.example` (obrigatório `GROQ_API_KEY` se o chat for usado)
 

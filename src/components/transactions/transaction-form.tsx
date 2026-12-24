@@ -652,7 +652,7 @@ export function TransactionFormDialog({
                         className={cn(
                           "rounded-full border px-3 py-1.5 text-[12px] font-medium transition-colors",
                           form.watch("consumer_share_percent") === opt.value
-                            ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white"
+                            ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white dark:border-[var(--color-pearl)] dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
                             : "border-[var(--color-fog)] bg-[var(--color-card)] text-[var(--color-text-2)]"
                         )}
                       >

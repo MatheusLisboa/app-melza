@@ -51,6 +51,7 @@ import {
 import type { PaymentChannel } from "@/lib/validations/transaction";
 import { collapseInstallmentPurchases } from "@/lib/finance/collapse-installments";
 import { cn } from "@/lib/utils";
+import { fetchAllRowsResult } from "@/lib/supabase/fetch-all";
 
 const TransactionFormDialog = dynamic(
   () =>
@@ -163,10 +164,6 @@ export function DashboardClient({
   memberships?: MembershipOption[];
 }) {
   const [detailId, setDetailId] = useState<string | null>(null);
-  const [expandCards, setExpandCards] = useState(false);
-  const [expandSpend, setExpandSpend] = useState(false);
-  const [expandCategories, setExpandCategories] = useState(false);
-  const [expandUpcoming, setExpandUpcoming] = useState(false);
   const monthAnchor = useMemo(() => new Date(), []);
   const from = toISODate(startOfMonth(monthAnchor));
   const to = toISODate(endOfMonth(monthAnchor));
@@ -181,23 +178,25 @@ export function DashboardClient({
     staleTime: 30_000,
     queryFn: async () => {
       const supabase = createClient();
-      const { data, error } = await supabase
-        .from("transactions")
-        .select(
+      const { data, error } = await fetchAllRowsResult(() =>
+        supabase
+          .from("transactions")
+          .select(
+            `
+            id, amount, transaction_type, status, card_id, account_id, tags,
+            category_id, paid_by_member_id, consumer_member_id, description,
+            transaction_date, is_installment, installment_number, total_installments,
+            category:categories(name, icon, color),
+            card:cards(id, name, owner_member_id)
           `
-          id, amount, transaction_type, status, card_id, account_id, tags,
-          category_id, paid_by_member_id, consumer_member_id, description,
-          transaction_date, is_installment, installment_number, total_installments,
-          category:categories(name, icon, color),
-          card:cards(id, name, owner_member_id)
-        `
-        )
-        .eq("workspace_id", member.workspace_id)
-        .gte("transaction_date", from)
-        .lte("transaction_date", to)
-        .neq("status", "cancelled")
-        .order("transaction_date", { ascending: false })
-        .limit(200);
+          )
+          .eq("workspace_id", member.workspace_id)
+          .gte("transaction_date", from)
+          .lte("transaction_date", to)
+          .neq("status", "cancelled")
+          .order("transaction_date", { ascending: false })
+          .order("id")
+      );
       if (error) throw new Error(error.message);
       return data as TransactionWithRelations[];
     },
@@ -216,16 +215,18 @@ export function DashboardClient({
     enabled: needsBalanceFallback,
     queryFn: async () => {
       const supabase = createClient();
-      const { data, error } = await supabase
-        .from("transactions")
-        .select(
-          "amount, transaction_type, account_id, transfer_to_account_id"
-        )
-        .eq("workspace_id", member.workspace_id)
-        .not("account_id", "is", null)
-        .neq("status", "cancelled")
-        .neq("status", "scheduled")
-        .limit(1000);
+      const { data, error } = await fetchAllRowsResult(() =>
+        supabase
+          .from("transactions")
+          .select(
+            "amount, transaction_type, account_id, transfer_to_account_id"
+          )
+          .eq("workspace_id", member.workspace_id)
+          .not("account_id", "is", null)
+          .neq("status", "cancelled")
+          .neq("status", "scheduled")
+          .order("id")
+      );
       if (error) throw error;
       return data as {
         amount: number;
@@ -627,7 +628,7 @@ export function DashboardClient({
                   className="text-[var(--color-text)]"
                 />
               </div>
-              <span className="text-center text-13px] font-semibold text-[var(--color-text)]">
+              <span className="text-center text-[13px] font-semibold text-[var(--color-text)]">
                 {label}
               </span>
             </Link>
@@ -665,6 +666,9 @@ export function DashboardClient({
           </button>
         </div>
       )}
+
+      {/* Cartões: ciclo atual, limite e gasto (sumiu na reorganização 7a11264) */}
+      <DashboardCardsSection member={member} />
 
       {/* Como pagou este mês */}
       {(spendByChannel.cashOut > 0 ||

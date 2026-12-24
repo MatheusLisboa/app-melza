@@ -3,7 +3,7 @@ import { generateObject } from "ai";
 import { z } from "zod";
 import { extractText } from "unpdf";
 import { requireMember } from "@/lib/supabase/workspace";
-import { clientIp, rateLimit } from "@/lib/security/rate-limit";
+import { clientIp, rateLimitShared } from "@/lib/security/rate-limit";
 import { getAiLanguageModel } from "@/lib/ai/provider";
 import {
   parseNubankInvoiceText,
@@ -28,7 +28,7 @@ const aiItemSchema = z.object({
  */
 export async function POST(request: Request) {
   try {
-    const limited = rateLimit({
+    const limited = await rateLimitShared({
       key: `invoice-pdf:${clientIp(request)}`,
       limit: 8,
       windowMs: 60 * 60 * 1000,

@@ -43,7 +43,6 @@ import {
   toISODate,
 } from "@/lib/utils/format";
 import {
-  ENTRE_NOS_TX_LIMIT,
   ENTRE_NOS_TX_SELECT,
   computeEntreNosSettlement,
   enrichEntreNosTxsWithCards,
@@ -55,6 +54,7 @@ import {
   type EntreNosCardFilter,
   type EntreNosTx,
 } from "@/lib/finance/entre-nos";
+import { fetchAllRowsResult } from "@/lib/supabase/fetch-all";
 
 const SettleEntreNosDialog = dynamic(
   () =>
@@ -166,16 +166,18 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
     queryFn: async () => {
       const range = entreNosMonthQueryRange(month);
       const supabase = createClient();
-      const { data, error: qError } = await supabase
-        .from("transactions")
-        .select(ENTRE_NOS_TX_SELECT)
-        .eq("workspace_id", member.workspace_id)
-        .in("transaction_type", ["expense", "loan_given", "settlement"])
-        .neq("status", "cancelled")
-        .gte("transaction_date", range.from)
-        .lte("transaction_date", range.to)
-        .order("transaction_date", { ascending: false })
-        .limit(ENTRE_NOS_TX_LIMIT);
+      const { data, error: qError } = await fetchAllRowsResult(() =>
+        supabase
+          .from("transactions")
+          .select(ENTRE_NOS_TX_SELECT)
+          .eq("workspace_id", member.workspace_id)
+          .in("transaction_type", ["expense", "loan_given", "settlement"])
+          .neq("status", "cancelled")
+          .gte("transaction_date", range.from)
+          .lte("transaction_date", range.to)
+          .order("transaction_date", { ascending: false })
+          .order("id")
+      );
       if (qError) throw new Error(qError.message);
       return (data ?? []) as EntreNosTx[];
     },

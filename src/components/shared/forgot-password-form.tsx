@@ -83,8 +83,8 @@ export function ForgotPasswordForm() {
           </>
         ) : (
           <div className="flex flex-1 flex-col items-center justify-center gap-5 text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-[10px] bg-[#F0FDF4]">
-              <CheckCircle size={32} className="text-[#22C55E]" />
+            <div className="flex h-16 w-16 items-center justify-center rounded-[10px] bg-[var(--color-chip)]">
+              <CheckCircle size={32} className="text-[var(--color-income)]" />
             </div>
             <div>
               <h3 className="text-lg font-medium text-foreground">

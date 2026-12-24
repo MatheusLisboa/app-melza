@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { clientIp, rateLimit } from "@/lib/security/rate-limit";
+import { clientIp, rateLimitShared } from "@/lib/security/rate-limit";
 
 /**
  * Apaga dados dos workspaces onde o user é o único membro owner PERSONAL,
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Não autenticado" }, { status: 401 });
   }
 
-  const limited = rateLimit({
+  const limited = await rateLimitShared({
     key: `delete:${user.id}:${clientIp(request)}`,
     limit: 3,
     windowMs: 60 * 60 * 1000,

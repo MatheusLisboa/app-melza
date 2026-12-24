@@ -178,7 +178,7 @@ export function TransactionDetailClient({
           <MoneyDisplay
             amount={Number(tx.amount)}
             size="xl"
-            color={isIncome ? "#22C55E" : undefined}
+            color={isIncome ? "var(--color-income)" : undefined}
           />
         </div>
 

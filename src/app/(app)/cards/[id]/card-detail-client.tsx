@@ -289,7 +289,7 @@ export function CardDetailClient({
                   "h-full rounded-full transition-all",
                   usedPct >= 90
                     ? "bg-[var(--color-expense)]"
-                    : "bg-[var(--color-ink)]"
+                    : "bg-[var(--color-text)]"
                 )}
                 style={{ width: `${usedPct}%` }}
               />

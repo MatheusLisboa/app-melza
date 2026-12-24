@@ -3,7 +3,7 @@ import { z } from "zod";
 import { randomUUID } from "crypto";
 import { createClient } from "@/lib/supabase/server";
 import { requireMember } from "@/lib/supabase/workspace";
-import { clientIp, rateLimit } from "@/lib/security/rate-limit";
+import { clientIp, rateLimitShared } from "@/lib/security/rate-limit";
 import { expandInstallmentRows } from "@/lib/invoices/nubank-pdf";
 import {
   chargeMatchKey,
@@ -36,7 +36,7 @@ const bodySchema = z.object({
  */
 export async function POST(request: Request) {
   try {
-    const limited = rateLimit({
+    const limited = await rateLimitShared({
       key: `invoice-import:${clientIp(request)}`,
       limit: 10,
       windowMs: 60 * 60 * 1000,

@@ -99,6 +99,29 @@ export function toISODate(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
+/** Fuso do produto (Brasil). Servidores (Vercel) rodam em UTC. */
+export const APP_TIME_ZONE = "America/Sao_Paulo";
+
+/**
+ * "Hoje" (YYYY-MM-DD) no fuso do app — use no servidor no lugar de
+ * toISODate(new Date()), que após 21h BRT já devolve o dia seguinte em UTC.
+ */
+export function todayISO(now: Date = new Date(), timeZone = APP_TIME_ZONE): string {
+  // en-CA formata como YYYY-MM-DD
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(now);
+}
+
+/** Date local (meio-dia) do dia de hoje no fuso do app — para startOfMonth etc. */
+export function appToday(now: Date = new Date()): Date {
+  const [y, m, d] = todayISO(now).split("-").map(Number);
+  return new Date(y, m - 1, d, 12);
+}
+
 export function startOfMonth(date: Date): Date {
   return new Date(date.getFullYear(), date.getMonth(), 1);
 }

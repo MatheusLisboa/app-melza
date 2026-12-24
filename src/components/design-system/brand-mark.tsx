@@ -65,7 +65,7 @@ export function BrandWordmark({
       />
       <span
         className={cn(
-          "select-none font-medium uppercase text-[var(--color-ink)]",
+          "select-none font-medium uppercase text-[var(--color-text)]",
           text[size]
         )}
       >

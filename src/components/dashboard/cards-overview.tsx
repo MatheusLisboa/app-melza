@@ -16,6 +16,7 @@ import {
 } from "@/lib/finance/card-cycle";
 import { cn } from "@/lib/utils";
 import { getBankName } from "@/lib/utils/banks";
+import { fetchAllRowsResult } from "@/lib/supabase/fetch-all";
 
 export function DashboardCardsSection({
   member,
@@ -66,23 +67,25 @@ export function DashboardCardsSection({
     queryFn: async () => {
       const supabase = createClient();
       const cardIds = activeCards.map((c) => c.id);
-      const { data, error } = await supabase
-        .from("transactions")
-        .select(
+      const { data, error } = await fetchAllRowsResult(() =>
+        supabase
+          .from("transactions")
+          .select(
+            `
+            id, amount, transaction_type, status, card_id, description,
+            transaction_date, is_installment, installment_number,
+            total_installments, installment_group_id
           `
-          id, amount, transaction_type, status, card_id, description,
-          transaction_date, is_installment, installment_number,
-          total_installments, installment_group_id
-        `
-        )
-        .eq("workspace_id", member.workspace_id)
-        .in("card_id", cardIds)
-        .neq("status", "cancelled")
-        .or(
-          `status.eq.scheduled,and(transaction_date.gte.${range.from},transaction_date.lte.${range.to})`
-        )
-        .order("transaction_date", { ascending: false })
-        .limit(600);
+          )
+          .eq("workspace_id", member.workspace_id)
+          .in("card_id", cardIds)
+          .neq("status", "cancelled")
+          .or(
+            `status.eq.scheduled,and(transaction_date.gte.${range.from},transaction_date.lte.${range.to})`
+          )
+          .order("transaction_date", { ascending: false })
+          .order("id")
+      );
       if (error) throw error;
       return (data ?? []) as CardCycleTx[];
     },
@@ -276,7 +279,7 @@ export function DashboardCardsSection({
                             "h-full rounded-full transition-all duration-300",
                             usedPct >= 90
                               ? "bg-[var(--color-expense)]"
-                              : "bg-[var(--color-ink)]"
+                              : "bg-[var(--color-text)]"
                           )}
                           style={{ width: `${usedPct}%` }}
                         />

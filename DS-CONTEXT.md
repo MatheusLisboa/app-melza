@@ -7,8 +7,8 @@
 
 **App:** Melza — Gestão financeira colaborativa com suporte a workspaces
 **Tech Stack:**
-- Framework: Next.js 14+ (App Router)
-- UI: React 18+
+- Framework: Next.js 15 (App Router)
+- UI: React 19
 - Styling: Tailwind CSS 3 + CSS variables
 - Form validation: React Hook Form + Zod
 - Query: TanStack React Query v5

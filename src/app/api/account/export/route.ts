@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { clientIp, rateLimit } from "@/lib/security/rate-limit";
+import { clientIp, rateLimitShared } from "@/lib/security/rate-limit";
 
 export async function GET(request: Request) {
   const supabase = await createClient();
@@ -11,7 +11,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Não autenticado" }, { status: 401 });
   }
 
-  const limited = rateLimit({
+  const limited = await rateLimitShared({
     key: `export:${user.id}:${clientIp(request)}`,
     limit: 5,
     windowMs: 60 * 60 * 1000,

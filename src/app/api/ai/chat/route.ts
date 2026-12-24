@@ -1,7 +1,7 @@
 import { generateText, stepCountIs } from "ai";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentMember } from "@/lib/supabase/workspace";
-import { clientIp, rateLimit } from "@/lib/security/rate-limit";
+import { clientIp, rateLimitShared } from "@/lib/security/rate-limit";
 import { isRetryableAiError, mapAiProviderError } from "@/lib/ai/errors";
 import { getAiLanguageModel } from "@/lib/ai/provider";
 import {
@@ -9,7 +9,7 @@ import {
   lastUserText,
   pickChatTools,
 } from "@/lib/ai/chat-tools";
-import { toISODate } from "@/lib/utils/format";
+import { todayISO } from "@/lib/utils/format";
 
 function systemPrompt(opts: { today: string; compact: boolean }) {
   if (opts.compact) {
@@ -74,7 +74,7 @@ function flattenMessagesForGroq(
  * Padrão: GROQ_API_KEY
  */
 export async function POST(request: Request) {
-  const limited = rateLimit({
+  const limited = await rateLimitShared({
     key: `ai-chat:${clientIp(request)}`,
     limit: 15,
     windowMs: 60 * 1000,
@@ -139,7 +139,7 @@ export async function POST(request: Request) {
   const workspaceId = member.workspace_id;
   const allTools = buildChatTools({ supabase, member, workspaceId });
   const userText = lastUserText(messages);
-  const today = toISODate(new Date());
+  const today = todayISO();
   const flatMessages = flattenMessagesForGroq(messages);
 
   async function run(mode: "auto" | "core" | "minimal") {

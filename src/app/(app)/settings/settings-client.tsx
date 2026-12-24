@@ -25,6 +25,7 @@ import { ThemeToggle } from "@/components/shared/theme-toggle";
 import { PushNotificationsSettings } from "@/components/shared/push-notifications-settings";
 import { useUiStore } from "@/lib/stores/ui-store";
 import { signOutAction } from "@/lib/actions/auth";
+import { clearPrivateClientData } from "@/lib/pwa/clear-private-data";
 import { deleteWorkspaceAction } from "@/lib/actions/workspace";
 import { useAppShell } from "@/components/shared/app-shell";
 import {
@@ -289,6 +290,7 @@ export function SettingsClient({
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error || "Falha ao apagar");
       await signOutAction();
+      await clearPrivateClientData();
       window.location.assign("/login");
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Falha ao apagar";
@@ -324,11 +326,13 @@ export function SettingsClient({
   async function signOut() {
     try {
       await signOutAction();
+      await clearPrivateClientData();
       window.location.assign("/login");
     } catch {
       try {
         const supabase = createClient();
         await supabase.auth.signOut({ scope: "global" });
+        await clearPrivateClientData();
         window.location.assign("/login");
       } catch (e) {
         toast.error(
@@ -475,7 +479,7 @@ export function SettingsClient({
                     backgroundColor: color,
                     outline:
                       avatarColor === color
-                        ? "2px solid #c0c0c0"
+                        ? "2px solid var(--color-text)"
                         : undefined,
                     outlineOffset: 2,
                   }}
@@ -611,11 +615,11 @@ export function SettingsClient({
           <CardTitle className="text-base">Privacidade (LGPD)</CardTitle>
           <CardDescription>
             Exportar seus dados ou solicitar exclusão da conta.{" "}
-            <Link href="/privacy" className="text-[#8E8E93] underline">
+            <Link href="/privacy" className="text-[var(--color-text-2)] underline">
               Política
             </Link>{" "}
             ·{" "}
-            <Link href="/terms" className="text-[#8E8E93] underline">
+            <Link href="/terms" className="text-[var(--color-text-2)] underline">
               Termos
             </Link>
           </CardDescription>

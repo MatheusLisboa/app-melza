@@ -4,13 +4,13 @@ import { isPushConfigured } from "@/lib/push/web-push";
 import { notifyUserOnce } from "@/lib/push/notify";
 import {
   computeEntreNosSettlement,
-  ENTRE_NOS_TX_LIMIT,
   ENTRE_NOS_TX_SELECT,
   entreNosMonthQueryRange,
   filterEntreNosTxsForMonth,
   type EntreNosTx,
 } from "@/lib/finance/entre-nos";
-import { formatCurrency, toISODate, startOfMonth } from "@/lib/utils/format";
+import { formatCurrency, todayISO as appTodayISO, startOfMonth } from "@/lib/utils/format";
+import { fetchAllRowsResult } from "@/lib/supabase/fetch-all";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -18,10 +18,8 @@ export const maxDuration = 60;
 function authorizeCron(req: Request): boolean {
   const secret = process.env.CRON_SECRET?.trim();
   if (!secret) return false;
-  const auth = req.headers.get("authorization");
-  if (auth === `Bearer ${secret}`) return true;
-  const url = new URL(req.url);
-  return url.searchParams.get("secret") === secret;
+  // Só header: segredo em query string vaza em logs de acesso / proxies.
+  return req.headers.get("authorization") === `Bearer ${secret}`;
 }
 
 /** Dias até o vencimento do cartão (0 = hoje, 1 = amanhã). null se sem due_day. */
@@ -60,16 +58,18 @@ async function runEntreNosReminders(todayISO: string) {
       .eq("workspace_id", ws.id);
     if (!members || members.length < 2) continue;
 
-    const { data: txsRaw } = await admin
-      .from("transactions")
-      .select(ENTRE_NOS_TX_SELECT)
-      .eq("workspace_id", ws.id)
-      .in("transaction_type", ["expense", "loan_given", "settlement"])
-      .neq("status", "cancelled")
-      .gte("transaction_date", range.from)
-      .lte("transaction_date", range.to)
-      .order("transaction_date", { ascending: false })
-      .limit(ENTRE_NOS_TX_LIMIT);
+    const { data: txsRaw } = await fetchAllRowsResult(() =>
+      admin
+        .from("transactions")
+        .select(ENTRE_NOS_TX_SELECT)
+        .eq("workspace_id", ws.id)
+        .in("transaction_type", ["expense", "loan_given", "settlement"])
+        .neq("status", "cancelled")
+        .gte("transaction_date", range.from)
+        .lte("transaction_date", range.to)
+        .order("transaction_date", { ascending: false })
+        .order("id")
+    );
 
     const txs = filterEntreNosTxsForMonth(
       (txsRaw ?? []) as EntreNosTx[],
@@ -168,7 +168,7 @@ export async function GET(req: Request) {
     });
   }
 
-  const todayISO = toISODate(new Date());
+  const todayISO = appTodayISO();
   const entreNos = await runEntreNosReminders(todayISO);
   const invoices = await runInvoiceDueReminders(todayISO);
 

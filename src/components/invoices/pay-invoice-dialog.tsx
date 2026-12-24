@@ -199,7 +199,7 @@ export function PayInvoiceDialog({
                 className={cn(
                   "rounded-xl border px-3 py-3 text-left transition-colors",
                   preset === "full"
-                    ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white"
+                    ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white dark:border-[var(--color-pearl)] dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
                     : "border-[var(--color-line)] bg-[var(--color-card)] text-[var(--color-text)]"
                 )}
               >
@@ -216,7 +216,7 @@ export function PayInvoiceDialog({
                 className={cn(
                   "rounded-xl border px-3 py-3 text-left transition-colors",
                   preset === "half"
-                    ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white"
+                    ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white dark:border-[var(--color-pearl)] dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
                     : "border-[var(--color-line)] bg-[var(--color-card)] text-[var(--color-text)]"
                 )}
               >

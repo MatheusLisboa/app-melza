@@ -7,6 +7,7 @@ import {
   ArrowUpDown,
   CreditCard,
   Receipt,
+  BarChart3,
   Settings,
   Repeat,
   HandCoins,
@@ -42,7 +43,7 @@ const SIDEBAR_NAV: {
   { href: "/subscriptions", label: "Assinaturas", icon: Repeat },
   { href: "/loans", label: "Empréstimos", icon: HandCoins },
   { href: "/chat", label: "Chat IA", icon: MessageCircle },
-  { href: "/reports", label: "Relatórios", icon: Receipt },
+  { href: "/reports", label: "Relatórios", icon: BarChart3 },
   { href: "/settings", label: "Perfil", icon: User },
 ];
 
@@ -77,7 +78,7 @@ function NavLink({
       <span className="flex-1 truncate">{label}</span>
       {badge ? (
         <span
-          className="h-2 w-2 shrink-0 rounded-full bg-[#EF4444]"
+          className="h-2 w-2 shrink-0 rounded-full bg-[var(--color-expense)]"
           aria-label="Saldo pendente"
         />
       ) : null}
