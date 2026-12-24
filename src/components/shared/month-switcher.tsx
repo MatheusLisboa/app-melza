@@ -43,7 +43,7 @@ export function MonthSwitcher({
       {...swipe}
       className={cn(
         "z-20 -mx-5 flex items-center justify-between gap-2 border-b border-(--color-line) glass-thin px-3 py-2 md:-mx-6 md:px-4",
-        sticky && "sticky top-0",
+        sticky && "sticky top-(--mobile-header-h,0px) lg:top-0",
         className
       )}
     >

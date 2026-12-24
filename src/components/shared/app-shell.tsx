@@ -173,34 +173,36 @@ function ShellChrome({
         memberships={memberships}
         entreNosBadge={debt.hasDebt}
       />
-      <div className="mx-auto flex h-full min-h-0 w-full max-w-lg flex-1 flex-col overflow-hidden md:max-w-2xl lg:mx-0 lg:max-w-none">
+      <div className="relative mx-auto flex h-full min-h-0 w-full max-w-lg flex-1 flex-col overflow-hidden md:max-w-2xl lg:mx-0 lg:max-w-none">
         <MobileHeader member={member} memberships={memberships} />
-        {isFetching ? (
-          <div
-            className="h-0.5 w-full animate-pulse bg-(--color-chip)"
-            aria-hidden
-          />
-        ) : null}
-        {debt.showReminder ? (
-          <Link
-            href="/entre-nos"
-            className="flex items-center justify-between gap-3 border-b border-(--color-line) bg-card px-4 py-2.5"
-          >
-            <div className="min-w-0">
-              <p className="text-footnote font-medium text-(--color-text)">
-                Lembrete Entre Nós
-              </p>
-              <p className="truncate text-xs text-(--color-text-2)">
-                Saldo de {formatCurrency(debt.netAmount)} há {debt.daysOpen}{" "}
-                dias
-              </p>
-            </div>
-            <span className="shrink-0 text-xs font-medium text-(--color-text)">
-              Ver →
-            </span>
-          </Link>
-        ) : null}
         <PullToRefresh className="app-main min-h-0 flex-1 overflow-y-auto overscroll-y-contain">
+          {/* Espaço do cabeçalho flutuante (o conteúdo rola por baixo do vidro) */}
+          <div className="h-(--mobile-header-h,56px) shrink-0 lg:hidden" aria-hidden />
+          {isFetching ? (
+            <div
+              className="h-0.5 w-full animate-pulse bg-(--color-chip)"
+              aria-hidden
+            />
+          ) : null}
+          {debt.showReminder ? (
+            <Link
+              href="/entre-nos"
+              className="flex items-center justify-between gap-3 border-b border-(--color-line) bg-card px-4 py-2.5"
+            >
+              <div className="min-w-0">
+                <p className="text-footnote font-medium text-(--color-text)">
+                  Lembrete Entre Nós
+                </p>
+                <p className="truncate text-xs text-(--color-text-2)">
+                  Saldo de {formatCurrency(debt.netAmount)} há {debt.daysOpen}{" "}
+                  dias
+                </p>
+              </div>
+              <span className="shrink-0 text-xs font-medium text-(--color-text)">
+                Ver →
+              </span>
+            </Link>
+          ) : null}
           {children}
         </PullToRefresh>
         <MobileNav

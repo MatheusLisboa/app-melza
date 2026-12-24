@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -162,10 +164,12 @@ export function MobileHeader({
   member: WorkspaceMember;
   memberships: MembershipOption[];
 }) {
+  const headerRef = useMobileHeaderHeight();
   return (
     <header
+      ref={headerRef}
       className={cn(
-        "flex shrink-0 items-center justify-between gap-2 border-b border-(--color-line) bg-card px-3 py-2 lg:hidden",
+        "glass-thin absolute inset-x-0 top-0 z-30 flex items-center justify-between gap-2 border-b border-(--glass-border) px-3 py-2 lg:hidden",
         "pt-[max(0.5rem,env(safe-area-inset-top))]"
       )}
     >
@@ -214,3 +218,19 @@ export function MobileNav({
 }
 
 export { Settings };
+
+/** Mede o cabeçalho flutuante e publica a altura em --mobile-header-h (espaçador e sticky usam). */
+function useMobileHeaderHeight() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const root = document.documentElement;
+    const apply = () => root.style.setProperty("--mobile-header-h", `${el.offsetHeight}px`);
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return ref;
+}

@@ -71,7 +71,7 @@ export function PullToRefresh({
       }}
     >
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 z-30 flex justify-center lg:hidden"
+        className="pointer-events-none absolute inset-x-0 top-(--mobile-header-h,0px) z-20 flex justify-center lg:hidden"
         style={{
           transform: `translateY(${pull - 40}px)`,
           opacity: Math.min(1, pull / TRIGGER),

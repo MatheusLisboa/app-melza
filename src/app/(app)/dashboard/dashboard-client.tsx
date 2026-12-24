@@ -4,11 +4,12 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
 import {
+  ArrowLeftRight,
   BarChart3,
+  CalendarClock,
   ChevronRight,
   CreditCard,
   FileText,
-  History,
   Banknote,
   QrCode,
   Wallet,
@@ -26,14 +27,12 @@ import type {
 import type { MembershipOption } from "@/components/shared/workspace-switcher";
 import {
   formatCurrency,
-  formatDate,
   formatMonthYear,
   endOfMonth,
   startOfMonth,
   toISODate,
 } from "@/lib/utils/format";
 import {
-  BalanceCard,
   Fab,
   TxRow,
   DsSkeleton,
@@ -42,7 +41,16 @@ import {
 } from "@/components/design-system";
 import { workspaceAccent } from "@/lib/utils/workspace";
 import { setActiveWorkspaceAction } from "@/lib/actions/workspace";
-import { DashboardCardsSection } from "@/components/dashboard/cards-overview";
+import { SpendingHero } from "@/components/dashboard/spending-hero";
+import { TopCategories } from "@/components/dashboard/top-categories";
+import { DebtsOverview } from "@/components/dashboard/debts-overview";
+import {
+  categoryBreakdown,
+  groupByDay,
+  previousPeriodRange,
+  totalSpend,
+  type SpendTx,
+} from "@/lib/finance/spending";
 import { MonthOutlook } from "@/components/dashboard/month-outlook";
 import { BudgetAlerts } from "@/components/dashboard/budget-alerts";
 import { CollapsibleSection } from "@/components/design-system/collapsible-section";
@@ -202,6 +210,29 @@ export function DashboardClient({
       );
       if (error) throw new Error(error.message);
       return data as TransactionWithRelations[];
+    },
+  });
+
+  /** Mesmo período do mês anterior (até o mesmo dia) para comparar gastos */
+  const prevRange = useMemo(() => previousPeriodRange(monthAnchor), [monthAnchor]);
+  const { data: prevTx = [], isFetched: prevFetched } = useQuery({
+    queryKey: ["dashboard", "prev-period", member.workspace_id, prevRange.from, prevRange.to],
+    staleTime: 5 * 60_000,
+    queryFn: async () => {
+      const supabase = createClient();
+      const { data, error } = await fetchAllRowsResult(() =>
+        supabase
+          .from("transactions")
+          .select("amount, transaction_type, status, category_id")
+          .eq("workspace_id", member.workspace_id)
+          .in("transaction_type", ["expense", "loan_given"])
+          .gte("transaction_date", prevRange.from)
+          .lte("transaction_date", prevRange.to)
+          .neq("status", "cancelled")
+          .order("id")
+      );
+      if (error) throw new Error(error.message);
+      return (data ?? []) as SpendTx[];
     },
   });
 
@@ -368,35 +399,11 @@ export function DashboardClient({
       .filter((r) => r.income > 0 || r.expenses > 0);
   }, [confirmedMonth, members]);
 
-  const byCategory = useMemo(() => {
-    const map = new Map<
-      string,
-      { name: string; emoji: string; color: string; total: number }
-    >();
-    for (const tx of confirmedMonth) {
-      if (
-        tx.transaction_type !== "expense" &&
-        tx.transaction_type !== "loan_given"
-      ) {
-        continue;
-      }
-      const key = tx.category_id ?? "none";
-      const prev = map.get(key) ?? {
-        name: tx.category?.name ?? "Sem categoria",
-        emoji: tx.category?.icon ?? "💸",
-        color: tx.category?.color ?? "#c0c0c0",
-        total: 0,
-      };
-      prev.total += Number(tx.amount);
-      map.set(key, prev);
-    }
-    const rows = Array.from(map.values()).sort((a, b) => b.total - a.total);
-    const max = rows[0]?.total || 1;
-    return rows.slice(0, 4).map((r) => ({
-      ...r,
-      pct: Math.round((r.total / max) * 100),
-    }));
-  }, [confirmedMonth]);
+  const categories = useMemo(
+    () => categoryBreakdown(confirmedMonth as unknown as SpendTx[], prevTx),
+    [confirmedMonth, prevTx]
+  );
+  const prevTotal = prevFetched ? totalSpend(prevTx) : null;
 
   const spentMap = useMemo(() => spentByCategory(confirmedMonth), [confirmedMonth]);
 
@@ -433,15 +440,11 @@ export function DashboardClient({
     return { rows, cashOut, onCard, uncategorized };
   }, [confirmedMonth]);
 
-  const recent = useMemo(
-    () => collapseInstallmentPurchases(recentTx).slice(0, 5),
-    [recentTx]
+  const recentDays = useMemo(
+    () => groupByDay(collapseInstallmentPurchases(recentTx).slice(0, 8), monthAnchor),
+    [recentTx, monthAnchor]
   );
   const monthLabel = formatMonthYear(monthAnchor);
-  const monthShort = monthAnchor
-    .toLocaleDateString("pt-BR", { month: "short" })
-    .replace(".", "")
-    .toUpperCase();
   const todayLabel = monthAnchor.toLocaleDateString("pt-BR", {
     weekday: "long",
     day: "numeric",
@@ -461,58 +464,72 @@ export function DashboardClient({
       ? sharedMemberships[0]
       : null;
 
-  const quickLinks = [
+  const monthName = monthAnchor.toLocaleDateString("pt-BR", { month: "long" });
+  const prevMonthShort = new Date(monthAnchor.getFullYear(), monthAnchor.getMonth() - 1, 1)
+    .toLocaleDateString("pt-BR", { month: "short" })
+    .replace(".", "");
+  const prevLabel = `${prevMonthShort} até dia ${Number(prevRange.to.slice(8, 10))}`;
+
+  const shortcuts = [
     { href: "/invoices", label: "Faturas", icon: FileText },
-    { href: "/cards", label: "Cartões", icon: CreditCard },
-    { href: "/transactions", label: "Histórico", icon: History },
+    isShared ? { href: "/entre-nos", label: "Entre Nós", icon: ArrowLeftRight } : { href: "/cards", label: "Cartões", icon: CreditCard },
+    { href: "/subscriptions", label: "Contas fixas", icon: CalendarClock },
     { href: "/reports", label: "Relatórios", icon: BarChart3 },
-  ] as const;
+  ];
 
   return (
     <div className="page-enter relative pb-2 md:pb-8">
       {/* Saudação compacta */}
-      <div className="px-5 pt-3 md:px-6">
-        <div className="flex items-baseline justify-between gap-2">
-          <h1 className="truncate text-xl font-semibold leading-tight tracking-tight text-(--color-text)">
-            {greet}, {name}
-          </h1>
-          <p className="shrink-0 text-xs capitalize text-(--color-text-2)">
-            {todayLabel}
-          </p>
-        </div>
-        {member.workspace?.name ? (
-          <p className="mt-2 truncate text-xs text-(--color-text-2)">
-            {member.workspace.name}
-            {isShared ? " · compartilhado" : ""}
-          </p>
-        ) : null}
+      <div className="flex items-baseline justify-between gap-2 px-5 pt-3 md:px-6">
+        <h1 className="truncate text-xl font-semibold leading-tight tracking-tight text-(--color-text)">
+          {greet}, {name}
+        </h1>
+        <p className="shrink-0 text-xs capitalize text-(--color-text-2)">{todayLabel}</p>
       </div>
 
-      {/* Saldo */}
+      {/* 1. Quanto saiu e para onde foi */}
       <div className="px-5 pt-4 md:px-6">
-        <BalanceCard
+        <SpendingHero
+          monthName={monthName}
+          total={monthExpense}
+          prevTotal={prevTotal}
+          prevLabel={prevLabel}
+          categories={categories}
           balance={consolidatedBalance}
           income={monthIncome}
-          expenses={monthExpense}
-          accentColor={accent.color}
           loading={isLoading && monthTx.length === 0}
-          title={`Disponível · ${monthShort}`}
         />
       </div>
+
+      {/* Atalhos redondos */}
+      <nav className="mt-5 grid grid-cols-4 gap-2 px-5 md:px-6" aria-label="Atalhos">
+        {shortcuts.map(({ href, label, icon: Icon }) => (
+          <Link key={href} href={href} className="pressable flex flex-col items-center gap-1.5">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full border border-(--color-line) bg-card shadow-card dark:shadow-card-dark">
+              <Icon size={20} strokeWidth={1.75} className="text-(--color-text)" />
+            </span>
+            <span className="text-center text-tiny font-medium leading-tight text-(--color-text-2)">{label}</span>
+          </Link>
+        ))}
+      </nav>
+
+      {/* 2. Onde você está gastando */}
+      <TopCategories rows={categories} prevMonth={prevMonthShort} className="mt-7" />
+
+      {/* 3. Quanto você deve (faturas + Entre Nós) */}
+      <DebtsOverview member={member} className="mt-7" />
 
       {/* Previsão do mês + contas a pagar */}
       <MonthOutlook member={member} />
 
-      {/* Recentes — MOVIDO PARA CIMA (mais importante) */}
-      <div className="mt-6 px-5 md:px-6">
-        <SectionHeader
-          title={isShared ? "Timeline" : "Últimas transações"}
-          large
-          href="/transactions"
-          linkLabel="Ver todas"
-        />
+      {/* Orçamentos perto do limite */}
+      <BudgetAlerts member={member} spent={spentMap} />
+
+      {/* Últimas compras, por dia */}
+      <section className="mt-7 px-5 md:px-6">
+        <SectionHeader title={isShared ? "Timeline" : "Últimas compras"} large href="/transactions" linkLabel="Ver todas" />
         {recentLoading ? (
-          <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card p-4">
+          <div className="overflow-hidden rounded-2xl border border-(--color-line) bg-card p-4">
             <div className="flex flex-col gap-3">
               {[1, 2, 3].map((i) => (
                 <div key={i} className="flex items-center gap-3">
@@ -526,141 +543,88 @@ export function DashboardClient({
               ))}
             </div>
           </div>
-        ) : recent.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-(--color-line) bg-card px-4 py-5">
-            <p className="text-sm text-(--color-text-2)">
-              Nenhum lançamento recente.
-            </p>
-            <p className="mt-1 text-xs text-(--color-text-3)">
-              Toque no + para registrar a primeira despesa.
-            </p>
+        ) : recentDays.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-(--color-line) bg-card px-4 py-5">
+            <p className="text-sm text-(--color-text-2)">Nenhum lançamento recente.</p>
+            <p className="mt-1 text-xs text-(--color-text-3)">Toque no + para registrar a primeira despesa.</p>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">
-            {recent.map((tx, i) => {
-              const payerMember = members.find(
-                (m) => m.id === tx.paid_by_member_id
-              );
-              const consumerMember = members.find(
-                (m) => m.id === tx.consumer_member_id
-              );
-              const payer = payerMember ? toDsMember(payerMember) : null;
-              const consumer = consumerMember
-                ? toDsMember(consumerMember)
-                : payer;
-              const cardOwnerMember = members.find(
-                (m) => m.id === tx.card?.owner_member_id
-              );
-              const cardOwner = cardOwnerMember
-                ? toDsMember(cardOwnerMember)
-                : payer;
-              const isExpense =
-                tx.transaction_type === "expense" ||
-                tx.transaction_type === "loan_given";
-              const isIncome =
-                tx.transaction_type === "income" ||
-                tx.transaction_type === "loan_received";
-
-              return (
-                <div
-                  key={tx.id}
-                  className={cn(
-                    i > 0 && "border-t border-(--color-line)"
-                  )}
-                >
-                  <TxRow
-                    embedded
-                    emoji={tx.category?.icon}
-                    title={tx.displayDescription}
-                    category={tx.category?.name}
-                    paymentLabel={paymentMethodCaption(tx)}
-                    dateLabel={formatDate(tx.transaction_date)}
-                    amount={tx.displayAmount}
-                    type={
-                      isIncome ? "income" : isExpense ? "expense" : "other"
-                    }
-                    pending={tx.status === "scheduled"}
-                    installments={
-                      tx.purchaseInstallments
-                        ? {
-                            current: tx.purchaseInstallments,
-                            total: tx.purchaseInstallments,
-                            asPurchase: true,
-                          }
-                        : null
-                    }
-                    consumer={consumer}
-                    payer={payer}
-                    cardOwner={cardOwner}
-                    onClick={() => setDetailId(tx.id)}
-                  />
+          <div className="flex flex-col gap-4">
+            {recentDays.map((day) => (
+              <div key={day.key}>
+                <div className="mb-1.5 flex items-baseline justify-between px-1">
+                  <p className="text-footnote font-semibold text-(--color-text)">{day.label}</p>
+                  {day.total > 0 ? (
+                    <p className="font-mono text-tiny text-(--color-text-2)">−{formatCurrency(day.total)}</p>
+                  ) : null}
                 </div>
-              );
-            })}
+                <div className="overflow-hidden rounded-2xl border border-(--color-line) bg-card">
+                  {day.items.map((tx, i) => {
+                    const payerMember = members.find((m) => m.id === tx.paid_by_member_id);
+                    const consumerMember = members.find((m) => m.id === tx.consumer_member_id);
+                    const payer = payerMember ? toDsMember(payerMember) : null;
+                    const consumer = consumerMember ? toDsMember(consumerMember) : payer;
+                    const cardOwnerMember = members.find((m) => m.id === tx.card?.owner_member_id);
+                    const cardOwner = cardOwnerMember ? toDsMember(cardOwnerMember) : payer;
+                    const isExpense = tx.transaction_type === "expense" || tx.transaction_type === "loan_given";
+                    const isIncome = tx.transaction_type === "income" || tx.transaction_type === "loan_received";
+                    return (
+                      <div key={tx.id} className={cn(i > 0 && "border-t border-(--color-line-soft)")}>
+                        <TxRow
+                          embedded
+                          emoji={tx.category?.icon}
+                          title={tx.displayDescription}
+                          category={tx.category?.name}
+                          paymentLabel={paymentMethodCaption(tx)}
+                          amount={tx.displayAmount}
+                          type={isIncome ? "income" : isExpense ? "expense" : "other"}
+                          pending={tx.status === "scheduled"}
+                          installments={
+                            tx.purchaseInstallments
+                              ? { current: tx.purchaseInstallments, total: tx.purchaseInstallments, asPurchase: true }
+                              : null
+                          }
+                          consumer={consumer}
+                          payer={payer}
+                          cardOwner={cardOwner}
+                          onClick={() => setDetailId(tx.id)}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
           </div>
         )}
-      </div>
-
-      {/* Atalhos — grid 2x2 ao invés de 4 colunas */}
-      <div className="mt-8 px-5 md:px-6">
-        <div className="grid grid-cols-2 gap-4">
-          {quickLinks.map(({ href, label, icon: Icon }) => (
-            <Link
-              key={href}
-              href={href}
-              className="pressable flex flex-col items-center gap-2.5 rounded-2xl border border-(--color-line) bg-card px-4 py-5 shadow-card dark:shadow-card-dark transition-all duration-200 hover:shadow-card-hover dark:hover:shadow-card-hover-dark hover:bg-(--color-chip)"
-            >
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-(--color-chip)">
-                <Icon
-                  size={20}
-                  strokeWidth={1.75}
-                  className="text-(--color-text)"
-                />
-              </div>
-              <span className="text-center text-footnote font-semibold text-(--color-text)">
-                {label}
-              </span>
-            </Link>
-          ))}
-        </div>
-      </div>
+      </section>
 
       {sharedCta?.workspace && (
-        <div className="mt-4 px-5 md:px-6">
+        <div className="mt-6 px-5 md:px-6">
           <button
             type="button"
             onClick={async () => {
               await setActiveWorkspaceAction(sharedCta.workspace_id);
               window.location.assign("/dashboard");
             }}
-            className="pressable flex w-full items-center gap-3 rounded-xl border border-(--color-line) bg-card p-3.5 text-left transition-colors hover:bg-(--color-chip)"
+            className="pressable flex w-full items-center gap-3 rounded-2xl border border-(--color-line) bg-card p-3.5 text-left transition-colors hover:bg-(--color-chip)"
           >
             <div
               className="flex h-10 w-10 items-center justify-center rounded-xl text-base"
               style={{
-                background: `${workspaceAccent(sharedCta.workspace.type).color}18`,
+                background: `color-mix(in srgb, ${workspaceAccent(sharedCta.workspace.type).color} 10%, transparent)`,
               }}
             >
               {workspaceAccent(sharedCta.workspace.type).emoji}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-(--color-text)">
-                {sharedCta.workspace.name}
-              </p>
-              <p className="text-xs text-(--color-text-2)">
-                Abrir workspace compartilhado
-              </p>
+              <p className="truncate text-sm font-medium text-(--color-text)">{sharedCta.workspace.name}</p>
+              <p className="text-xs text-(--color-text-2)">Abrir workspace compartilhado</p>
             </div>
             <ChevronRight size={16} className="text-(--color-text-3)" />
           </button>
         </div>
       )}
-
-      {/* Cartões: ciclo atual, limite e gasto (sumiu na reorganização 7a11264) */}
-      <DashboardCardsSection member={member} />
-
-      {/* Orçamentos perto do limite */}
-      <BudgetAlerts member={member} spent={spentMap} />
 
       {/* Como pagou este mês */}
       {(spendByChannel.cashOut > 0 ||
@@ -808,48 +772,6 @@ export function DashboardClient({
                 </div>
               );
             })}
-          </div>
-        </CollapsibleSection>
-      )}
-
-      {/* Categorias */}
-      {byCategory.length > 0 && (
-        <CollapsibleSection
-          title="Categorias"
-          subtitle={`Maiores gastos · ${monthLabel}`}
-          storageKey="dash-categories"
-          href="/reports"
-          linkLabel="Relatório"
-          summary={byCategory[0] ? `${byCategory[0].emoji} ${byCategory[0].name}` : undefined}
-        >
-          <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card px-4 py-1">
-            {byCategory.map(({ emoji, name: catName, total, pct }, i) => (
-              <div
-                key={catName}
-                className={cn(
-                  "py-3",
-                  i > 0 && "border-t border-(--color-line)"
-                )}
-              >
-                <div className="mb-1.5 flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-(--color-chip) text-base">
-                    {emoji}
-                  </span>
-                  <p className="flex-1 text-sm font-medium text-(--color-text)">
-                    {catName}
-                  </p>
-                  <span className="font-mono text-footnote font-medium text-(--color-text)">
-                    {formatCurrency(total)}
-                  </span>
-                </div>
-                <div className="ml-11 h-1 overflow-hidden rounded-full bg-(--color-chip)">
-                  <div
-                    className="h-full rounded-full bg-(--color-text)/35"
-                    style={{ width: `${pct}%` }}
-                  />
-                </div>
-              </div>
-            ))}
           </div>
         </CollapsibleSection>
       )}

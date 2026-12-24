@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
+import { useSearchParams } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Eye, Search, SlidersHorizontal, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -51,21 +52,28 @@ type FilterTab = "all" | "income" | "expense";
 
 export function TransactionsPageClient({ member }: { member: WorkspaceMember }) {
   const now = new Date();
+  // Vindo do dashboard (?category=id): só o mês atual, só despesas daquela categoria
+  const params = useSearchParams();
+  const initialCategory = params.get("category");
   // Histórico amplo: 6 meses atrás → 12 meses à frente (parcelas da fatura)
   const [from, setFrom] = useState(() => {
-    const d = new Date(now.getFullYear(), now.getMonth() - 6, 1);
+    const d = initialCategory
+      ? new Date(now.getFullYear(), now.getMonth(), 1)
+      : new Date(now.getFullYear(), now.getMonth() - 6, 1);
     return toISODate(d);
   });
   const [to, setTo] = useState(() => {
-    const d = new Date(now.getFullYear(), now.getMonth() + 13, 0);
+    const d = initialCategory
+      ? new Date(now.getFullYear(), now.getMonth() + 1, 0)
+      : new Date(now.getFullYear(), now.getMonth() + 13, 0);
     return toISODate(d);
   });
   const [cardId, setCardId] = useState<string>("all");
-  const [categoryId, setCategoryId] = useState<string>("all");
+  const [categoryId, setCategoryId] = useState<string>(initialCategory ?? "all");
   const [paidBy, setPaidBy] = useState<string>("all");
-  const [filter, setFilter] = useState<FilterTab>("all");
+  const [filter, setFilter] = useState<FilterTab>(initialCategory ? "expense" : "all");
   const [search, setSearch] = useState("");
-  const [showFilters, setShowFilters] = useState(false);
+  const [showFilters, setShowFilters] = useState(Boolean(initialCategory));
   const [detailId, setDetailId] = useState<string | null>(null);
   const qc = useQueryClient();
 
