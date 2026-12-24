@@ -42,7 +42,7 @@ export function MonthSwitcher({
     <div
       {...swipe}
       className={cn(
-        "z-20 -mx-5 flex items-center justify-between gap-2 border-b border-[var(--color-line)] bg-[var(--color-page)]/90 px-3 py-2 backdrop-blur-md md:-mx-6 md:px-4",
+        "z-20 -mx-5 flex items-center justify-between gap-2 border-b border-(--color-line) bg-(--color-page)/90 px-3 py-2 backdrop-blur-md md:-mx-6 md:px-4",
         sticky && "sticky top-0",
         className
       )}
@@ -51,7 +51,7 @@ export function MonthSwitcher({
         type="button"
         onClick={() => go(-1)}
         aria-label="Mês anterior"
-        className="touch-target pressable inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--color-text-2)] hover:bg-[var(--color-chip)]"
+        className="touch-target pressable inline-flex h-10 w-10 items-center justify-center rounded-full text-(--color-text-2) hover:bg-(--color-chip)"
       >
         <ChevronLeft className="h-5 w-5" />
       </button>
@@ -61,11 +61,11 @@ export function MonthSwitcher({
         className="min-w-0 flex-1 text-center"
         aria-live="polite"
       >
-        <span className="block truncate text-[15px] font-semibold capitalize text-[var(--color-text)]">
+        <span className="block truncate text-[15px] font-semibold capitalize text-(--color-text)">
           {formatMonthYear(month)}
         </span>
         {!isCurrent ? (
-          <span className="block text-[11px] text-[var(--color-text-2)]">Toque para voltar a hoje</span>
+          <span className="block text-[11px] text-(--color-text-2)">Toque para voltar a hoje</span>
         ) : null}
       </button>
       <button
@@ -73,7 +73,7 @@ export function MonthSwitcher({
         onClick={() => go(1)}
         disabled={!canNext}
         aria-label="Próximo mês"
-        className="touch-target pressable inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--color-text-2)] hover:bg-[var(--color-chip)] disabled:opacity-30"
+        className="touch-target pressable inline-flex h-10 w-10 items-center justify-center rounded-full text-(--color-text-2) hover:bg-(--color-chip) disabled:opacity-30"
       >
         <ChevronRight className="h-5 w-5" />
       </button>

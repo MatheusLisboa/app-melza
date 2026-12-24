@@ -4,7 +4,7 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 
 const MARK = {
-  sm: { px: 36, className: "h-9 w-9 rounded-[10px]" },
+  sm: { px: 36, className: "h-9 w-9 rounded-lg" },
   md: { px: 56, className: "h-14 w-14 rounded-2xl" },
   lg: { px: 80, className: "h-20 w-20 rounded-[22px]" },
 } as const;
@@ -65,7 +65,7 @@ export function BrandWordmark({
       />
       <span
         className={cn(
-          "select-none font-medium uppercase text-[var(--color-text)]",
+          "select-none font-medium uppercase text-(--color-text)",
           text[size]
         )}
       >
@@ -88,7 +88,7 @@ export function BrandLockup({
   return (
     <div
       className={cn(
-        "relative mx-auto w-full max-w-[280px] overflow-hidden rounded-[28px] shadow-[0_8px_30px_rgba(0,0,0,0.12)] ring-1 ring-black/[0.06]",
+        "relative mx-auto w-full max-w-[280px] overflow-hidden rounded-[28px] shadow-[0_8px_30px_rgba(0,0,0,0.12)] ring-1 ring-black/6",
         className
       )}
     >

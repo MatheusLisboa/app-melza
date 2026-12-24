@@ -110,7 +110,7 @@ export function BudgetsClient({ member }: { member: WorkspaceMember }) {
   return (
     <div className="page-enter page-pad pb-28 md:px-6">
       <h1 className="text-page-title">Orçamentos</h1>
-      <p className="mt-0.5 text-sm text-[var(--color-text-2)]">
+      <p className="mt-0.5 text-sm text-(--color-text-2)">
         Defina um teto por categoria e acompanhe ao longo do mês.
       </p>
 
@@ -124,7 +124,7 @@ export function BudgetsClient({ member }: { member: WorkspaceMember }) {
       ) : (
         <>
           {withBudget.length > 0 ? (
-            <div className="mt-4 rounded-2xl bg-[var(--color-hero)] p-4 text-[var(--color-hero-fg)]">
+            <div className="mt-4 rounded-2xl bg-(--color-hero) p-4 text-(--color-hero-fg)">
               <p className="text-[11px] font-medium uppercase tracking-wider text-white/60">Total orçado</p>
               <div className="flex items-baseline justify-between gap-3">
                 <p className="font-money text-[26px]">{formatCurrency(totalSpent)}</p>
@@ -132,7 +132,7 @@ export function BudgetsClient({ member }: { member: WorkspaceMember }) {
               </div>
               <div className="relative mt-3 h-2 overflow-hidden rounded-full bg-white/15">
                 <div
-                  className={cn("h-full rounded-full", totalSpent > totalBudget ? "bg-[var(--color-expense)]" : "bg-white")}
+                  className={cn("h-full rounded-full", totalSpent > totalBudget ? "bg-(--color-expense)" : "bg-white")}
                   style={{ width: `${Math.min(100, (totalSpent / totalBudget) * 100)}%` }}
                 />
                 {isCurrent ? (
@@ -153,7 +153,7 @@ export function BudgetsClient({ member }: { member: WorkspaceMember }) {
               ) : null}
             </div>
           ) : (
-            <div className="mt-4 rounded-2xl border border-dashed border-[var(--color-line)] p-4 text-sm text-[var(--color-text-2)]">
+            <div className="mt-4 rounded-2xl border border-dashed border-(--color-line) p-4 text-sm text-(--color-text-2)">
               Nenhum orçamento ainda. Toque numa categoria abaixo — sugerimos um valor com base na média dos
               últimos 3 meses.
             </div>
@@ -161,7 +161,7 @@ export function BudgetsClient({ member }: { member: WorkspaceMember }) {
 
           {withBudget.length > 0 ? (
             <section className="mt-6">
-              <h2 className="mb-2 text-[13px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+              <h2 className="mb-2 text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
                 Com orçamento
               </h2>
               <ul className="space-y-2">
@@ -172,55 +172,55 @@ export function BudgetsClient({ member }: { member: WorkspaceMember }) {
                       <button
                         type="button"
                         onClick={() => openEdit(c)}
-                        className="pressable block w-full rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)] px-4 py-3 text-left"
+                        className="pressable block w-full rounded-2xl border border-(--color-line) bg-card px-4 py-3 text-left"
                       >
                         <div className="flex items-center gap-2.5">
                           <span className="text-lg">{c.icon}</span>
-                          <span className="min-w-0 flex-1 truncate text-[15px] font-medium text-[var(--color-text)]">
+                          <span className="min-w-0 flex-1 truncate text-[15px] font-medium text-(--color-text)">
                             {c.name}
                           </span>
                           <span
                             className={cn(
                               "text-[13px] font-semibold",
                               st.level === "over"
-                                ? "text-[var(--color-expense)]"
+                                ? "text-(--color-expense)"
                                 : st.level === "warn"
-                                  ? "text-[var(--color-warning)]"
-                                  : "text-[var(--color-text-2)]"
+                                  ? "text-(--color-warning)"
+                                  : "text-(--color-text-2)"
                             )}
                           >
                             {st.pct}%
                           </span>
                         </div>
-                        <div className="relative mt-2 h-2 overflow-hidden rounded-full bg-[var(--color-chip)]">
+                        <div className="relative mt-2 h-2 overflow-hidden rounded-full bg-(--color-chip)">
                           <div
                             className={cn(
                               "h-full rounded-full transition-all duration-500",
                               st.level === "over"
-                                ? "bg-[var(--color-expense)]"
+                                ? "bg-(--color-expense)"
                                 : st.level === "warn"
-                                  ? "bg-[var(--color-warning)]"
-                                  : "bg-[var(--color-text)]"
+                                  ? "bg-(--color-warning)"
+                                  : "bg-(--color-text)"
                             )}
                             style={{ width: `${Math.min(100, st.pct)}%` }}
                           />
                           {isCurrent ? (
                             <span
-                              className="absolute top-0 h-full w-0.5 bg-[var(--color-text-3)]"
+                              className="absolute top-0 h-full w-0.5 bg-(--color-text-3)"
                               style={{ left: `${monthProgress * 100}%` }}
                             />
                           ) : null}
                         </div>
-                        <div className="mt-1.5 flex justify-between text-[12px] text-[var(--color-text-2)]">
+                        <div className="mt-1.5 flex justify-between text-[12px] text-(--color-text-2)">
                           <span>
                             {formatCurrency(s)} de {formatCurrency(Number(c.monthly_budget))}
                           </span>
-                          <span className={cn(st.remaining < 0 && "text-[var(--color-expense)]")}>
+                          <span className={cn(st.remaining < 0 && "text-(--color-expense)")}>
                             {st.remaining < 0 ? `+${formatCurrency(-st.remaining)}` : `restam ${formatCurrency(st.remaining)}`}
                           </span>
                         </div>
                         {aheadOfPace ? (
-                          <p className="mt-1 text-[11px] text-[var(--color-warning)]">Acima do ritmo do mês</p>
+                          <p className="mt-1 text-[11px] text-(--color-warning)">Acima do ritmo do mês</p>
                         ) : null}
                       </button>
                     </li>
@@ -231,30 +231,30 @@ export function BudgetsClient({ member }: { member: WorkspaceMember }) {
           ) : null}
 
           <section className="mt-6">
-            <h2 className="mb-2 text-[13px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+            <h2 className="mb-2 text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
               Sem orçamento
             </h2>
-            <ul className="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)]">
+            <ul className="overflow-hidden rounded-2xl border border-(--color-line) bg-card">
               {withoutBudget.map((c, i) => (
-                <li key={c.id} className={cn(i > 0 && "border-t border-[var(--color-line)]")}>
+                <li key={c.id} className={cn(i > 0 && "border-t border-(--color-line)")}>
                   <button
                     type="button"
                     onClick={() => openEdit(c)}
-                    className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-[var(--color-chip)]"
+                    className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-(--color-chip)"
                   >
                     <span className="text-lg">{c.icon}</span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[14px] font-medium text-[var(--color-text)]">{c.name}</span>
+                      <span className="block truncate text-[14px] font-medium text-(--color-text)">{c.name}</span>
                       {avg3.get(c.id) ? (
-                        <span className="block text-[12px] text-[var(--color-text-2)]">
+                        <span className="block text-[12px] text-(--color-text-2)">
                           média {formatCurrency(avg3.get(c.id)!)}/mês
                         </span>
                       ) : null}
                     </span>
-                    <span className="font-money text-[13px] text-[var(--color-text-2)]">
+                    <span className="font-money text-[13px] text-(--color-text-2)">
                       {formatCurrency(spent.get(c.id) ?? 0)}
                     </span>
-                    <span className="text-[13px] font-medium text-[var(--color-text)]">Definir</span>
+                    <span className="text-[13px] font-medium text-(--color-text)">Definir</span>
                   </button>
                 </li>
               ))}

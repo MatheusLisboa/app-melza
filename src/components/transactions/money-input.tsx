@@ -64,7 +64,7 @@ export function MoneyInput({
     <div className="relative">
       <span
         className={cn(
-          "pointer-events-none absolute top-1/2 -translate-y-1/2 font-medium text-[var(--color-text-2)]",
+          "pointer-events-none absolute top-1/2 -translate-y-1/2 font-medium text-(--color-text-2)",
           hero ? "left-4 text-lg" : "left-3 text-sm"
         )}
       >

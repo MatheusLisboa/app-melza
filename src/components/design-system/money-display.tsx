@@ -32,9 +32,9 @@ export function MoneyDisplay({
   return (
     <span
       className={cn(
-        "font-mono font-extrabold tracking-tight leading-none text-[var(--color-text)]",
+        "font-mono font-extrabold tracking-tight leading-none text-(--color-text)",
         SIZE[size],
-        !color && negative && "text-[var(--color-expense)]",
+        !color && negative && "text-(--color-expense)",
         className
       )}
       style={color ? { color } : undefined}

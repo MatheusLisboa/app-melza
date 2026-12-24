@@ -79,7 +79,7 @@ const CHANNELS: {
 ];
 
 const FIELD =
-  "h-12 w-full rounded-[12px] border border-[var(--color-line)] bg-[var(--color-input)] px-3.5 text-[15px] text-[var(--color-text)] placeholder:text-[var(--color-text-3)] focus-visible:border-[var(--color-text)]/40 focus-visible:ring-2 focus-visible:ring-[var(--color-text)]/10";
+  "h-12 w-full rounded-[12px] border border-(--color-line) bg-input px-3.5 text-[15px] text-(--color-text) placeholder:text-(--color-text-3) focus-visible:border-(--color-text)/40 focus-visible:ring-2 focus-visible:ring-(--color-text)/10";
 
 function FieldLabel({
   children,
@@ -89,7 +89,7 @@ function FieldLabel({
   hint?: React.ReactNode;
 }) {
   return (
-    <Label className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-[var(--color-text-2)]">
+    <Label className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-(--color-text-2)">
       {children}
       {hint}
     </Label>
@@ -114,8 +114,8 @@ function Chip({
       className={cn(
         "inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-[13px] font-medium transition-all active:scale-[0.97]",
         active
-          ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white dark:border-[var(--color-pearl)] dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
-          : "border-[var(--color-line)] bg-[var(--color-chip)] text-[var(--color-text-2)] hover:text-[var(--color-text)]",
+          ? "border-(--color-ink) bg-(--color-ink) text-white dark:border-(--color-pearl) dark:bg-(--color-pearl) dark:text-(--color-ink)"
+          : "border-(--color-line) bg-(--color-chip) text-(--color-text-2) hover:text-(--color-text)",
         className
       )}
     >
@@ -143,7 +143,7 @@ function MemberChip({
         "inline-flex h-9 items-center gap-2 rounded-full border px-3 text-[13px] font-medium transition-all active:scale-[0.97]",
         active
           ? "border-transparent text-white"
-          : "border-[var(--color-line)] bg-[var(--color-chip)] text-[var(--color-text-2)] hover:text-[var(--color-text)]"
+          : "border-(--color-line) bg-(--color-chip) text-(--color-text-2) hover:text-(--color-text)"
       )}
       style={active ? { backgroundColor: color } : undefined}
     >
@@ -398,11 +398,11 @@ export function TransactionFormDialog({
         )}
       </DrawerTrigger>
       <DrawerContent>
-        <DrawerHeader className="border-b border-[var(--color-line)]">
+        <DrawerHeader className="border-b border-(--color-line)">
           <div className="flex items-start justify-between gap-3">
             <div className="text-left">
               <DrawerTitle>Novo lançamento</DrawerTitle>
-              <p className="text-sm text-[var(--color-text-2)]">
+              <p className="text-sm text-(--color-text-2)">
                 Gasto, receita ou transferência
               </p>
             </div>
@@ -418,7 +418,7 @@ export function TransactionFormDialog({
             {/* Tipo */}
             <div className="space-y-2">
               <FieldLabel>Tipo</FieldLabel>
-              <div className="scroll-fade-x -mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              <div className="scroll-fade-x -mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5 scrollbar-none [&::-webkit-scrollbar]:hidden">
                 {TX_TYPES.map((t) => (
                   <Chip
                     key={t.value}
@@ -440,14 +440,14 @@ export function TransactionFormDialog({
             </div>
 
             {/* Hero valor */}
-            <div className="rounded-[16px] border border-[var(--color-line)] bg-[var(--color-chip)] p-4">
+            <div className="rounded-2xl border border-(--color-line) bg-(--color-chip) p-4">
               <FieldLabel>Valor</FieldLabel>
               <MoneyInput
                 value={amount}
                 onValueChange={(v) =>
                   form.setValue("amount", v, { shouldValidate: true })
                 }
-                className="mt-1.5 h-[52px] rounded-xl border-0 bg-transparent pl-11 text-[28px] font-semibold leading-none tracking-tight text-[var(--color-text)] shadow-none focus-visible:ring-0"
+                className="mt-1.5 h-[52px] rounded-xl border-0 bg-transparent pl-11 text-[28px] font-semibold leading-none tracking-tight text-(--color-text) shadow-none focus-visible:ring-0"
               />
             </div>
 
@@ -456,7 +456,7 @@ export function TransactionFormDialog({
                 <FieldLabel
                   hint={
                     (aiLoading || aiHint) && (
-                      <span className="inline-flex items-center gap-1 normal-case tracking-normal text-[var(--color-text-2)]">
+                      <span className="inline-flex items-center gap-1 normal-case tracking-normal text-(--color-text-2)">
                         <Sparkles className="h-3 w-3" />
                         {aiLoading ? "sugerindo…" : aiHint}
                       </span>
@@ -489,14 +489,14 @@ export function TransactionFormDialog({
                   <CalendarDays
                     size={16}
                     strokeWidth={1.75}
-                    className="pointer-events-none absolute left-3.5 top-1/2 z-[1] -translate-y-1/2 text-[var(--color-text-2)]"
+                    className="pointer-events-none absolute left-3.5 top-1/2 z-1 -translate-y-1/2 text-(--color-text-2)"
                   />
                   <Input
                     type="date"
                     {...form.register("transaction_date")}
                     className={cn(
                       FIELD,
-                      "pl-10 pr-3 font-medium [color-scheme:light] dark:[color-scheme:dark]",
+                      "pl-10 pr-3 font-medium scheme-light dark:scheme-dark",
                       "[&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
                     )}
                   />
@@ -542,7 +542,7 @@ export function TransactionFormDialog({
                     }
                   }}
                   placeholder={paymentPlaceholder}
-                  triggerClassName="h-12 rounded-[12px] border-[var(--color-line)] bg-[var(--color-input)]"
+                  triggerClassName="h-12 rounded-[12px] border-(--color-line) bg-input"
                 />
                 {!form.watch("payment_method") &&
                   ((channel === "card" && !cards.some((c) => c.is_active)) ||
@@ -553,7 +553,7 @@ export function TransactionFormDialog({
                           (!accountTypesForChannel ||
                             accountTypesForChannel.includes(a.account_type))
                       ))) && (
-                    <p className="text-xs text-[var(--color-text-2)]">
+                    <p className="text-xs text-(--color-text-2)">
                       {paymentEmptyHint}
                     </p>
                   )}
@@ -571,7 +571,7 @@ export function TransactionFormDialog({
                     value={form.watch("payment_method")}
                     onChange={(v) => form.setValue("payment_method", v)}
                     placeholder="De onde sai"
-                    triggerClassName="h-12 rounded-[12px] border-[var(--color-line)] bg-[var(--color-input)]"
+                    triggerClassName="h-12 rounded-[12px] border-(--color-line) bg-input"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -582,7 +582,7 @@ export function TransactionFormDialog({
                       form.setValue("transfer_to_account_id", v)
                     }
                   >
-                    <SelectTrigger className="h-12 rounded-[12px] border-[var(--color-line)] bg-[var(--color-input)]">
+                    <SelectTrigger className="h-12 rounded-[12px] border-(--color-line) bg-input">
                       <SelectValue placeholder="Para onde entra" />
                     </SelectTrigger>
                     <SelectContent>
@@ -609,7 +609,7 @@ export function TransactionFormDialog({
                     setAiHint(null);
                   }}
                 >
-                  <SelectTrigger className="h-12 rounded-[12px] border-[var(--color-line)] bg-[var(--color-input)]">
+                  <SelectTrigger className="h-12 rounded-[12px] border-(--color-line) bg-input">
                     <SelectValue placeholder="Escolha uma categoria" />
                   </SelectTrigger>
                   <SelectContent>
@@ -623,7 +623,7 @@ export function TransactionFormDialog({
               </div>
             )}
 
-            <div className="space-y-3 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-chip)] p-3.5">
+            <div className="space-y-3 rounded-2xl border border-(--color-line) bg-(--color-chip) p-3.5">
               <div className="space-y-2">
                 <FieldLabel>Quem consumiu</FieldLabel>
                 <div className="flex flex-wrap gap-2">
@@ -638,9 +638,9 @@ export function TransactionFormDialog({
                   ))}
                 </div>
               </div>
-              <div className="space-y-2 border-t border-[var(--color-line)] pt-3">
+              <div className="space-y-2 border-t border-(--color-line) pt-3">
                 <FieldLabel>Quem pagou</FieldLabel>
-                <p className="text-[11px] leading-snug text-[var(--color-text-3)]">
+                <p className="text-[11px] leading-snug text-(--color-text-3)">
                   No cartão de outra pessoa, deixe o dono do cartão como quem
                   pagou. Você em &quot;quem consumiu&quot;.
                 </p>
@@ -657,9 +657,9 @@ export function TransactionFormDialog({
                 </div>
               </div>
               {txType === "expense" && members.length >= 2 ? (
-                <div className="space-y-2 border-t border-[var(--color-line)] pt-3">
+                <div className="space-y-2 border-t border-(--color-line) pt-3">
                   <FieldLabel>Rateio</FieldLabel>
-                  <p className="text-[11px] leading-snug text-[var(--color-text-3)]">
+                  <p className="text-[11px] leading-snug text-(--color-text-3)">
                     Quanto cada um fica deste gasto. Ex.: 50/50 — metade vira
                     dívida no Entre Nós; a outra metade fica com quem tem o
                     cartão.
@@ -682,8 +682,8 @@ export function TransactionFormDialog({
                         className={cn(
                           "rounded-full border px-3 py-1.5 text-[12px] font-medium transition-colors",
                           form.watch("consumer_share_percent") === opt.value
-                            ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white dark:border-[var(--color-pearl)] dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
-                            : "border-[var(--color-fog)] bg-[var(--color-card)] text-[var(--color-text-2)]"
+                            ? "border-(--color-ink) bg-(--color-ink) text-white dark:border-(--color-pearl) dark:bg-(--color-pearl) dark:text-(--color-ink)"
+                            : "border-(--color-fog) bg-card text-(--color-text-2)"
                         )}
                       >
                         {opt.label}
@@ -701,7 +701,7 @@ export function TransactionFormDialog({
                   <Input
                     {...form.register("third_party_name")}
                     placeholder="Nome (ex: Pai)"
-                    className="h-12 rounded-[12px] border-[var(--color-line)] bg-[var(--color-input)]"
+                    className="h-12 rounded-[12px] border-(--color-line) bg-input"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -709,14 +709,14 @@ export function TransactionFormDialog({
                   <Input
                     {...form.register("third_party_relationship")}
                     placeholder="pai, amigo…"
-                    className="h-12 rounded-[12px] border-[var(--color-line)] bg-[var(--color-input)]"
+                    className="h-12 rounded-[12px] border-(--color-line) bg-input"
                   />
                 </div>
               </div>
             )}
 
             {showInstallment && (
-              <div className="space-y-2 rounded-[16px] border border-[var(--color-line)] bg-[var(--color-chip)] p-3.5">
+              <div className="space-y-2 rounded-2xl border border-(--color-line) bg-(--color-chip) p-3.5">
                 <div className="flex items-center gap-2.5">
                   <Checkbox
                     checked={isInstallment}
@@ -727,7 +727,7 @@ export function TransactionFormDialog({
                   />
                   <Label
                     htmlFor="installment"
-                    className="text-sm font-medium text-[var(--color-text)]"
+                    className="text-sm font-medium text-(--color-text)"
                   >
                     Parcelado no cartão
                   </Label>
@@ -756,12 +756,12 @@ export function TransactionFormDialog({
                 rows={2}
                 {...form.register("notes")}
                 placeholder="Opcional"
-                className="min-h-[68px] resize-none rounded-[12px] border-[var(--color-line)] bg-[var(--color-input)]"
+                className="min-h-[68px] resize-none rounded-[12px] border-(--color-line) bg-input"
               />
             </div>
 
             {error && (
-              <p className="rounded-[12px] bg-[var(--color-expense)]/10 px-3 py-2.5 text-sm text-[var(--color-expense)]">
+              <p className="rounded-[12px] bg-(--color-expense)/10 px-3 py-2.5 text-sm text-(--color-expense)">
                 {error}
               </p>
             )}

@@ -64,24 +64,24 @@ export function CollapsibleSection({
         >
           <ChevronDown
             className={cn(
-              "h-4 w-4 shrink-0 text-[var(--color-text-2)] transition-transform duration-200",
+              "h-4 w-4 shrink-0 text-(--color-text-2) transition-transform duration-200",
               !open && "-rotate-90"
             )}
           />
           <span className="min-w-0">
-            <span className="block text-[13px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+            <span className="block text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
               {title}
             </span>
             {subtitle && open ? (
-              <span className="block text-xs text-[var(--color-text-2)]">{subtitle}</span>
+              <span className="block text-xs text-(--color-text-2)">{subtitle}</span>
             ) : null}
           </span>
           {!open && summary ? (
-            <span className="ml-auto pl-2 text-[13px] font-medium text-[var(--color-text)]">{summary}</span>
+            <span className="ml-auto pl-2 text-[13px] font-medium text-(--color-text)">{summary}</span>
           ) : null}
         </button>
         {href && open ? (
-          <Link href={href} className="shrink-0 text-[13px] font-medium text-[var(--color-text-2)] hover:text-[var(--color-text)]">
+          <Link href={href} className="shrink-0 text-[13px] font-medium text-(--color-text-2) hover:text-(--color-text)">
             {linkLabel}
           </Link>
         ) : null}

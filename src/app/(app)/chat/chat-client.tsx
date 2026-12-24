@@ -325,13 +325,13 @@ export function ChatClient() {
       <div className="flex items-center justify-between gap-3 px-5 pt-4 md:px-0">
         <div className="min-w-0">
           <h1 className="text-page-title">Assistente</h1>
-          <p className="truncate text-[13px] text-[var(--color-text-2)]">Pergunte, lance gastos e pague contas conversando</p>
+          <p className="truncate text-[13px] text-(--color-text-2)">Pergunte, lance gastos e pague contas conversando</p>
         </div>
         {messages.length ? (
           <button
             type="button"
             onClick={newChat}
-            className="pressable inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-line)] px-3 text-[13px] font-medium text-[var(--color-text)]"
+            className="pressable inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-(--color-line) px-3 text-[13px] font-medium text-(--color-text)"
             aria-label="Nova conversa"
           >
             <SquarePen className="h-4 w-4" /> Nova
@@ -342,11 +342,11 @@ export function ChatClient() {
       <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 md:px-0" aria-live="polite">
         {hydrated && messages.length === 0 ? (
           <div className="flex h-full flex-col items-center justify-center text-center">
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--color-chip)]">
-              <Sparkles className="h-6 w-6 text-[var(--color-text)]" />
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-(--color-chip)">
+              <Sparkles className="h-6 w-6 text-(--color-text)" />
             </span>
-            <p className="mt-3 text-[17px] font-semibold text-[var(--color-text)]">Como posso ajudar?</p>
-            <p className="mt-1 max-w-[280px] text-[13px] text-[var(--color-text-2)]">
+            <p className="mt-3 text-[17px] font-semibold text-(--color-text)">Como posso ajudar?</p>
+            <p className="mt-1 max-w-[280px] text-[13px] text-(--color-text-2)">
               Uso seus dados reais. Antes de gravar qualquer coisa, eu mostro um resumo para você confirmar.
             </p>
             <div className="mt-5 grid w-full max-w-md grid-cols-1 gap-2 sm:grid-cols-2">
@@ -355,7 +355,7 @@ export function ChatClient() {
                   key={s}
                   type="button"
                   onClick={() => void send(s)}
-                  className="pressable rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)] px-4 py-3 text-left text-[14px] text-[var(--color-text)] hover:bg-[var(--color-chip)]"
+                  className="pressable rounded-2xl border border-(--color-line) bg-card px-4 py-3 text-left text-[14px] text-(--color-text) hover:bg-(--color-chip)"
                 >
                   {s}
                 </button>
@@ -368,23 +368,23 @@ export function ChatClient() {
               m.role === "user" ? (
                 <div
                   key={m.id}
-                  className="ml-10 self-end whitespace-pre-wrap rounded-[20px] rounded-br-md bg-[var(--color-ink)] px-4 py-2.5 text-[15px] text-white dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
+                  className="ml-10 self-end whitespace-pre-wrap rounded-3xl rounded-br-md bg-(--color-ink) px-4 py-2.5 text-[15px] text-white dark:bg-(--color-pearl) dark:text-(--color-ink)"
                 >
                   {m.content}
                 </div>
               ) : (
                 <div key={m.id} className="mr-6 flex flex-col gap-2.5">
                   {m.content ? (
-                    <div className="text-[15px] text-[var(--color-text)]">
+                    <div className="text-[15px] text-(--color-text)">
                       <MarkdownLite text={m.content} />
                     </div>
                   ) : null}
                   {m.status || (m.streaming && !m.content) ? (
-                    <p className="inline-flex items-center gap-2 text-[13px] text-[var(--color-text-2)]">
+                    <p className="inline-flex items-center gap-2 text-[13px] text-(--color-text-2)">
                       <span className="flex gap-1" aria-hidden>
-                        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[var(--color-text-3)] [animation-delay:-0.2s]" />
-                        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[var(--color-text-3)] [animation-delay:-0.1s]" />
-                        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[var(--color-text-3)]" />
+                        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-(--color-text-3) [animation-delay:-0.2s]" />
+                        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-(--color-text-3) [animation-delay:-0.1s]" />
+                        <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-(--color-text-3)" />
                       </span>
                       {m.status ?? "Pensando…"}
                     </p>
@@ -398,13 +398,13 @@ export function ChatClient() {
                     />
                   ))}
                   {m.error ? (
-                    <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--color-expense)]/30 px-4 py-3">
-                      <p className="text-[13px] text-[var(--color-expense)]">{m.error}</p>
+                    <div className="flex items-center justify-between gap-3 rounded-2xl border border-(--color-expense)/30 px-4 py-3">
+                      <p className="text-[13px] text-(--color-expense)">{m.error}</p>
                       {m === last ? (
                         <button
                           type="button"
                           onClick={retryLast}
-                          className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-[var(--color-text)]"
+                          className="inline-flex shrink-0 items-center gap-1 text-[13px] font-medium text-(--color-text)"
                         >
                           <RotateCcw className="h-3.5 w-3.5" /> Tentar de novo
                         </button>
@@ -418,22 +418,22 @@ export function ChatClient() {
         )}
       </div>
 
-      <div className="border-t border-[var(--color-line)] bg-[var(--color-page)] px-3 pb-3 pt-2 md:rounded-b-2xl md:px-0">
+      <div className="border-t border-(--color-line) bg-(--color-page) px-3 pb-3 pt-2 md:rounded-b-2xl md:px-0">
         {showFollowUps ? (
-          <div className="-mx-1 mb-2 flex gap-2 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="-mx-1 mb-2 flex gap-2 overflow-x-auto px-1 pb-0.5 scrollbar-none [&::-webkit-scrollbar]:hidden">
             {FOLLOW_UPS.map((s) => (
               <button
                 key={s}
                 type="button"
                 onClick={() => void send(s)}
-                className="pressable shrink-0 rounded-full border border-[var(--color-line)] bg-[var(--color-card)] px-3 py-1.5 text-[13px] text-[var(--color-text)]"
+                className="pressable shrink-0 rounded-full border border-(--color-line) bg-card px-3 py-1.5 text-[13px] text-(--color-text)"
               >
                 {s}
               </button>
             ))}
           </div>
         ) : null}
-        <div className="flex items-end gap-2 rounded-[22px] border border-[var(--color-line)] bg-[var(--color-card)] p-1.5 pl-4 focus-within:border-[var(--color-text-3)]">
+        <div className="flex items-end gap-2 rounded-[22px] border border-(--color-line) bg-card p-1.5 pl-4 focus-within:border-(--color-text-3)">
           <textarea
             ref={inputRef}
             value={input}
@@ -441,7 +441,7 @@ export function ChatClient() {
             placeholder={listening ? "Ouvindo…" : "Pergunte ou diga um gasto…"}
             rows={1}
             enterKeyHint="send"
-            className="max-h-[132px] min-h-[36px] flex-1 resize-none bg-transparent py-2 text-[15px] text-[var(--color-text)] outline-none placeholder:text-[var(--color-text-3)]"
+            className="max-h-[132px] min-h-[36px] flex-1 resize-none bg-transparent py-2 text-[15px] text-(--color-text) outline-hidden placeholder:text-(--color-text-3)"
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
                 e.preventDefault();
@@ -455,7 +455,7 @@ export function ChatClient() {
               onClick={toggleVoice}
               className={cn(
                 "flex h-9 w-9 shrink-0 items-center justify-center rounded-full",
-                listening ? "animate-pulse bg-[var(--color-expense)] text-white" : "text-[var(--color-text-2)] hover:bg-[var(--color-chip)]"
+                listening ? "animate-pulse bg-(--color-expense) text-white" : "text-(--color-text-2) hover:bg-(--color-chip)"
               )}
               aria-label={listening ? "Parar de ouvir" : "Falar"}
             >
@@ -466,7 +466,7 @@ export function ChatClient() {
             <button
               type="button"
               onClick={() => abortRef.current?.abort()}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-chip)] text-[var(--color-text)]"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-(--color-chip) text-(--color-text)"
               aria-label="Parar resposta"
             >
               <Square className="h-3.5 w-3.5 fill-current" />
@@ -476,14 +476,14 @@ export function ChatClient() {
               type="button"
               onClick={() => void send()}
               disabled={!input.trim()}
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-ink)] text-white transition-opacity disabled:opacity-30 dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-(--color-ink) text-white transition-opacity disabled:opacity-30 dark:bg-(--color-pearl) dark:text-(--color-ink)"
               aria-label="Enviar"
             >
               <ArrowUp className="h-[18px] w-[18px]" />
             </button>
           )}
         </div>
-        <p className="mt-1.5 text-center text-[11px] text-[var(--color-text-3)]">
+        <p className="mt-1.5 text-center text-[11px] text-(--color-text-3)">
           A IA pode errar. Nada é gravado sem a sua confirmação.
         </p>
       </div>

@@ -87,7 +87,7 @@ export function AdaptiveDialogHeader({
   return desktop ? (
     <DialogHeader className={className}>{children}</DialogHeader>
   ) : (
-    <DrawerHeader className={cn("border-b border-[var(--color-line)]", className, "pt-2")}>{children}</DrawerHeader>
+    <DrawerHeader className={cn("border-b border-(--color-line)", className, "pt-2")}>{children}</DrawerHeader>
   );
 }
 

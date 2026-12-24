@@ -164,7 +164,7 @@ export function CardDetailClient({
             trigger={
               <button
                 type="button"
-                className="touch-target flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-chip)] text-[var(--color-text-2)] transition-colors hover:text-[var(--color-text)]"
+                className="touch-target flex h-11 w-11 items-center justify-center rounded-xl bg-(--color-chip) text-(--color-text-2) transition-colors hover:text-(--color-text)"
                 aria-label="Editar cartão"
               >
                 <Pencil size={16} />
@@ -181,10 +181,10 @@ export function CardDetailClient({
       />
 
       <div className="px-5 md:px-6">
-        <div className="relative mx-auto mt-2 w-full max-w-[340px] overflow-hidden rounded-2xl bg-[var(--color-ink)] p-5">
+        <div className="relative mx-auto mt-2 w-full max-w-[340px] overflow-hidden rounded-2xl bg-(--color-ink) p-5">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0">
-              <p className="truncate text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--color-mist)]">
+              <p className="truncate text-[10px] font-medium uppercase tracking-[0.14em] text-(--color-mist)">
                 {getBankName(card.bank)} · {typeLabel}
               </p>
               <p className="mt-1 truncate text-[17px] font-semibold text-white">
@@ -211,7 +211,7 @@ export function CardDetailClient({
             </div>
             {limit != null && (
               <div className="text-right">
-                <p className="text-[9px] uppercase tracking-wider text-[var(--color-mist)]">
+                <p className="text-[9px] uppercase tracking-wider text-(--color-mist)">
                   Limite
                 </p>
                 <p className="font-mono text-[13px] font-medium text-white">
@@ -249,14 +249,14 @@ export function CardDetailClient({
               key={label}
               type="button"
               onClick={onClick}
-              className="flex flex-col items-center gap-1 rounded-[12px] border border-[var(--color-line)] bg-[var(--color-card)] py-2.5 transition-colors hover:bg-[var(--color-chip)]"
+              className="flex flex-col items-center gap-1 rounded-[12px] border border-(--color-line) bg-card py-2.5 transition-colors hover:bg-(--color-chip)"
             >
               <Icon
                 size={16}
                 strokeWidth={1.75}
-                className="text-[var(--color-text-2)]"
+                className="text-(--color-text-2)"
               />
-              <span className="text-[10px] font-medium text-[var(--color-text-2)]">
+              <span className="text-[10px] font-medium text-(--color-text-2)">
                 {label}
               </span>
             </button>
@@ -265,36 +265,36 @@ export function CardDetailClient({
 
         {/* Limit usage */}
         {usedPct != null && (
-          <div className="mt-4 rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-4">
+          <div className="mt-4 rounded-xl border border-(--color-line) bg-card p-4">
             <div className="mb-2 flex items-end justify-between gap-2">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
                   Limite comprometido
                 </p>
-                <p className="mt-0.5 font-mono text-[20px] font-semibold text-[var(--color-text)]">
+                <p className="mt-0.5 font-mono text-[20px] font-semibold text-(--color-text)">
                   {usedPct}%
                 </p>
               </div>
-              <p className="text-right text-[11px] text-[var(--color-text-2)]">
+              <p className="text-right text-[11px] text-(--color-text-2)">
                 Disponível
                 <br />
-                <span className="font-mono text-[13px] font-medium text-[var(--color-text)]">
+                <span className="font-mono text-[13px] font-medium text-(--color-text)">
                   {available != null ? formatCurrency(available) : "—"}
                 </span>
               </p>
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-[var(--color-chip)]">
+            <div className="h-2 overflow-hidden rounded-full bg-(--color-chip)">
               <div
                 className={cn(
                   "h-full rounded-full transition-all",
                   usedPct >= 90
-                    ? "bg-[var(--color-expense)]"
-                    : "bg-[var(--color-text)]"
+                    ? "bg-(--color-expense)"
+                    : "bg-(--color-text)"
                 )}
                 style={{ width: `${usedPct}%` }}
               />
             </div>
-            <p className="mt-2 text-[11px] text-[var(--color-text-3)]">
+            <p className="mt-2 text-[11px] text-(--color-text-3)">
               Ciclo {formatCurrency(cycleSpend)}
               {futureCommitted > 0
                 ? ` · parcelas ${formatCurrency(futureCommitted)}`
@@ -304,7 +304,7 @@ export function CardDetailClient({
         )}
 
         {/* Details list */}
-        <div className="mt-3 overflow-hidden rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)]">
+        <div className="mt-3 overflow-hidden rounded-xl border border-(--color-line) bg-card">
           {[
             {
               label: "Limite total",
@@ -338,8 +338,8 @@ export function CardDetailClient({
           ].map((row, i, arr) => (
             <div key={row.label}>
               <div className="flex items-center justify-between px-4 py-3">
-                <p className="text-sm text-[var(--color-text-2)]">{row.label}</p>
-                <p className="font-mono text-sm font-medium text-[var(--color-text)]">
+                <p className="text-sm text-(--color-text-2)">{row.label}</p>
+                <p className="font-mono text-sm font-medium text-(--color-text)">
                   {row.value}
                 </p>
               </div>
@@ -347,19 +347,19 @@ export function CardDetailClient({
             </div>
           ))}
         </div>
-        <p className="mt-1.5 px-1 text-[11px] text-[var(--color-text-3)]">
+        <p className="mt-1.5 px-1 text-[11px] text-(--color-text-3)">
           Disponível = limite − ciclo atual − parcelas futuras.
         </p>
 
-        <h3 className="mb-2 mt-5 text-[13px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+        <h3 className="mb-2 mt-5 text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
           Transações recentes
         </h3>
         {recent.length === 0 ? (
-          <p className="text-sm text-[var(--color-text-2)]">
+          <p className="text-sm text-(--color-text-2)">
             Nenhum lançamento neste cartão.
           </p>
         ) : (
-          <div className="overflow-hidden rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)]">
+          <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">
             {recent.map((tx, i) => {
               const payerMember = members.find(
                 (m) => m.id === tx.paid_by_member_id

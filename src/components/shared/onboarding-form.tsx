@@ -175,10 +175,10 @@ export function OnboardingForm({
     const current = INTRO_STEPS[step];
     const isLast = step === INTRO_STEPS.length - 1;
     return (
-      <div className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-[#0a0a0a] px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))]">
+      <div className="relative flex min-h-dvh flex-col overflow-hidden bg-[#0a0a0a] px-6 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[max(0.75rem,env(safe-area-inset-top))]">
         {/* Glows de fundo — profundidade premium */}
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/[0.04] blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-white/[0.03] blur-3xl" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/4 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-white/3 blur-3xl" />
 
         {/* Header: voltar + progress + pular */}
         <div className="relative z-10 flex items-center justify-between py-3">
@@ -186,7 +186,7 @@ export function OnboardingForm({
             <button
               type="button"
               onClick={() => setStep((s) => s - 1)}
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/[0.08] text-white/70 transition-colors active:bg-white/[0.14]"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/8 text-white/70 transition-colors active:bg-white/[0.14]"
               aria-label="Voltar"
             >
               <ChevronLeft size={18} strokeWidth={2} />
@@ -258,21 +258,21 @@ export function OnboardingForm({
 
   /* ============================= SETUP ============================= */
   return (
-    <div className="mx-auto flex min-h-[100dvh] w-full max-w-lg flex-col bg-[var(--color-page)] px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))]">
+    <div className="mx-auto flex min-h-dvh w-full max-w-lg flex-col bg-(--color-page) px-6 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-[max(1.5rem,env(safe-area-inset-top))]">
       <div className="mb-8 flex animate-fade-up-lg flex-col items-center gap-4 text-center">
         <BrandMark size="md" />
         <div>
-          <h1 className="text-[26px] font-bold tracking-tight text-[var(--color-text)]">
+          <h1 className="text-[26px] font-bold tracking-tight text-(--color-text)">
             Vamos configurar
           </h1>
-          <p className="mt-1.5 text-[14px] text-[var(--color-text-2)]">
+          <p className="mt-1.5 text-[14px] text-(--color-text-2)">
             Crie um workspace, entre com convite ou continue no pessoal.
           </p>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="mb-6 grid grid-cols-3 gap-2 rounded-2xl bg-[var(--color-chip)] p-1.5">
+      <div className="mb-6 grid grid-cols-3 gap-2 rounded-2xl bg-(--color-chip) p-1.5">
         {(
           [
             ["create", "Criar"],
@@ -290,8 +290,8 @@ export function OnboardingForm({
             className={cn(
               "rounded-xl py-2.5 text-[13px] font-semibold transition-all duration-200",
               mode === id
-                ? "bg-[var(--color-ink)] text-white shadow-card dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
-                : "text-[var(--color-text-2)] active:bg-[var(--color-card)]"
+                ? "bg-(--color-ink) text-white shadow-card dark:bg-(--color-pearl) dark:text-(--color-ink)"
+                : "text-(--color-text-2) active:bg-card"
             )}
           >
             {label}
@@ -303,7 +303,7 @@ export function OnboardingForm({
         {mode === "create" && (
           <form
             onSubmit={form.handleSubmit(createWorkspace)}
-            className="flex flex-col gap-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)] p-5 shadow-card"
+            className="flex flex-col gap-4 rounded-2xl border border-(--color-line) bg-card p-5 shadow-card"
           >
             <InputField
               label="Nome do workspace"
@@ -312,7 +312,7 @@ export function OnboardingForm({
               error={form.formState.errors.workspaceName?.message}
             />
             <div className="flex flex-col gap-1.5">
-              <label className="text-label text-[var(--color-text-2)]">
+              <label className="text-label text-(--color-text-2)">
                 Tipo
               </label>
               <Select
@@ -324,7 +324,7 @@ export function OnboardingForm({
                   )
                 }
               >
-                <SelectTrigger className="h-[50px] rounded-lg border border-[var(--color-line)] bg-[var(--color-input)]">
+                <SelectTrigger className="h-[50px] rounded-lg border border-(--color-line) bg-input">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -356,7 +356,7 @@ export function OnboardingForm({
         )}
 
         {mode === "invite" && (
-          <div className="flex flex-col gap-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)] p-5 shadow-card">
+          <div className="flex flex-col gap-4 rounded-2xl border border-(--color-line) bg-card p-5 shadow-card">
             <InputField label="Seu nome" {...form.register("displayName")} />
             <InputField
               label="Token ou URL do convite"
@@ -382,7 +382,7 @@ export function OnboardingForm({
         )}
 
         {mode === "personal" && (
-          <div className="flex flex-col gap-4 rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)] p-5 shadow-card">
+          <div className="flex flex-col gap-4 rounded-2xl border border-(--color-line) bg-card p-5 shadow-card">
             <InputField label="Seu nome" {...form.register("displayName")} />
             <AvatarColorPicker
               value={avatarColor}
@@ -399,7 +399,7 @@ export function OnboardingForm({
               {loading ? "Preparando…" : "Continuar no pessoal"}
             </Button>
             {!allowSkip && (
-              <p className="text-xs text-[var(--color-text-3)]">
+              <p className="text-xs text-(--color-text-3)">
                 Workspace pessoal já disponível nas configurações.
               </p>
             )}
@@ -419,7 +419,7 @@ function AvatarColorPicker({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-label text-[var(--color-text-2)]">
+      <span className="text-label text-(--color-text-2)">
         Cor do avatar
       </span>
       <div className="flex flex-wrap gap-2.5">
@@ -431,7 +431,7 @@ function AvatarColorPicker({
               type="button"
               aria-label={`Cor ${color}`}
               className={cn(
-                "h-9 w-9 rounded-full border border-[var(--color-line)] transition-all focus-visible:outline-none",
+                "h-9 w-9 rounded-full border border-(--color-line) transition-all focus-visible:outline-hidden",
                 selected && "scale-110"
               )}
               style={{
@@ -463,14 +463,14 @@ function IntroWorkspacesVisual() {
       {items.map((ws, i) => (
         <div
           key={ws.name}
-          className="flex animate-fade-up-lg items-center gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.06] p-4 backdrop-blur-sm"
+          className="flex animate-fade-up-lg items-center gap-3 rounded-2xl border border-white/8 bg-white/6 p-4 backdrop-blur-xs"
           style={{
             transform: `translateX(${i * 10}px)`,
             animationDelay: `${i * 90}ms`,
             animationFillMode: "backwards",
           }}
         >
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/[0.08] text-xl">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/8 text-xl">
             {ws.emoji}
           </div>
           <div className="flex-1">
@@ -491,9 +491,9 @@ function IntroAttributionVisual() {
     { label: "Cartão", name: "Matheus", initial: "M" },
   ];
   return (
-    <div className="w-full max-w-[340px] animate-fade-up-lg rounded-2xl border border-white/[0.08] bg-white/[0.06] p-5 backdrop-blur-sm">
+    <div className="w-full max-w-[340px] animate-fade-up-lg rounded-2xl border border-white/8 bg-white/6 p-5 backdrop-blur-xs">
       <div className="mb-4 flex items-start gap-3">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/[0.08] text-xl">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/8 text-xl">
           🛒
         </div>
         <div>
@@ -505,12 +505,12 @@ function IntroAttributionVisual() {
           </p>
         </div>
       </div>
-      <div className="h-px bg-white/[0.08]" />
+      <div className="h-px bg-white/8" />
       <div className="flex gap-2 pt-4">
         {people.map((p, i) => (
           <div
             key={p.label}
-            className="flex flex-1 animate-fade-up flex-col items-center gap-1.5 rounded-xl bg-white/[0.05] py-2.5"
+            className="flex flex-1 animate-fade-up flex-col items-center gap-1.5 rounded-xl bg-white/5 py-2.5"
             style={{
               animationDelay: `${150 + i * 80}ms`,
               animationFillMode: "backwards",
@@ -545,7 +545,7 @@ function IntroReadyVisual() {
       </div>
       <div className="flex animate-fade-up flex-col items-center gap-2">
         <p className="text-[16px] font-semibold text-white">Meu Financeiro</p>
-        <span className="rounded-full bg-white/[0.08] px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/50">
+        <span className="rounded-full bg-white/8 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white/50">
           Pessoal
         </span>
       </div>
@@ -553,7 +553,7 @@ function IntroReadyVisual() {
         {actions.map(({ emoji, label }, i) => (
           <div
             key={label}
-            className="flex flex-1 animate-fade-up-lg flex-col items-center gap-2 rounded-2xl border border-white/[0.08] bg-white/[0.05] py-4"
+            className="flex flex-1 animate-fade-up-lg flex-col items-center gap-2 rounded-2xl border border-white/8 bg-white/5 py-4"
             style={{
               animationDelay: `${150 + i * 90}ms`,
               animationFillMode: "backwards",

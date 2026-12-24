@@ -87,8 +87,8 @@ export function Badge({
     <span
       className={cn(
         "inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold",
-        "dark:bg-[var(--badge-bg-dark)] dark:text-[var(--badge-fg-dark)]",
-        bdLight && "border dark:border-[var(--badge-bd-dark)]",
+        "dark:bg-(--badge-bg-dark) dark:text-(--badge-fg-dark)",
+        bdLight && "border dark:border-(--badge-bd-dark)",
         className
       )}
       style={

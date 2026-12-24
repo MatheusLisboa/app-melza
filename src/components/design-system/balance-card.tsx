@@ -37,7 +37,7 @@ export function BalanceCard({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-2xl bg-[var(--color-hero)] px-6 py-6 shadow-[var(--shadow-card)]",
+        "relative overflow-hidden rounded-2xl bg-(--color-hero) px-6 py-6 shadow-(--shadow-card)",
         className
       )}
     >
@@ -53,19 +53,19 @@ export function BalanceCard({
       <div className="relative mb-2 flex items-start justify-between gap-2">
         <div>
           <p
-            className="text-[11px] font-medium uppercase text-[var(--color-silver)]"
+            className="text-[11px] font-medium uppercase text-(--color-silver)"
             style={{ letterSpacing: "0.06em" }}
           >
             {title}
           </p>
           {subtitle ? (
-            <p className="mt-0.5 text-[11px] text-[var(--color-text-2)]">{subtitle}</p>
+            <p className="mt-0.5 text-[11px] text-(--color-text-2)">{subtitle}</p>
           ) : null}
         </div>
         <button
           type="button"
           onClick={() => setHide((v) => !v)}
-          className="rounded-lg p-1.5 text-[var(--color-silver)] transition-colors hover:bg-white/10 hover:text-[var(--color-hero-fg)]"
+          className="rounded-lg p-1.5 text-(--color-silver) transition-colors hover:bg-white/10 hover:text-(--color-hero-fg)"
           aria-label={hide ? "Mostrar saldo" : "Ocultar saldo"}
         >
           {hide ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
@@ -73,41 +73,41 @@ export function BalanceCard({
       </div>
 
       {loading ? (
-        <div className="relative mb-3 h-9 w-48 animate-pulse rounded-md bg-[var(--color-onyx)]" />
+        <div className="relative mb-3 h-9 w-48 animate-pulse rounded-md bg-(--color-onyx)" />
       ) : (
-        <p className="relative mb-3 font-mono text-[32px] font-extrabold leading-none tracking-tight text-[var(--color-hero-fg)] sm:text-[36px]">
+        <p className="relative mb-3 font-mono text-[32px] font-extrabold leading-none tracking-tight text-(--color-hero-fg) sm:text-[36px]">
           {hide ? "••••••" : formatCurrency(animatedBalance)}
         </p>
       )}
 
-      <div className="relative mb-3 h-[3px] overflow-hidden rounded-full bg-[var(--color-onyx)]">
+      <div className="relative mb-3 h-[3px] overflow-hidden rounded-full bg-(--color-onyx)">
         <div
-          className="h-full rounded-full bg-[var(--color-income)] transition-all duration-300 ease-out"
+          className="h-full rounded-full bg-(--color-income) transition-all duration-300 ease-out"
           style={{ width: `${loading ? 0 : progress}%` }}
         />
       </div>
 
       <div className="relative flex items-end justify-between gap-3">
         <div>
-          <div className="text-[10px] uppercase tracking-wide text-[var(--color-text-2)]">
+          <div className="text-[10px] uppercase tracking-wide text-(--color-text-2)">
             Entradas
           </div>
-          <div className="mt-0.5 font-mono text-[13px] font-bold text-[var(--color-income)]">
+          <div className="mt-0.5 font-mono text-[13px] font-bold text-(--color-income)">
             {loading ? "—" : hide ? "••••" : formatCurrency(income)}
           </div>
         </div>
         <div className="text-center">
-          <div className="text-[10px] uppercase tracking-wide text-[var(--color-text-2)]">
+          <div className="text-[10px] uppercase tracking-wide text-(--color-text-2)">
             Saldo do mês
           </div>
           <div
             className={cn(
               "mt-0.5 font-mono text-[13px] font-bold",
               loading
-                ? "text-[var(--color-silver)]"
+                ? "text-(--color-silver)"
                 : net >= 0
-                  ? "text-[var(--color-income)]"
-                  : "text-[var(--color-expense)]"
+                  ? "text-(--color-income)"
+                  : "text-(--color-expense)"
             )}
           >
             {loading
@@ -118,10 +118,10 @@ export function BalanceCard({
           </div>
         </div>
         <div className="text-right">
-          <div className="text-[10px] uppercase tracking-wide text-[var(--color-text-2)]">
+          <div className="text-[10px] uppercase tracking-wide text-(--color-text-2)">
             Saídas
           </div>
-          <div className="mt-0.5 font-mono text-[13px] font-bold text-[var(--color-expense)]">
+          <div className="mt-0.5 font-mono text-[13px] font-bold text-(--color-expense)">
             {loading ? "—" : hide ? "••••" : formatCurrency(expenses)}
           </div>
         </div>

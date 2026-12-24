@@ -76,7 +76,7 @@ export function GoalsClient({ member }: { member: WorkspaceMember }) {
       <div className="flex items-start justify-between gap-3">
         <div>
           <h1 className="text-page-title">Metas</h1>
-          <p className="mt-0.5 text-sm text-[var(--color-text-2)]">Caixinhas para viagem, reserva, carro…</p>
+          <p className="mt-0.5 text-sm text-(--color-text-2)">Caixinhas para viagem, reserva, carro…</p>
         </div>
         <Btn
           size="sm"
@@ -91,7 +91,7 @@ export function GoalsClient({ member }: { member: WorkspaceMember }) {
       </div>
 
       {missingTable ? (
-        <p className="mt-6 rounded-2xl border border-dashed border-[var(--color-line)] p-4 text-sm text-[var(--color-text-2)]">
+        <p className="mt-6 rounded-2xl border border-dashed border-(--color-line) p-4 text-sm text-(--color-text-2)">
           Rode a migration <code>016_contas_fixas_budgets_goals.sql</code> no Supabase para usar metas.
         </p>
       ) : isLoading ? (
@@ -110,7 +110,7 @@ export function GoalsClient({ member }: { member: WorkspaceMember }) {
       ) : (
         <>
           {totals.target > 0 ? (
-            <div className="mt-4 rounded-2xl bg-[var(--color-hero)] p-4 text-[var(--color-hero-fg)]">
+            <div className="mt-4 rounded-2xl bg-(--color-hero) p-4 text-(--color-hero-fg)">
               <p className="text-[11px] font-medium uppercase tracking-wider text-white/60">Guardado nas metas</p>
               <p className="font-money text-[26px]">{formatCurrency(totals.saved)}</p>
               <p className="text-[12px] text-white/70">
@@ -128,8 +128,8 @@ export function GoalsClient({ member }: { member: WorkspaceMember }) {
                 className={cn(
                   "rounded-full border px-3.5 py-1.5 text-[13px] font-medium",
                   showArchived === arch
-                    ? "border-[var(--color-text)] bg-[var(--color-chip)] text-[var(--color-text)]"
-                    : "border-[var(--color-line)] text-[var(--color-text-2)]"
+                    ? "border-(--color-text) bg-(--color-chip) text-(--color-text)"
+                    : "border-(--color-line) text-(--color-text-2)"
                 )}
               >
                 {arch ? "Concluídas / arquivadas" : "Ativas"}
@@ -143,7 +143,7 @@ export function GoalsClient({ member }: { member: WorkspaceMember }) {
               const need = monthlyNeeded(g);
               const done = pct >= 100;
               return (
-                <li key={g.id} className="overflow-hidden rounded-2xl border border-[var(--color-line)]">
+                <li key={g.id} className="overflow-hidden rounded-2xl border border-(--color-line)">
                   <SwipeRow
                     actions={[
                       {
@@ -181,34 +181,34 @@ export function GoalsClient({ member }: { member: WorkspaceMember }) {
                   >
                     <div className="p-4">
                       <div className="flex items-center gap-3">
-                        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-chip)] text-xl">
+                        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-(--color-chip) text-xl">
                           {g.icon ?? "🎯"}
                         </span>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[15px] font-semibold text-[var(--color-text)]">{g.name}</p>
-                          <p className="text-[12px] text-[var(--color-text-2)]">
+                          <p className="truncate text-[15px] font-semibold text-(--color-text)">{g.name}</p>
+                          <p className="text-[12px] text-(--color-text-2)">
                             {g.target_date ? `até ${formatDate(g.target_date)}` : "sem prazo"}
                             {need && !done ? ` · guarde ${formatCurrency(need)}/mês` : ""}
                           </p>
                         </div>
-                        <span className={cn("text-[13px] font-semibold", done ? "text-[var(--color-income)]" : "text-[var(--color-text)]")}>
+                        <span className={cn("text-[13px] font-semibold", done ? "text-(--color-income)" : "text-(--color-text)")}>
                           {done ? "🎉" : `${pct}%`}
                         </span>
                       </div>
-                      <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-[var(--color-chip)]">
+                      <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-(--color-chip)">
                         <div
                           className={cn(
                             "h-full rounded-full transition-all duration-700",
-                            done ? "bg-[var(--color-income)]" : "bg-[var(--color-text)]"
+                            done ? "bg-(--color-income)" : "bg-(--color-text)"
                           )}
                           style={{ width: `${pct}%` }}
                         />
                       </div>
                       <div className="mt-2 flex items-baseline justify-between">
-                        <span className="font-money text-[16px] text-[var(--color-text)]">
+                        <span className="font-money text-[16px] text-(--color-text)">
                           {formatCurrency(Number(g.saved_amount))}
                         </span>
-                        <span className="text-[12px] text-[var(--color-text-2)]">
+                        <span className="text-[12px] text-(--color-text-2)">
                           de {formatCurrency(Number(g.target_amount))}
                         </span>
                       </div>
@@ -234,7 +234,7 @@ export function GoalsClient({ member }: { member: WorkspaceMember }) {
               );
             })}
           </ul>
-          <p className="mt-4 text-center text-[11px] text-[var(--color-text-3)] lg:hidden">
+          <p className="mt-4 text-center text-[11px] text-(--color-text-3) lg:hidden">
             Arraste uma meta para a esquerda para editar ou arquivar.
           </p>
         </>
@@ -330,7 +330,7 @@ function GoalFormSheet({
                 onClick={() => setForm((f) => ({ ...f, icon: i }))}
                 className={cn(
                   "flex h-10 w-10 items-center justify-center rounded-xl border text-lg",
-                  form.icon === i ? "border-[var(--color-text)] bg-[var(--color-chip)]" : "border-[var(--color-line)]"
+                  form.icon === i ? "border-(--color-text) bg-(--color-chip)" : "border-(--color-line)"
                 )}
               >
                 {i}

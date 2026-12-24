@@ -120,7 +120,7 @@ export function TransactionDetailSheet({
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
-        <DrawerHeader className="border-b border-[var(--color-line)]">
+        <DrawerHeader className="border-b border-(--color-line)">
           <DrawerTitle>Detalhe</DrawerTitle>
         </DrawerHeader>
 
@@ -134,10 +134,10 @@ export function TransactionDetailSheet({
             </div>
           ) : isError || !tx ? (
             <div>
-              <p className="text-sm font-semibold text-[var(--color-text)]">
+              <p className="text-sm font-semibold text-(--color-text)">
                 Lançamento não encontrado
               </p>
-              <p className="mt-1 text-xs text-[var(--color-text-2)]">
+              <p className="mt-1 text-xs text-(--color-text-2)">
                 {isError
                   ? error instanceof Error
                     ? error.message
@@ -148,7 +148,7 @@ export function TransactionDetailSheet({
           ) : (
             <>
               <div className="flex flex-col items-center gap-3 pb-5">
-                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-ink)] text-lg font-bold text-white">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-(--color-ink) text-lg font-bold text-white">
                   {(
                     tx.description.trim().charAt(0) ||
                     tx.category?.name?.charAt(0) ||
@@ -156,10 +156,10 @@ export function TransactionDetailSheet({
                   ).toUpperCase()}
                 </div>
                 <div className="text-center">
-                  <p className="text-base font-semibold text-[var(--color-text)]">
+                  <p className="text-base font-semibold text-(--color-text)">
                     {tx.description}
                   </p>
-                  <p className="mt-0.5 text-xs text-[var(--color-text-2)]">
+                  <p className="mt-0.5 text-xs text-(--color-text-2)">
                     {[tx.category?.name, formatDate(tx.transaction_date)]
                       .filter(Boolean)
                       .join(" · ")}
@@ -168,10 +168,10 @@ export function TransactionDetailSheet({
                 <p
                   className={
                     isIncome
-                      ? "font-mono text-[28px] font-extrabold text-[var(--color-income)]"
+                      ? "font-mono text-[28px] font-extrabold text-(--color-income)"
                       : isExpense
-                        ? "font-mono text-[28px] font-extrabold text-[var(--color-expense)]"
-                        : "font-mono text-[28px] font-extrabold text-[var(--color-text)]"
+                        ? "font-mono text-[28px] font-extrabold text-(--color-expense)"
+                        : "font-mono text-[28px] font-extrabold text-(--color-text)"
                   }
                 >
                   {isIncome ? "+" : isExpense ? "−" : ""}
@@ -180,8 +180,8 @@ export function TransactionDetailSheet({
               </div>
 
               {(consumer || payer || cardOwner) && (
-                <div className="mb-4 overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-card)]">
-                  <p className="px-4 pb-2 pt-3 text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+                <div className="mb-4 overflow-hidden rounded-xl border border-(--color-line) bg-card">
+                  <p className="px-4 pb-2 pt-3 text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
                     Atribuição
                   </p>
                   <Divider />
@@ -206,14 +206,14 @@ export function TransactionDetailSheet({
                         <div className="flex items-center gap-3 px-4 py-3">
                           <Avatar member={row.m!} size={36} />
                           <div className="min-w-0 flex-1">
-                            <p className="text-sm font-semibold text-[var(--color-text)]">
+                            <p className="text-sm font-semibold text-(--color-text)">
                               {row.m!.name}
                             </p>
-                            <p className="text-xs text-[var(--color-text-2)]">
+                            <p className="text-xs text-(--color-text-2)">
                               {row.desc}
                             </p>
                           </div>
-                          <span className="rounded-full bg-[var(--color-chip)] px-2 py-0.5 text-[10px] font-semibold text-[var(--color-text-2)]">
+                          <span className="rounded-full bg-(--color-chip) px-2 py-0.5 text-[10px] font-semibold text-(--color-text-2)">
                             {row.label}
                           </span>
                         </div>
@@ -223,7 +223,7 @@ export function TransactionDetailSheet({
                 </div>
               )}
 
-              <div className="overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-card)]">
+              <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">
                 {[
                   { label: "Data", value: formatDate(tx.transaction_date) },
                   { label: "Categoria", value: tx.category?.name ?? "—" },
@@ -241,10 +241,10 @@ export function TransactionDetailSheet({
                 ].map((row, i, arr) => (
                   <div key={row.label}>
                     <div className="flex items-center justify-between px-4 py-3">
-                      <p className="text-sm text-[var(--color-text-2)]">
+                      <p className="text-sm text-(--color-text-2)">
                         {row.label}
                       </p>
-                      <p className="text-sm font-semibold text-[var(--color-text)]">
+                      <p className="text-sm font-semibold text-(--color-text)">
                         {row.value}
                       </p>
                     </div>

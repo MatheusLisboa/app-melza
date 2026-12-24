@@ -14,7 +14,7 @@ function inline(text: string, keyBase: string): ReactNode[] {
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
     out.push(
-      <strong key={`${keyBase}-b${i++}`} className="font-semibold text-[var(--color-text)]">
+      <strong key={`${keyBase}-b${i++}`} className="font-semibold text-(--color-text)">
         {m[1]}
       </strong>
     );
@@ -52,7 +52,7 @@ export function MarkdownLite({ text }: { text: string }) {
     blocks.push(
       <Tag key={k} className={list.ordered ? "list-decimal space-y-1 pl-5" : "list-disc space-y-1 pl-5"}>
         {list.items.map((it, i) => (
-          <li key={i} className="leading-relaxed marker:text-[var(--color-text-3)]">
+          <li key={i} className="leading-relaxed marker:text-(--color-text-3)">
             {inline(it, `${k}-${i}`)}
           </li>
         ))}
@@ -76,7 +76,7 @@ export function MarkdownLite({ text }: { text: string }) {
       flushPara();
       flushList();
       blocks.push(
-        <p key={`h${blocks.length}`} className="font-semibold text-[var(--color-text)]">
+        <p key={`h${blocks.length}`} className="font-semibold text-(--color-text)">
           {inline(heading[1], `h${blocks.length}`)}
         </p>
       );

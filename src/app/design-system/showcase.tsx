@@ -46,7 +46,7 @@ const BARS = ["jul", "ago", "set", "out", "nov", "dez"].map((m, i) => ({
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-3">
-      <h2 className="text-label text-[var(--color-text-2)]">{title}</h2>
+      <h2 className="text-label text-(--color-text-2)">{title}</h2>
       {children}
     </section>
   );
@@ -57,10 +57,10 @@ function Column({ dark }: { dark: boolean }) {
   const [amount, setAmount] = useState(187.43);
   return (
     <div className={cn(dark && "dark")} data-theme={dark ? "dark" : "light"}>
-      <div className="min-h-full w-[390px] space-y-8 bg-[var(--color-page)] px-5 pb-28 pt-6 text-[var(--color-text)]">
+      <div className="min-h-full w-[390px] space-y-8 bg-(--color-page) px-5 pb-28 pt-6 text-(--color-text)">
         <div className="flex items-center justify-between">
           <BrandLockup />
-          <span className="text-caption text-[var(--color-text-2)]">{dark ? "Escuro" : "Claro"}</span>
+          <span className="text-caption text-(--color-text-2)">{dark ? "Escuro" : "Claro"}</span>
         </div>
 
         <Section title="Tipografia">
@@ -69,8 +69,8 @@ function Column({ dark }: { dark: boolean }) {
           <p className="text-title">Título de seção</p>
           <p className="text-subtitle">Subtítulo</p>
           <p className="text-body">Corpo de texto para descrições e listas.</p>
-          <p className="text-caption text-[var(--color-text-2)]">Legenda secundária</p>
-          <p className="text-label text-[var(--color-text-2)]">Rótulo</p>
+          <p className="text-caption text-(--color-text-2)">Legenda secundária</p>
+          <p className="text-label text-(--color-text-2)">Rótulo</p>
         </Section>
 
         <Section title="Hero e valores">
@@ -136,7 +136,7 @@ function Column({ dark }: { dark: boolean }) {
         </Section>
 
         <Section title="Lista de lançamentos">
-          <div className="overflow-hidden rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)]">
+          <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">
             <SwipeRow
               actions={[
                 { key: "e", label: "Editar", icon: <Pencil className="h-4 w-4" />, onAction: () => {} },
@@ -145,10 +145,10 @@ function Column({ dark }: { dark: boolean }) {
             >
               <TxRow embedded emoji="🍔" title="iFood" category="Alimentação" dateLabel="23 dez" amount={45.9} type="expense" />
             </SwipeRow>
-            <div className="border-t border-[var(--color-line-soft)]">
+            <div className="border-t border-(--color-line-soft)">
               <TxRow embedded emoji="💰" title="Salário" category="Renda" dateLabel="05 dez" amount={6100} type="income" />
             </div>
-            <div className="border-t border-[var(--color-line-soft)]">
+            <div className="border-t border-(--color-line-soft)">
               <TxRow
                 embedded
                 emoji="📺"
@@ -166,22 +166,22 @@ function Column({ dark }: { dark: boolean }) {
 
         <Section title="Seção recolhível">
           <CollapsibleSection title="Categorias" subtitle="Maiores gastos · dez" storageKey={`ds-${dark}`} summary="🏠 Moradia">
-            <p className="text-body text-[var(--color-text-2)]">Conteúdo da seção.</p>
+            <p className="text-body text-(--color-text-2)">Conteúdo da seção.</p>
           </CollapsibleSection>
         </Section>
 
         <Section title="Gráficos">
-          <div className="rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-4">
+          <div className="rounded-xl border border-(--color-line) bg-card p-4">
             <DonutChart data={DONUT} centerLabel="Despesas" />
           </div>
-          <div className="rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-4">
+          <div className="rounded-xl border border-(--color-line) bg-card p-4">
             <BarChart data={BARS} />
           </div>
           <Sparkline values={[180, 165, 210, 190, 187, 175]} />
         </Section>
 
         <Section title="Chat">
-          <div className="ml-10 self-end rounded-[20px] rounded-br-md bg-[var(--color-ink)] px-4 py-2.5 text-[15px] text-white dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]">
+          <div className="ml-10 self-end rounded-3xl rounded-br-md bg-(--color-ink) px-4 py-2.5 text-[15px] text-white dark:bg-(--color-pearl) dark:text-(--color-ink)">
             Paguei a luz, 187 reais
           </div>
           <div className="text-[15px]">
@@ -206,7 +206,7 @@ function Column({ dark }: { dark: boolean }) {
         </Section>
       </div>
       <div className="sticky bottom-0 w-[390px]">
-        <BottomNav className="!static" />
+        <BottomNav className="static!" />
       </div>
     </div>
   );

@@ -300,13 +300,13 @@ export function NubankInvoiceImportDialog({
 
         <div className="space-y-4 overflow-y-auto px-5 py-4">
           <div className="space-y-1.5">
-            <Label className="text-xs text-[var(--color-text-2)]">Cartão destino</Label>
+            <Label className="text-xs text-(--color-text-2)">Cartão destino</Label>
             <Select
               value={effectiveCardId}
               onValueChange={setCardId}
               disabled={activeCards.length === 0}
             >
-              <SelectTrigger className="h-11 rounded-xl border border-[var(--color-line)] bg-[var(--color-input)] text-[var(--color-text)]">
+              <SelectTrigger className="h-11 rounded-xl border border-(--color-line) bg-input text-(--color-text)">
                 <SelectValue placeholder="Selecione o cartão" />
               </SelectTrigger>
               <SelectContent>
@@ -319,7 +319,7 @@ export function NubankInvoiceImportDialog({
             </Select>
           </div>
 
-          <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-[14px] border border-dashed border-[var(--color-line)] bg-[var(--color-chip)] px-4 py-8 transition-colors hover:border-[var(--color-text)]">
+          <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-(--color-line) bg-(--color-chip) px-4 py-8 transition-colors hover:border-(--color-text)">
             <input
               type="file"
               accept=".csv,.ofx,.qfx,text/csv,application/x-ofx,application/vnd.intu.qfx"
@@ -328,11 +328,11 @@ export function NubankInvoiceImportDialog({
               onChange={(e) => void onFile(e.target.files?.[0] ?? null)}
             />
             {parsing ? (
-              <Loader2 className="h-6 w-6 animate-spin text-[var(--color-text-2)]" />
+              <Loader2 className="h-6 w-6 animate-spin text-(--color-text-2)" />
             ) : (
-              <Upload className="h-6 w-6 text-[var(--color-text-2)]" />
+              <Upload className="h-6 w-6 text-(--color-text-2)" />
             )}
-            <span className="text-sm font-medium text-[var(--color-text)]">
+            <span className="text-sm font-medium text-(--color-text)">
               {parsing
                 ? "Lendo arquivo…"
                 : fileName
@@ -344,7 +344,7 @@ export function NubankInvoiceImportDialog({
           {lines.length > 0 && (
             <>
               {(existsCount > 0 || updateCount > 0) && (
-                <p className="text-xs text-[var(--color-text-2)]">
+                <p className="text-xs text-(--color-text-2)">
                   {existsCount > 0
                     ? `${existsCount} já cadastrada${existsCount === 1 ? "" : "s"}`
                     : null}
@@ -355,25 +355,25 @@ export function NubankInvoiceImportDialog({
                 </p>
               )}
 
-              <div className="flex items-center gap-2 rounded-md border border-[var(--color-fog)] bg-white/[0.02] px-3 py-2.5">
+              <div className="flex items-center gap-2 rounded-md border border-(--color-fog) bg-white/2 px-3 py-2.5">
                 <Checkbox
                   id="future-inst"
                   checked={createFuture}
                   onCheckedChange={(v) => setCreateFuture(Boolean(v))}
                 />
-                <Label htmlFor="future-inst" className="text-sm text-[var(--color-text-2)]">
+                <Label htmlFor="future-inst" className="text-sm text-(--color-text-2)">
                   Criar parcelas futuras faltantes
                 </Label>
               </div>
 
-              <div className="flex items-center justify-between text-xs text-[var(--color-text-2)]">
+              <div className="flex items-center justify-between text-xs text-(--color-text-2)">
                 <span>
                   {selectedCount} selecionada{selectedCount === 1 ? "" : "s"} ·{" "}
                   {formatCurrency(selectedTotal)}
                 </span>
                 <button
                   type="button"
-                  className="text-[var(--color-text-2)]"
+                  className="text-(--color-text-2)"
                   onClick={() => {
                     const targets = selectable;
                     const allOn = targets.every(
@@ -388,7 +388,7 @@ export function NubankInvoiceImportDialog({
                 </button>
               </div>
 
-              <ul className="max-h-56 divide-y divide-[var(--color-line)] overflow-y-auto rounded-md border border-[var(--color-fog)]">
+              <ul className="max-h-56 divide-y divide-(--color-line) overflow-y-auto rounded-md border border-(--color-fog)">
                 {lines.map((line) => {
                   const st = lineStatus[line.id] ?? "new";
                   const locked = st === "exists";
@@ -409,10 +409,10 @@ export function NubankInvoiceImportDialog({
                         className="mt-1"
                       />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[13px] font-medium text-[var(--color-text)]">
+                        <p className="truncate text-[13px] font-medium text-(--color-text)">
                           {line.description}
                         </p>
-                        <p className="text-[11px] text-[var(--color-text-2)]">
+                        <p className="text-[11px] text-(--color-text-2)">
                           {formatDate(line.date)}
                           {line.installmentCurrent && line.installmentTotal
                             ? ` · ${line.installmentCurrent}/${line.installmentTotal}`
@@ -421,7 +421,7 @@ export function NubankInvoiceImportDialog({
                           {st === "update" ? " · atualizar" : ""}
                         </p>
                       </div>
-                      <span className="shrink-0 font-mono text-[13px] font-medium text-[var(--color-expense)]">
+                      <span className="shrink-0 font-mono text-[13px] font-medium text-(--color-expense)">
                         {formatCurrency(line.amount)}
                       </span>
                     </li>
@@ -450,7 +450,7 @@ export function NubankInvoiceImportDialog({
             </p>
           )}
           {resultMsg && (
-            <p className="rounded-md bg-success-tint px-3 py-2 text-sm text-[var(--color-income)]">
+            <p className="rounded-md bg-success-tint px-3 py-2 text-sm text-(--color-income)">
               {resultMsg}
             </p>
           )}

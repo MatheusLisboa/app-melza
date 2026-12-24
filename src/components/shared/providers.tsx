@@ -60,7 +60,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
             closeButton
             toastOptions={{
               className:
-                "!rounded-xl !border-[var(--color-line)] !bg-[var(--color-card)] !text-[var(--color-text)] !shadow-none",
+                "rounded-xl! border-(--color-line)! bg-card! text-(--color-text)! shadow-none!",
             }}
           />
         </ThemeSync>

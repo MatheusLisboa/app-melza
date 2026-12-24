@@ -79,12 +79,12 @@ export function PullToRefresh({
         }}
         aria-hidden={!refreshing}
       >
-        <div className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--color-line)] bg-[var(--color-card)] shadow-card">
+        <div className="flex h-9 w-9 items-center justify-center rounded-full border border-(--color-line) bg-card shadow-card">
           {refreshing ? (
-            <Loader2 className="h-4 w-4 animate-spin text-[var(--color-text)]" />
+            <Loader2 className="h-4 w-4 animate-spin text-(--color-text)" />
           ) : (
             <ArrowDown
-              className="h-4 w-4 text-[var(--color-text)] transition-transform"
+              className="h-4 w-4 text-(--color-text) transition-transform"
               style={{ transform: pull >= TRIGGER ? "rotate(180deg)" : undefined }}
             />
           )}

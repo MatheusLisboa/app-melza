@@ -1,6 +1,315 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: var(--font-inter), -apple-system, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+
+
+
+
+
+
+
+
+
+  --color-melza-ink: var(--color-ink);
+  --color-melza-night: var(--color-night);
+  --color-melza-onyx: var(--color-onyx);
+  --color-melza-graphite: var(--color-graphite);
+  --color-melza-silver: var(--color-silver);
+  --color-melza-mist: var(--color-mist);
+  --color-melza-fog: var(--color-fog);
+  --color-melza-pearl: var(--color-pearl);
+  --color-melza-white: var(--color-white);
+  --color-melza-income: var(--color-income);
+  --color-melza-expense: var(--color-expense);
+  --color-melza-warning: var(--color-warning);
+  --color-melza-bg: var(--color-bg);
+  --color-melza-surface: var(--color-surface);
+  --color-melza-border: var(--color-border);
+  --color-melza-border-hi: var(--color-border-hi);
+  --color-melza-silver-hi: var(--color-silver-hi);
+  --color-melza-silver-lo: var(--color-silver-lo);
+  --color-melza-muted: var(--color-muted);
+  --color-melza-ghost: var(--color-ghost);
+  --color-melza-danger: var(--color-danger);
+  --color-melza-success: var(--color-success);
+  --color-melza-sidebar: var(--color-sidebar);
+
+
+  --radius-lg: 10px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+
+  --shadow-fab: 0 6px 20px rgba(0, 0, 0, 0.18);
+  --shadow-modal: 0 -4px 24px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover:
+    0 2px 4px rgba(0, 0, 0, 0.06), 0 12px 28px rgba(0, 0, 0, 0.1);
+  --shadow-card-dark:
+    0 1px 2px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover-dark:
+    0 2px 4px rgba(0, 0, 0, 0.4), 0 12px 28px rgba(0, 0, 0, 0.5);
+
+  --transition-duration-fast: 150ms;
+  --transition-duration-base: 150ms;
+  --transition-duration-slow: 150ms;
+
+  --animate-fade-up: fade-up 150ms ease;
+  --animate-fade-up-lg: fade-up-lg 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-fade-scale: fade-scale 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-ws-switch: ws-switch 150ms ease;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-up-lg {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes fade-scale {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes ws-switch {
+    0% {
+      opacity: 0.6;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+}
+
+/* Cores herdadas do shadcn: inline = classes usam hsl(...) direto,
+   sem colidir com os tokens do app de mesmo nome (--color-card, --color-muted…) */
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-surface: hsl(var(--surface));
+  --color-border: hsl(var(--border));
+  --color-input: var(--color-input-bg);
+  --color-ring: hsl(var(--ring));
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@utility page-pad {
+  @apply px-4 py-4 sm:px-5 sm:py-5;
+}
+
+@utility app-main {
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
+  -webkit-overflow-scrolling: touch;
+  background-color: var(--color-page);
+
+  @media (min-width: 1024px) {
+    padding-bottom: 1.5rem;
+  }
+}
+
+@utility pressable {
+  @apply transition-transform active:scale-[0.97];
+  transition-duration: var(--motion-fast);
+}
+
+@utility pressable-subtle {
+  @apply transition-all active:scale-[0.98] active:opacity-80;
+  transition-duration: 150ms;
+}
+
+@utility hover-lift {
+  @apply transition-all duration-200;
+
+  &:hover {
+    @apply shadow-card-hover;
+    transform: translateY(-2px);
+  }
+
+  .dark &:hover {
+    @apply shadow-card-hover-dark;
+  }
+}
+
+@layer utilities {
+  .dark .bg-success-tint {
+    background-color: rgba(34, 197, 94, 0.08);
+  }
+  .dark .bg-warning-tint {
+    background-color: rgba(245, 158, 11, 0.08);
+  }
+  .dark .bg-info-tint {
+    background-color: rgba(59, 130, 246, 0.08);
+  }
+}
+
+@utility page-enter {
+  /* Entrada de tela — aplicar no container raiz de cada page */
+  animation: fade-up-lg 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+  }
+}
+
+@utility animate-fade-up {
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+  }
+}
+
+@utility animate-fade-up-lg {
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+  }
+}
+
+@utility animate-fade-scale {
+  @media (prefers-reduced-motion: reduce) {
+    animation: none !important;
+  }
+}
+
+@utility touch-target {
+  /* Respeita quem prefere menos movimento */
+
+  /** Área mínima de toque (Apple HIG / Material ≈ 44px) */
+  min-height: 44px;
+  min-width: 44px;
+}
+
+@utility scroll-fade-x {
+  /**
+   * Scroll horizontal com fade nas bordas — indica que há mais conteúdo.
+   * Usar no container com overflow-x-auto.
+   */
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12px,
+    #000 calc(100% - 20px),
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 12px,
+    #000 calc(100% - 20px),
+    transparent
+  );
+}
+
+@utility border-melza {
+  border: 1px solid var(--color-line);
+}
+
+@utility border-melza-hi {
+  border: 1px solid var(--color-border-hi);
+}
+
+@utility card-melza {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+}
+
+@utility bg-success-tint {
+  /* Tinting sutil — backgrounds com cor secundária */
+  background-color: rgba(34, 197, 94, 0.04);
+
+  .dark & {
+    background-color: rgba(34, 197, 94, 0.08);
+  }
+}
+
+@utility bg-warning-tint {
+  background-color: rgba(245, 158, 11, 0.04);
+
+  .dark & {
+    background-color: rgba(245, 158, 11, 0.08);
+  }
+}
+
+@utility bg-info-tint {
+  background-color: rgba(59, 130, 246, 0.04);
+
+  .dark & {
+    background-color: rgba(59, 130, 246, 0.08);
+  }
+}
+
+@utility text-expense {
+  /* Semânticas de valor monetário — substituem #EF4444, #22C55E */
+  @apply font-mono font-bold;
+  color: var(--color-expense);
+}
+
+@utility text-income {
+  @apply font-mono font-bold;
+  color: var(--color-income);
+}
 
 /**
  * Melza v2 — light + dark
@@ -25,7 +334,7 @@
     --color-expense: #ef4444;
     --color-warning: #f59e0b;
 
-    --font-ui: "Inter", -apple-system, sans-serif;
+    --font-ui: var(--font-inter), -apple-system, system-ui, sans-serif;
     --font-mono: "JetBrains Mono", "Courier New", monospace;
 
     /* Semânticos (flip no dark) */
@@ -193,7 +502,7 @@
     line-height: 1.25;
   }
   h2 {
-    @apply text-2xl leading-[1.25] tracking-[-0.025em];
+    @apply text-2xl leading-tight tracking-tight;
     font-size: 24px;
   }
   h3 {
@@ -340,138 +649,5 @@
   .dark input[type="date"]::-webkit-calendar-picker-indicator {
     filter: invert(1);
     opacity: 0.7;
-  }
-}
-
-@layer utilities {
-  .page-pad {
-    @apply px-4 py-4 sm:px-5 sm:py-5;
-  }
-
-  .app-main {
-    padding-bottom: calc(6.5rem + env(safe-area-inset-bottom, 0px));
-    -webkit-overflow-scrolling: touch;
-    background-color: var(--color-page);
-  }
-
-  @media (min-width: 1024px) {
-    .app-main {
-      padding-bottom: 1.5rem;
-    }
-  }
-
-  .pressable {
-    @apply transition-transform active:scale-[0.97];
-    transition-duration: var(--motion-fast);
-  }
-
-  .pressable-subtle {
-    @apply transition-all active:scale-[0.98] active:opacity-80;
-    transition-duration: 150ms;
-  }
-
-  .hover-lift {
-    @apply transition-all duration-200;
-  }
-
-  .hover-lift:hover {
-    @apply shadow-card-hover;
-    transform: translateY(-2px);
-  }
-
-  .dark .hover-lift:hover {
-    @apply shadow-card-hover-dark;
-  }
-
-  /* Entrada de tela — aplicar no container raiz de cada page */
-  .page-enter {
-    animation: fade-up-lg 500ms cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  /* Respeita quem prefere menos movimento */
-  @media (prefers-reduced-motion: reduce) {
-    .page-enter,
-    .animate-fade-up,
-    .animate-fade-up-lg,
-    .animate-fade-scale {
-      animation: none !important;
-    }
-  }
-
-  /** Área mínima de toque (Apple HIG / Material ≈ 44px) */
-  .touch-target {
-    min-height: 44px;
-    min-width: 44px;
-  }
-
-  /**
-   * Scroll horizontal com fade nas bordas — indica que há mais conteúdo.
-   * Usar no container com overflow-x-auto.
-   */
-  .scroll-fade-x {
-    -webkit-mask-image: linear-gradient(
-      90deg,
-      transparent,
-      #000 12px,
-      #000 calc(100% - 20px),
-      transparent
-    );
-    mask-image: linear-gradient(
-      90deg,
-      transparent,
-      #000 12px,
-      #000 calc(100% - 20px),
-      transparent
-    );
-  }
-
-  .border-melza {
-    border: 1px solid var(--color-line);
-  }
-
-  .border-melza-hi {
-    border: 1px solid var(--color-border-hi);
-  }
-
-  .card-melza {
-    background: var(--color-card);
-    border: 1px solid var(--color-line);
-    border-radius: 14px;
-  }
-
-  /* Tinting sutil — backgrounds com cor secundária */
-  .bg-success-tint {
-    background-color: rgba(34, 197, 94, 0.04);
-  }
-
-  .bg-warning-tint {
-    background-color: rgba(245, 158, 11, 0.04);
-  }
-
-  .bg-info-tint {
-    background-color: rgba(59, 130, 246, 0.04);
-  }
-
-  .dark .bg-success-tint {
-    background-color: rgba(34, 197, 94, 0.08);
-  }
-
-  .dark .bg-warning-tint {
-    background-color: rgba(245, 158, 11, 0.08);
-  }
-
-  .dark .bg-info-tint {
-    background-color: rgba(59, 130, 246, 0.08);
-  }
-
-  /* Semânticas de valor monetário — substituem #EF4444, #22C55E */
-  .text-expense {
-    @apply font-mono font-bold;
-    color: var(--color-expense);
-  }
-
-  .text-income {
-    @apply font-mono font-bold;
-    color: var(--color-income);
   }
 }

@@ -212,13 +212,13 @@ export function TransactionsPageClient({ member }: { member: WorkspaceMember }) 
           <button
             type="button"
             onClick={() => setShowFilters((v) => !v)}
-            className="flex h-9 w-9 items-center justify-center rounded-xl bg-[var(--color-chip)]"
+            className="flex h-9 w-9 items-center justify-center rounded-xl bg-(--color-chip)"
             aria-label="Filtros"
           >
             <SlidersHorizontal
               size={16}
               strokeWidth={2}
-              className="text-[var(--color-text-2)]"
+              className="text-(--color-text-2)"
             />
           </button>
         }
@@ -242,7 +242,7 @@ export function TransactionsPageClient({ member }: { member: WorkspaceMember }) 
                 onClick={() => setFilter(tab.id)}
                 className={cn(
                   "rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-all",
-                  !active && "bg-[var(--color-chip)] text-[var(--color-text-2)]"
+                  !active && "bg-(--color-chip) text-(--color-text-2)"
                 )}
                 style={
                   active
@@ -261,7 +261,7 @@ export function TransactionsPageClient({ member }: { member: WorkspaceMember }) 
         </div>
 
         {showFilters && (
-          <div className="grid gap-3 rounded-2xl border border-[var(--color-fog)] bg-card/40 p-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 rounded-2xl border border-(--color-fog) bg-card/40 p-4 sm:grid-cols-2 lg:grid-cols-3">
             <div className="space-y-1">
               <Label>De</Label>
               <Input
@@ -337,16 +337,16 @@ export function TransactionsPageClient({ member }: { member: WorkspaceMember }) 
             <DsSkeleton h="h-14" className="rounded-xl" />
           </div>
         ) : isError ? (
-          <div className="rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-4">
-            <p className="text-sm text-[var(--color-expense)]">
+          <div className="rounded-xl border border-(--color-line) bg-card p-4">
+            <p className="text-sm text-(--color-expense)">
               Não foi possível carregar o histórico.
             </p>
-            <p className="mt-1 text-xs text-[var(--color-text-2)]">
+            <p className="mt-1 text-xs text-(--color-text-2)">
               {error instanceof Error ? error.message : "Erro desconhecido"}
             </p>
             <button
               type="button"
-              className="mt-3 text-sm text-[var(--color-text)] underline"
+              className="mt-3 text-sm text-(--color-text) underline"
               onClick={() => void refetch()}
             >
               Tentar de novo
@@ -363,10 +363,10 @@ export function TransactionsPageClient({ member }: { member: WorkspaceMember }) 
           <div className="space-y-6">
             {grouped.map(([dateLabel, txs]) => (
               <section key={dateLabel}>
-                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-text-2)]">
+                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-(--color-text-2)">
                   {dateLabel}
                 </h3>
-                <div className="overflow-hidden rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)]">
+                <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">
                   {txs.map((tx, i) => {
                     const payerMember = members.find(
                       (m) => m.id === tx.paid_by_member_id
@@ -399,7 +399,7 @@ export function TransactionsPageClient({ member }: { member: WorkspaceMember }) 
                       <div
                         key={tx.id}
                         className={cn(
-                          i > 0 && "border-t border-[var(--color-line-soft)]"
+                          i > 0 && "border-t border-(--color-line-soft)"
                         )}
                       >
                         <SwipeRow

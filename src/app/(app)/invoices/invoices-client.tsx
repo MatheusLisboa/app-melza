@@ -234,7 +234,7 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-page-title">Faturas</h1>
-          <p className="mt-0.5 text-sm text-[var(--color-text-2)]">
+          <p className="mt-0.5 text-sm text-(--color-text-2)">
             Mês do vencimento · compras pelo fechamento do cartão
           </p>
         </div>
@@ -284,10 +284,10 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
       ) : (
         <>
           <div>
-            <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+            <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
               Cartão
             </p>
-            <div className="scroll-fade-x -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="scroll-fade-x -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-none [&::-webkit-scrollbar]:hidden">
               {activeCards.map((c) => {
                 const active = c.id === effectiveCardId;
                 return (
@@ -301,8 +301,8 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
                     className={cn(
                       "touch-target flex min-w-[132px] shrink-0 flex-col justify-center rounded-xl border px-3.5 py-2.5 text-left transition-colors",
                       active
-                        ? "border-[var(--color-text)] bg-[var(--color-chip)]"
-                        : "border-[var(--color-line)] bg-[var(--color-card)]"
+                        ? "border-(--color-text) bg-(--color-chip)"
+                        : "border-(--color-line) bg-card"
                     )}
                   >
                     <span className="flex items-center gap-1.5">
@@ -310,17 +310,17 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
                         className={cn(
                           "h-3.5 w-3.5 shrink-0",
                           active
-                            ? "text-[var(--color-text)]"
-                            : "text-[var(--color-text-2)]"
+                            ? "text-(--color-text)"
+                            : "text-(--color-text-2)"
                         )}
                       />
                       <span
-                        className="truncate text-[13px] font-medium text-[var(--color-text)]"
+                        className="truncate text-[13px] font-medium text-(--color-text)"
                       >
                         {c.name}
                       </span>
                     </span>
-                    <span className="mt-0.5 truncate text-[11px] text-[var(--color-text-2)]">
+                    <span className="mt-0.5 truncate text-[11px] text-(--color-text-2)">
                       {c.bank ? getBankName(c.bank) : "Cartão"}
                       {c.closing_day ? ` · fecha ${c.closing_day}` : ""}
                     </span>
@@ -331,9 +331,9 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
           </div>
 
           {cycle && (
-            <div className="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)]">
-              <div className="border-b border-[var(--color-line)] px-4 py-3">
-                <div className="scroll-fade-x -mx-1 flex gap-2 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <div className="overflow-hidden rounded-2xl border border-(--color-line) bg-card">
+              <div className="border-b border-(--color-line) px-4 py-3">
+                <div className="scroll-fade-x -mx-1 flex gap-2 overflow-x-auto px-1 scrollbar-none [&::-webkit-scrollbar]:hidden">
                   {cycles.map((c) => {
                     const active = c.key === effectiveKey;
                     return (
@@ -344,8 +344,8 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
                         className={cn(
                           "touch-target shrink-0 rounded-lg px-3 py-2 text-[13px] font-medium capitalize transition-colors",
                           active
-                            ? "bg-[var(--color-ink)] text-white dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
-                            : "bg-[var(--color-chip)] text-[var(--color-text-2)]"
+                            ? "bg-(--color-ink) text-white dark:bg-(--color-pearl) dark:text-(--color-ink)"
+                            : "bg-(--color-chip) text-(--color-text-2)"
                         )}
                       >
                         {invoicePaymentMonthLabel(c)}
@@ -356,19 +356,19 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
                 </div>
               </div>
 
-              <div className="bg-[var(--color-ink)] px-5 py-5">
-                <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-3)]">
+              <div className="bg-(--color-ink) px-5 py-5">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-3)">
                   {selectedCard?.name} · {invoicePaymentMonthLabel(cycle)}
                 </p>
                 <p className="mt-2 font-mono text-3xl font-extrabold text-white">
                   {formatCurrency(remaining)}
                 </p>
-                <p className="mt-1 text-sm text-[var(--color-text-3)]">
+                <p className="mt-1 text-sm text-(--color-text-3)">
                   {paidTotal > 0
                     ? `Restante · fatura ${formatCurrency(total)} · pago ${formatCurrency(paidTotal)}`
                     : `Total da fatura · ${formatCurrency(total)}`}
                 </p>
-                <p className="mt-2 text-sm text-[var(--color-text-2)]">
+                <p className="mt-2 text-sm text-(--color-text-2)">
                   Compras {formatDate(cycle.from)} — {formatDate(cycle.to)}
                   {cycle.dueDate
                     ? ` · vence ${formatDate(cycle.dueDate)}`
@@ -382,7 +382,7 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
                     type="button"
                     onClick={() => setPayOpen(true)}
                     disabled={total <= 0}
-                    className="rounded-lg bg-white px-3 py-2.5 text-[12px] font-semibold text-[var(--color-text)] disabled:opacity-40"
+                    className="rounded-lg bg-white px-3 py-2.5 text-[12px] font-semibold text-(--color-text) disabled:opacity-40"
                   >
                     Pagar fatura
                   </button>
@@ -405,19 +405,19 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
               <DsSkeleton h="h-16" className="rounded-xl" />
             </div>
           ) : isError ? (
-            <p className="text-sm text-[var(--color-expense)]">
+            <p className="text-sm text-(--color-expense)">
               {error instanceof Error
                 ? error.message
                 : "Não foi possível carregar a fatura."}
             </p>
           ) : expenseTx.length === 0 ? (
-            <p className="text-sm text-[var(--color-text-2)]">
+            <p className="text-sm text-(--color-text-2)">
               {cycle?.isFuture
                 ? "Nenhuma parcela agendada neste ciclo ainda."
                 : "Nenhuma compra neste ciclo."}
             </p>
           ) : (
-            <div className="overflow-hidden rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)]">
+            <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">
               {expenseTx.map((tx, i) => {
                 const payerMember = members.find(
                   (m) => m.id === tx.paid_by_member_id
@@ -440,7 +440,7 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
                   <div
                     key={tx.id}
                     className={cn(
-                      i > 0 && "border-t border-[var(--color-line-soft)]"
+                      i > 0 && "border-t border-(--color-line-soft)"
                     )}
                   >
                     <TxRow
@@ -475,23 +475,23 @@ export function InvoicesClient({ member }: { member: WorkspaceMember }) {
 
           {payments.length > 0 && (
             <div>
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+              <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
                 Pagamentos registrados
               </p>
-              <div className="overflow-hidden rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)]">
+              <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">
                 {payments.map((p, i) => (
                   <div
                     key={p.id}
                     className={cn(
                       "flex items-center justify-between px-4 py-3.5",
-                      i > 0 && "border-t border-[var(--color-line)]"
+                      i > 0 && "border-t border-(--color-line)"
                     )}
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-medium text-[var(--color-text)]">
+                      <p className="truncate text-sm font-medium text-(--color-text)">
                         {p.description}
                       </p>
-                      <p className="text-xs text-[var(--color-text-2)]">
+                      <p className="text-xs text-(--color-text-2)">
                         {formatDate(p.transaction_date)}
                       </p>
                     </div>

@@ -27,20 +27,20 @@ export function TopBar({
         <button
           type="button"
           onClick={onBack}
-          className="touch-target flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--color-line)] bg-[var(--color-card)] transition-colors hover:bg-[var(--color-chip)]"
+          className="touch-target flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-(--color-line) bg-card transition-colors hover:bg-(--color-chip)"
           aria-label="Voltar"
         >
           <ChevronLeft
             size={18}
             strokeWidth={2}
-            className="text-[var(--color-text)]"
+            className="text-(--color-text)"
           />
         </button>
       )}
       <div className="min-w-0 flex-1">
         <h1 className="truncate text-title">{title}</h1>
         {subtitle && (
-          <p className="mt-0.5 text-caption text-[var(--color-text-2)]">
+          <p className="mt-0.5 text-caption text-(--color-text-2)">
             {subtitle}
           </p>
         )}

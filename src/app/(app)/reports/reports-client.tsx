@@ -338,7 +338,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
           <h1 className="text-page-title">
             Relatórios
           </h1>
-          <p className="mt-0.5 text-sm text-[var(--color-text-2)]">
+          <p className="mt-0.5 text-sm text-(--color-text-2)">
             Extrato, comparativo e exportação
           </p>
         </div>
@@ -353,36 +353,36 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
         </Btn>
       </div>
 
-      <MonthSwitcher month={month} onChange={pickMonth} className="!-mt-1" />
+      <MonthSwitcher month={month} onChange={pickMonth} className="-mt-1!" />
       {customRange ? (
-        <p className="-mt-3 text-center text-[12px] text-[var(--color-text-2)]">
+        <p className="-mt-3 text-center text-[12px] text-(--color-text-2)">
           Período personalizado: {formatDate(from)} → {formatDate(to)}
         </p>
       ) : null}
 
       {/* Gráficos */}
       <div className="grid gap-3 lg:grid-cols-2">
-        <section className="rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-4">
-          <h2 className="mb-3 text-[13px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+        <section className="rounded-xl border border-(--color-line) bg-card p-4">
+          <h2 className="mb-3 text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
             Para onde foi o dinheiro
           </h2>
           {donut.length ? (
             <DonutChart data={donut} centerLabel="Despesas" />
           ) : (
-            <p className="py-6 text-center text-sm text-[var(--color-text-2)]">Sem despesas no período.</p>
+            <p className="py-6 text-center text-sm text-(--color-text-2)">Sem despesas no período.</p>
           )}
         </section>
-        <section className="rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-4">
-          <h2 className="mb-3 text-[13px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+        <section className="rounded-xl border border-(--color-line) bg-card p-4">
+          <h2 className="mb-3 text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
             Últimos 6 meses
           </h2>
           <BarChart data={trend} />
-          <div className="mt-3 flex gap-4 text-[11px] text-[var(--color-text-2)]">
+          <div className="mt-3 flex gap-4 text-[11px] text-(--color-text-2)">
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-sm bg-[var(--color-text)]" /> Despesas
+              <span className="h-2 w-2 rounded-sm bg-(--color-text)" /> Despesas
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-sm bg-[var(--color-income)]" /> Receitas
+              <span className="h-2 w-2 rounded-sm bg-(--color-income)" /> Receitas
             </span>
           </div>
         </section>
@@ -392,35 +392,35 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
 
       {/* Comparativo — hero ink + 2 cards */}
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-[14px] bg-[var(--color-hero)] px-5 py-4 sm:col-span-1">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+        <div className="rounded-xl bg-(--color-hero) px-5 py-4 sm:col-span-1">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
             Este mês · {formatMonthYear(now)}
           </p>
           <p className="mt-2 font-mono text-2xl font-extrabold text-white">
             {formatCurrency(compare.current)}
           </p>
-          <p className="mt-1 text-xs text-[var(--color-text-3)]">Despesas</p>
+          <p className="mt-1 text-xs text-(--color-text-3)">Despesas</p>
         </div>
-        <div className="rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] px-5 py-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+        <div className="rounded-xl border border-(--color-line) bg-card px-5 py-4">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
             Mês passado
           </p>
-          <p className="mt-2 font-mono text-2xl font-extrabold text-[var(--color-text)]">
+          <p className="mt-2 font-mono text-2xl font-extrabold text-(--color-text)">
             {formatCurrency(compare.previous)}
           </p>
         </div>
-        <div className="rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] px-5 py-4">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+        <div className="rounded-xl border border-(--color-line) bg-card px-5 py-4">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
             Variação
           </p>
           <p
             className={cn(
               "mt-2 flex items-center gap-1.5 font-mono text-2xl font-extrabold",
               compare.delta > 0
-                ? "text-[var(--color-expense)]"
+                ? "text-(--color-expense)"
                 : compare.delta < 0
-                  ? "text-[var(--color-income)]"
-                  : "text-[var(--color-text)]"
+                  ? "text-(--color-income)"
+                  : "text-(--color-text)"
             )}
           >
             {compare.delta > 0 ? (
@@ -431,7 +431,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
             {compare.delta >= 0 ? "+" : ""}
             {formatCurrency(compare.delta)}
           </p>
-          <p className="mt-1 text-xs text-[var(--color-text-2)]">
+          <p className="mt-1 text-xs text-(--color-text-2)">
             {compare.pct >= 0 ? "+" : ""}
             {compare.pct.toFixed(1)}% vs mês anterior
           </p>
@@ -442,23 +442,23 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
       <button
         type="button"
         onClick={() => setShowFilters((v) => !v)}
-        className="flex w-full items-center justify-between rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] px-4 py-3 text-[14px] font-medium text-[var(--color-text)] md:hidden"
+        className="flex w-full items-center justify-between rounded-xl border border-(--color-line) bg-card px-4 py-3 text-[14px] font-medium text-(--color-text) md:hidden"
         aria-expanded={showFilters}
       >
         <span className="inline-flex items-center gap-2">
           <SlidersHorizontal className="h-4 w-4" />
           Filtros{activeFilters || customRange ? ` (${activeFilters + (customRange ? 1 : 0)})` : ""}
         </span>
-        <span className="text-[12px] text-[var(--color-text-2)]">{showFilters ? "Fechar" : "Abrir"}</span>
+        <span className="text-[12px] text-(--color-text-2)">{showFilters ? "Fechar" : "Abrir"}</span>
       </button>
       <div
         className={cn(
-          "grid gap-3 rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6",
+          "grid gap-3 rounded-xl border border-(--color-line) bg-card p-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6",
           !showFilters && "hidden md:grid"
         )}
       >
         <div className="space-y-1.5">
-          <Label className="text-[var(--color-text-2)]">De</Label>
+          <Label className="text-(--color-text-2)">De</Label>
           <Input
             type="date"
             value={from}
@@ -469,7 +469,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
           />
         </div>
         <div className="space-y-1.5">
-          <Label className="text-[var(--color-text-2)]">Até</Label>
+          <Label className="text-(--color-text-2)">Até</Label>
           <Input
             type="date"
             value={to}
@@ -480,7 +480,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
           />
         </div>
         <div className="space-y-1.5">
-          <Label className="text-[var(--color-text-2)]">Cartão</Label>
+          <Label className="text-(--color-text-2)">Cartão</Label>
           <Select value={cardId} onValueChange={setCardId}>
             <SelectTrigger>
               <SelectValue />
@@ -496,7 +496,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
           </Select>
         </div>
         <div className="space-y-1.5">
-          <Label className="text-[var(--color-text-2)]">Categoria</Label>
+          <Label className="text-(--color-text-2)">Categoria</Label>
           <Select value={categoryId} onValueChange={setCategoryId}>
             <SelectTrigger>
               <SelectValue />
@@ -512,7 +512,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
           </Select>
         </div>
         <div className="space-y-1.5">
-          <Label className="text-[var(--color-text-2)]">Pago por</Label>
+          <Label className="text-(--color-text-2)">Pago por</Label>
           <Select value={memberId} onValueChange={setMemberId}>
             <SelectTrigger>
               <SelectValue />
@@ -528,7 +528,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
           </Select>
         </div>
         <div className="space-y-1.5">
-          <Label className="text-[var(--color-text-2)]">Tipo</Label>
+          <Label className="text-(--color-text-2)">Tipo</Label>
           <Select value={txType} onValueChange={setTxType}>
             <SelectTrigger>
               <SelectValue />
@@ -544,19 +544,19 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
       </div>
 
       <div className="flex flex-wrap gap-4 text-sm">
-        <span className="text-[var(--color-text-2)]">
+        <span className="text-(--color-text-2)">
           Despesas:{" "}
-          <strong className="font-mono font-bold text-[var(--color-expense)]">
+          <strong className="font-mono font-bold text-(--color-expense)">
             {formatCurrency(expenseTotal)}
           </strong>
         </span>
-        <span className="text-[var(--color-text-2)]">
+        <span className="text-(--color-text-2)">
           Receitas:{" "}
-          <strong className="font-mono font-bold text-[var(--color-income)]">
+          <strong className="font-mono font-bold text-(--color-income)">
             {formatCurrency(incomeTotal)}
           </strong>
         </span>
-        <span className="text-[var(--color-text-2)]">
+        <span className="text-(--color-text-2)">
           {transactions.length} lançamento(s)
         </span>
       </div>
@@ -569,7 +569,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
           <DsSkeleton h="h-14" className="rounded-xl" />
         </div>
       ) : isError ? (
-        <p className="text-sm text-[var(--color-expense)]">
+        <p className="text-sm text-(--color-expense)">
           {error instanceof Error ? error.message : "Erro ao carregar"}
         </p>
       ) : transactions.length === 0 ? (
@@ -582,7 +582,7 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
           }}
         />
       ) : (
-        <div className="overflow-hidden rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)]">
+        <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">
           {transactions.map((tx, i) => {
             const isExpense =
               tx.transaction_type === "expense" ||
@@ -602,17 +602,17 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
                 key={tx.id}
                 className={cn(
                   "flex items-center gap-3 px-4 py-3",
-                  i > 0 && "border-t border-[var(--color-line-soft)]"
+                  i > 0 && "border-t border-(--color-line-soft)"
                 )}
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-icon)] text-[13px] font-bold text-white">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-(--color-icon) text-[13px] font-bold text-white">
                   {initial}
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-[var(--color-text)]">
+                  <p className="truncate text-sm font-semibold text-(--color-text)">
                     {tx.description}
                   </p>
-                  <p className="text-xs text-[var(--color-text-2)]">
+                  <p className="text-xs text-(--color-text-2)">
                     {[
                       formatDate(tx.transaction_date),
                       tx.category?.name,
@@ -627,10 +627,10 @@ export function ReportsClient({ member }: { member: WorkspaceMember }) {
                   className={cn(
                     "shrink-0 font-mono text-sm font-bold",
                     isExpense
-                      ? "text-[var(--color-expense)]"
+                      ? "text-(--color-expense)"
                       : isIncome
-                        ? "text-[var(--color-income)]"
-                        : "text-[var(--color-text)]"
+                        ? "text-(--color-income)"
+                        : "text-(--color-text)"
                   )}
                 >
                   {isExpense ? "−" : isIncome ? "+" : ""}

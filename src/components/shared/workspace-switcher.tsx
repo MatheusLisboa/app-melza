@@ -67,14 +67,14 @@ export function WorkspaceSwitcher({
             disabled={pending}
             className={cn(
               "h-auto justify-between gap-2 px-2 py-1.5 font-normal",
-              compact ? "max-w-[11rem]" : "w-full"
+              compact ? "max-w-44" : "w-full"
             )}
           >
             <span className="min-w-0 text-left">
               <span className="block truncate text-sm font-semibold">
                 {compact ? title : "Melza"}
               </span>
-              <span className="block truncate text-xs text-[var(--color-text-2)]">
+              <span className="block truncate text-xs text-(--color-text-2)">
                 {compact ? subtitle : `${title} · ${subtitle}`}
               </span>
             </span>
@@ -95,12 +95,12 @@ export function WorkspaceSwitcher({
                   <span className="block truncate text-sm">
                     {m.workspace?.name ?? "Workspace"}
                   </span>
-                  <span className="block text-xs text-[var(--color-text-2)]">
+                  <span className="block text-xs text-(--color-text-2)">
                     {workspaceTypeLabel(m.workspace?.type)}
                   </span>
                 </span>
                 {selected && (
-                  <Check className="h-4 w-4 shrink-0 text-[var(--color-text)]" />
+                  <Check className="h-4 w-4 shrink-0 text-(--color-text)" />
                 )}
               </DropdownMenuItem>
             );
@@ -115,7 +115,7 @@ export function WorkspaceSwitcher({
         </DropdownMenuContent>
       </DropdownMenu>
       {error && (
-        <p className="mt-1 px-2 text-[11px] text-[var(--color-expense)]">{error}</p>
+        <p className="mt-1 px-2 text-[11px] text-(--color-expense)">{error}</p>
       )}
     </div>
   );

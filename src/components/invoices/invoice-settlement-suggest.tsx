@@ -145,11 +145,11 @@ export function InvoiceSettlementSuggestDialog({
   return (
     <Drawer open={open} onOpenChange={onOpenChange}>
       <DrawerContent>
-        <DrawerHeader className="border-b border-[var(--color-line)]">
+        <DrawerHeader className="border-b border-(--color-line)">
           <DrawerTitle>Registrar acerto no Entre Nós?</DrawerTitle>
           <DrawerDescription>
             Nesta fatura há cerca de{" "}
-            <span className="font-medium text-[var(--color-text)]">
+            <span className="font-medium text-(--color-text)">
               {formatCurrency(owedAmount)}
             </span>{" "}
             de gastos seus no cartão de {creditor.display_name}. Quer registrar
@@ -159,11 +159,11 @@ export function InvoiceSettlementSuggestDialog({
 
         <div className="space-y-3 px-4 py-4 sm:px-5">
           <div className="space-y-1.5">
-            <Label className="text-[12px] text-[var(--color-text-2)]">
+            <Label className="text-[12px] text-(--color-text-2)">
               Conta de saída
             </Label>
             <Select value={accountId} onValueChange={setAccountId}>
-              <SelectTrigger className="h-12 rounded-xl border-[var(--color-line)]">
+              <SelectTrigger className="h-12 rounded-xl border-(--color-line)">
                 <SelectValue placeholder="Conta" />
               </SelectTrigger>
               <SelectContent>
@@ -177,7 +177,7 @@ export function InvoiceSettlementSuggestDialog({
             </Select>
           </div>
           {error ? (
-            <p className="text-sm text-[var(--color-expense)]">{error}</p>
+            <p className="text-sm text-(--color-expense)">{error}</p>
           ) : null}
         </div>
 

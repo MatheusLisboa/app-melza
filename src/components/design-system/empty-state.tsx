@@ -41,7 +41,7 @@ export function EmptyState({
         className
       )}
     >
-      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--color-chip)] text-[var(--color-text-2)] shadow-card dark:shadow-card-dark">
+      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-(--color-chip) text-(--color-text-2) shadow-card dark:shadow-card-dark">
         {icon ?? (
           <span className="text-xl opacity-60" aria-hidden>
             ◻
@@ -51,7 +51,7 @@ export function EmptyState({
       <div>
         <p className="text-subtitle">{title}</p>
         {body && (
-          <p className="mt-1.5 text-body text-[var(--color-text-2)]">{body}</p>
+          <p className="mt-1.5 text-body text-(--color-text-2)">{body}</p>
         )}
       </div>
       {ctaLabel && handleCta && (

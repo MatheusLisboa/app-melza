@@ -7,13 +7,13 @@ import { getBrandAssetVersion } from "@/lib/app-version";
 
 const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-inter",
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -80,7 +80,7 @@ export default function RootLayout({
       </head>
       <body
         className={cn(
-          "min-h-screen bg-[var(--color-page)] font-sans text-[var(--color-text)] antialiased",
+          "min-h-screen bg-(--color-page) font-sans text-(--color-text) antialiased",
           inter.variable,
           jetbrainsMono.variable
         )}

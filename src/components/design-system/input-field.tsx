@@ -44,13 +44,13 @@ export const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(
     return (
       <div className={cn("flex flex-col gap-1.5", className)}>
         {label && (
-          <label htmlFor={inputId} className="text-label text-[var(--color-text-2)]">
+          <label htmlFor={inputId} className="text-label text-(--color-text-2)">
             {label}
           </label>
         )}
         <div className="relative flex items-center">
           {icon && (
-            <div className="pointer-events-none absolute left-3.5 text-[var(--color-text-3)]">
+            <div className="pointer-events-none absolute left-3.5 text-(--color-text-3)">
               {icon}
             </div>
           )}
@@ -59,7 +59,7 @@ export const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(
             id={inputId}
             type={type}
             className={cn(
-              "h-[48px] w-full rounded-lg border border-[var(--color-line)] bg-[var(--color-input)] px-3.5 py-2.5 text-[var(--color-text)] shadow-card transition-all duration-200 placeholder:text-[var(--color-text-3)] focus-visible:border-[var(--color-text)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-text)]/10 disabled:cursor-not-allowed disabled:opacity-50 dark:shadow-none",
+              "h-[48px] w-full rounded-lg border border-(--color-line) bg-input px-3.5 py-2.5 text-(--color-text) shadow-card transition-all duration-200 placeholder:text-(--color-text-3) focus-visible:border-(--color-text) focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--color-text)/10 disabled:cursor-not-allowed disabled:opacity-50 dark:shadow-none",
               icon && "pl-11",
               rightEl && "pr-11",
               isMoney && "font-mono font-bold",
@@ -68,7 +68,7 @@ export const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(
             {...props}
           />
           {rightEl && (
-            <div className="absolute right-3.5 text-[var(--color-text-2)]">
+            <div className="absolute right-3.5 text-(--color-text-2)">
               {rightEl}
             </div>
           )}
@@ -76,7 +76,7 @@ export const InputField = React.forwardRef<HTMLInputElement, InputFieldProps>(
         {error ? (
           <span className="px-1 text-xs text-expense">{error}</span>
         ) : hint ? (
-          <span className="px-1 text-xs text-[var(--color-text-2)]">{hint}</span>
+          <span className="px-1 text-xs text-(--color-text-2)">{hint}</span>
         ) : null}
       </div>
     );

@@ -9,7 +9,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all pressable focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all pressable focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -17,10 +17,10 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/15 text-destructive hover:bg-destructive/25",
         outline:
-          "border border-border bg-transparent hover:bg-foreground/[0.06]",
+          "border border-border bg-transparent hover:bg-foreground/6",
         secondary:
-          "bg-foreground/[0.07] text-foreground/80 hover:bg-foreground/[0.11]",
-        ghost: "text-foreground/50 hover:bg-foreground/[0.06] hover:text-foreground/80",
+          "bg-foreground/[0.07] text-foreground/80 hover:bg-foreground/11",
+        ghost: "text-foreground/50 hover:bg-foreground/6 hover:text-foreground/80",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

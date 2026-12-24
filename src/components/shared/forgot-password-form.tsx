@@ -36,7 +36,7 @@ export function ForgotPasswordForm() {
       <div className="flex items-center gap-3 py-3">
         <Link
           href="/login"
-          className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--color-chip)]"
+          className="flex h-8 w-8 items-center justify-center rounded-xl bg-(--color-chip)"
           aria-label="Voltar"
         >
           <ChevronLeft size={18} strokeWidth={2} className="text-foreground/70" />
@@ -83,8 +83,8 @@ export function ForgotPasswordForm() {
           </>
         ) : (
           <div className="flex flex-1 flex-col items-center justify-center gap-5 text-center">
-            <div className="flex h-16 w-16 items-center justify-center rounded-[10px] bg-[var(--color-chip)]">
-              <CheckCircle size={32} className="text-[var(--color-income)]" />
+            <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-(--color-chip)">
+              <CheckCircle size={32} className="text-(--color-income)" />
             </div>
             <div>
               <h3 className="text-lg font-medium text-foreground">

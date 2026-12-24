@@ -174,7 +174,7 @@ export function RecurringFormSheet({
                 type="button"
                 onClick={() => setStep("template")}
                 aria-label="Voltar aos modelos"
-                className="-ml-1 inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-[var(--color-chip)]"
+                className="-ml-1 inline-flex h-8 w-8 items-center justify-center rounded-full hover:bg-(--color-chip)"
               >
                 <ChevronLeft className="h-5 w-5" />
               </button>
@@ -187,7 +187,7 @@ export function RecurringFormSheet({
       footer={
         step === "form" ? (
           <>
-            {error ? <p className="text-sm text-[var(--color-expense)]">{error}</p> : null}
+            {error ? <p className="text-sm text-(--color-expense)">{error}</p> : null}
             <Btn fullWidth size="lg" onClick={submit} disabled={saving}>
               {saving ? "Salvando…" : editing ? "Salvar alterações" : "Cadastrar"}
             </Btn>
@@ -199,7 +199,7 @@ export function RecurringFormSheet({
         <div className="space-y-5">
           {RECURRING_TEMPLATES.map((g) => (
             <div key={g.group}>
-              <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+              <p className="mb-2 text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
                 {g.group}
               </p>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
@@ -208,14 +208,14 @@ export function RecurringFormSheet({
                     key={t.name}
                     type="button"
                     onClick={() => applyTemplate(t)}
-                    className="pressable flex flex-col items-center gap-1.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-card)] px-2 py-3 text-center hover:bg-[var(--color-chip)]"
+                    className="pressable flex flex-col items-center gap-1.5 rounded-xl border border-(--color-line) bg-card px-2 py-3 text-center hover:bg-(--color-chip)"
                   >
                     <span className="text-xl leading-none">{t.icon}</span>
-                    <span className="line-clamp-2 text-[12px] font-medium leading-tight text-[var(--color-text)]">
+                    <span className="line-clamp-2 text-[12px] font-medium leading-tight text-(--color-text)">
                       {t.name}
                     </span>
                     {t.installments_total ? (
-                      <span className="text-[10px] text-[var(--color-text-2)]">até {t.installments_total}x</span>
+                      <span className="text-[10px] text-(--color-text-2)">até {t.installments_total}x</span>
                     ) : null}
                   </button>
                 ))}
@@ -229,7 +229,7 @@ export function RecurringFormSheet({
       ) : (
         <div className="space-y-4">
           {/* Tipo */}
-          <div className="grid grid-cols-3 gap-1 rounded-xl bg-[var(--color-chip)] p-1">
+          <div className="grid grid-cols-3 gap-1 rounded-xl bg-(--color-chip) p-1">
             {(["bill", "subscription", "income"] as RecurringKind[]).map((k) => (
               <button
                 key={k}
@@ -246,8 +246,8 @@ export function RecurringFormSheet({
                 className={cn(
                   "rounded-lg py-2 text-[13px] font-medium transition-colors",
                   form.kind === k
-                    ? "bg-[var(--color-card)] text-[var(--color-text)] shadow-sm"
-                    : "text-[var(--color-text-2)]"
+                    ? "bg-card text-(--color-text) shadow-xs"
+                    : "text-(--color-text-2)"
                 )}
               >
                 {k === "bill" ? "Conta" : k === "subscription" ? "Assinatura" : "Receita"}
@@ -262,7 +262,7 @@ export function RecurringFormSheet({
             </Label>
             <MoneyInput hero value={form.amount} onValueChange={(v) => set("amount", v)} />
             {installmentHint ? (
-              <p className="mt-1.5 text-xs text-[var(--color-text-2)]">{installmentHint}</p>
+              <p className="mt-1.5 text-xs text-(--color-text-2)">{installmentHint}</p>
             ) : null}
           </div>
 
@@ -287,7 +287,7 @@ export function RecurringFormSheet({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-1 rounded-xl bg-[var(--color-chip)] p-1">
+          <div className="grid grid-cols-2 gap-1 rounded-xl bg-(--color-chip) p-1">
               {(["fixed", "estimated"] as const).map((t) => (
                 <button
                   key={t}
@@ -296,8 +296,8 @@ export function RecurringFormSheet({
                   className={cn(
                     "rounded-lg py-2 text-[13px] font-medium transition-colors",
                     form.amount_type === t
-                      ? "bg-[var(--color-card)] text-[var(--color-text)] shadow-sm"
-                      : "text-[var(--color-text-2)]"
+                      ? "bg-card text-(--color-text) shadow-xs"
+                      : "text-(--color-text-2)"
                   )}
                 >
                   {t === "fixed" ? "Valor fixo" : "Varia todo mês"}
@@ -305,7 +305,7 @@ export function RecurringFormSheet({
               ))}
           </div>
           {form.amount_type === "estimated" ? (
-            <p className="-mt-2 text-xs text-[var(--color-text-2)]">
+            <p className="-mt-2 text-xs text-(--color-text-2)">
               Depois de 1 pagamento, a previsão passa a ser a média dos últimos 3.
             </p>
           ) : null}
@@ -360,15 +360,15 @@ export function RecurringFormSheet({
                     className={cn(
                       "min-w-[44px] rounded-lg border px-3 py-2 text-[13px] font-medium",
                       form.installments_total === n
-                        ? "border-[var(--color-text)] bg-[var(--color-chip)] text-[var(--color-text)]"
-                        : "border-[var(--color-line)] text-[var(--color-text-2)]"
+                        ? "border-(--color-text) bg-(--color-chip) text-(--color-text)"
+                        : "border-(--color-line) text-(--color-text-2)"
                     )}
                   >
                     {n === 1 ? "À vista" : `${n}x`}
                   </button>
                 ))}
               </div>
-              <p className="mt-1.5 text-xs text-[var(--color-text-2)]">
+              <p className="mt-1.5 text-xs text-(--color-text-2)">
                 Parcelas vencem mês a mês a partir do 1º vencimento.
               </p>
             </div>
@@ -387,7 +387,7 @@ export function RecurringFormSheet({
               placeholder="Escolher (pode deixar para depois)"
             />
             {form.payment_method?.startsWith("card:") ? (
-              <p className="mt-1.5 text-xs text-[var(--color-text-2)]">
+              <p className="mt-1.5 text-xs text-(--color-text-2)">
                 No cartão, a conta entra na fatura — a projeção não conta duas vezes.
               </p>
             ) : null}

@@ -60,12 +60,12 @@ export function SignupForm() {
   }
 
   return (
-    <div className="flex min-h-[100dvh] flex-col bg-background px-5 sm:px-6">
+    <div className="flex min-h-dvh flex-col bg-background px-5 sm:px-6">
       <div className="mx-auto flex w-full max-w-[420px] flex-1 flex-col py-3">
         <div className="flex items-center gap-3 py-3">
           <Link
             href="/login"
-            className="flex h-8 w-8 items-center justify-center rounded-xl bg-[var(--color-chip)]"
+            className="flex h-8 w-8 items-center justify-center rounded-xl bg-(--color-chip)"
             aria-label="Voltar"
           >
             <ChevronLeft

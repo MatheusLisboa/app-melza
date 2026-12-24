@@ -189,7 +189,7 @@ export function CsvImportCard({
                   </span>
                   <span
                     className={`font-money shrink-0 ${
-                      r.type === "expense" ? "text-[var(--color-expense)]" : "text-[var(--color-income)]"
+                      r.type === "expense" ? "text-(--color-expense)" : "text-(--color-income)"
                     }`}
                   >
                     {r.type === "expense" ? "−" : "+"}
@@ -219,7 +219,7 @@ export function CsvImportCard({
           <p className="text-sm text-destructive">{parseError}</p>
         )}
         {resultMsg && (
-          <p className="text-sm text-[var(--color-income)]">{resultMsg}</p>
+          <p className="text-sm text-(--color-income)">{resultMsg}</p>
         )}
 
         {/* member usado só para tipagem/contexto futuro */}

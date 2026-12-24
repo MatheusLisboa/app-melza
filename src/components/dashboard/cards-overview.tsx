@@ -135,7 +135,7 @@ export function DashboardCardsSection({
         <h3 className="mb-3 text-title">
           Cartões
         </h3>
-        <div className="h-28 animate-pulse rounded-[14px] bg-[var(--color-chip)]" />
+        <div className="h-28 animate-pulse rounded-xl bg-(--color-chip)" />
       </div>
     );
   }
@@ -149,27 +149,27 @@ export function DashboardCardsSection({
           </h3>
           <Link
             href="/cards"
-            className="text-[13px] font-medium text-[var(--color-text-2)] hover:text-[var(--color-text)]"
+            className="text-[13px] font-medium text-(--color-text-2) hover:text-(--color-text)"
           >
             Gerenciar
           </Link>
         </div>
         <Link
           href="/cards"
-          className="flex items-center gap-3 rounded-[14px] border border-dashed border-[var(--color-line)] bg-[var(--color-card)] px-4 py-5 transition-colors hover:border-[var(--color-text-2)]"
+          className="flex items-center gap-3 rounded-xl border border-dashed border-(--color-line) bg-card px-4 py-5 transition-colors hover:border-(--color-text-2)"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-chip)]">
-            <CreditCard className="h-4 w-4 text-[var(--color-text)]" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-(--color-chip)">
+            <CreditCard className="h-4 w-4 text-(--color-text)" />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-[14px] font-medium text-[var(--color-text)]">
+            <p className="text-[14px] font-medium text-(--color-text)">
               Adicionar cartão
             </p>
-            <p className="text-xs text-[var(--color-text-2)]">
+            <p className="text-xs text-(--color-text-2)">
               Limite, fatura e compras no dashboard
             </p>
           </div>
-          <ChevronRight size={16} className="text-[var(--color-text-3)]" />
+          <ChevronRight size={16} className="text-(--color-text-3)" />
         </Link>
       </div>
     );
@@ -182,13 +182,13 @@ export function DashboardCardsSection({
           <h3 className="text-title">
             Cartões
           </h3>
-          <p className="mt-0.5 text-xs text-[var(--color-text-2)]">
+          <p className="mt-0.5 text-xs text-(--color-text-2)">
             Ciclo atual · limite com parcelas
           </p>
         </div>
         <Link
           href="/cards"
-          className="text-[13px] font-medium text-[var(--color-text-2)] transition-colors hover:text-[var(--color-text)]"
+          className="text-[13px] font-medium text-(--color-text-2) transition-colors hover:text-(--color-text)"
         >
           Ver todos
         </Link>
@@ -209,7 +209,7 @@ export function DashboardCardsSection({
             return (
               <div
                 key={card.id}
-                className="overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-card)]"
+                className="overflow-hidden rounded-xl border border-(--color-line) bg-card"
               >
                 <div className="p-3.5">
                   <Link
@@ -217,14 +217,14 @@ export function DashboardCardsSection({
                     className="mb-3 flex items-start justify-between gap-3"
                   >
                     <div className="flex min-w-0 items-start gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-chip)]">
-                        <CreditCard className="h-4 w-4 text-[var(--color-text)]" />
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-(--color-chip)">
+                        <CreditCard className="h-4 w-4 text-(--color-text)" />
                       </div>
                       <div className="min-w-0">
-                        <p className="truncate text-[15px] font-semibold text-[var(--color-text)]">
+                        <p className="truncate text-[15px] font-semibold text-(--color-text)">
                           {card.name}
                         </p>
-                        <p className="mt-0.5 text-[11px] text-[var(--color-text-2)]">
+                        <p className="mt-0.5 text-[11px] text-(--color-text-2)">
                           {getBankName(card.bank)}
                           {cycle?.label ? ` · ${cycle.label}` : ""}
                           {card.last_four ? ` · ••${card.last_four}` : ""}
@@ -233,7 +233,7 @@ export function DashboardCardsSection({
                     </div>
                     <ChevronRight
                       size={16}
-                      className="mt-1 shrink-0 text-[var(--color-text-3)]"
+                      className="mt-1 shrink-0 text-(--color-text-3)"
                     />
                   </Link>
 
@@ -269,17 +269,17 @@ export function DashboardCardsSection({
 
                   {usedPct != null && (
                     <div className="mb-1">
-                      <div className="mb-1 flex items-center justify-between text-[10px] text-[var(--color-text-2)]">
+                      <div className="mb-1 flex items-center justify-between text-[10px] text-(--color-text-2)">
                         <span>Comprometido</span>
                         <span className="font-mono">{usedPct}%</span>
                       </div>
-                      <div className="h-1.5 overflow-hidden rounded-full bg-[var(--color-chip)]">
+                      <div className="h-1.5 overflow-hidden rounded-full bg-(--color-chip)">
                         <div
                           className={cn(
                             "h-full rounded-full transition-all duration-300",
                             usedPct >= 90
-                              ? "bg-[var(--color-expense)]"
-                              : "bg-[var(--color-text)]"
+                              ? "bg-(--color-expense)"
+                              : "bg-(--color-text)"
                           )}
                           style={{ width: `${usedPct}%` }}
                         />
@@ -288,14 +288,14 @@ export function DashboardCardsSection({
                   )}
 
                   {recent.length > 0 ? (
-                    <ul className="mt-3 space-y-1.5 border-t border-[var(--color-line)] pt-3">
+                    <ul className="mt-3 space-y-1.5 border-t border-(--color-line) pt-3">
                       {recent.map((tx) => (
                         <li key={tx.id}>
                           <Link
                             href={`/transactions/${tx.id}`}
-                            className="flex items-center justify-between gap-2 text-[12px] transition-colors hover:text-[var(--color-text)]"
+                            className="flex items-center justify-between gap-2 text-[12px] transition-colors hover:text-(--color-text)"
                           >
-                            <span className="min-w-0 truncate text-[var(--color-text-2)]">
+                            <span className="min-w-0 truncate text-(--color-text-2)">
                               {formatDate(tx.transaction_date)} ·{" "}
                               {tx.description}
                               {tx.is_installment &&
@@ -304,7 +304,7 @@ export function DashboardCardsSection({
                                 ? ` (${tx.installment_number}/${tx.total_installments})`
                                 : ""}
                             </span>
-                            <span className="shrink-0 font-mono text-[var(--color-expense)]">
+                            <span className="shrink-0 font-mono text-(--color-expense)">
                               {formatCurrency(Number(tx.amount))}
                             </span>
                           </Link>
@@ -313,7 +313,7 @@ export function DashboardCardsSection({
                     </ul>
                   ) : (
                     !txLoading && (
-                      <p className="mt-2 text-[11px] text-[var(--color-text-3)]">
+                      <p className="mt-2 text-[11px] text-(--color-text-3)">
                         Nenhuma compra neste ciclo
                       </p>
                     )
@@ -340,17 +340,17 @@ function Metric({
   emphasis?: "ok" | "warn";
 }) {
   return (
-    <div className="rounded-xl bg-[var(--color-chip)] px-2.5 py-2">
-      <p className="text-[10px] uppercase tracking-wide text-[var(--color-text-2)]">
+    <div className="rounded-xl bg-(--color-chip) px-2.5 py-2">
+      <p className="text-[10px] uppercase tracking-wide text-(--color-text-2)">
         {label}
       </p>
       <p
         className={cn(
           "mt-0.5 font-mono text-[12px] font-medium sm:text-[13px]",
-          muted && "text-[var(--color-text-3)]",
-          !muted && emphasis === "warn" && "text-[var(--color-expense)]",
-          !muted && emphasis === "ok" && "text-[var(--color-text)]",
-          !muted && !emphasis && "text-[var(--color-text)]"
+          muted && "text-(--color-text-3)",
+          !muted && emphasis === "warn" && "text-(--color-expense)",
+          !muted && emphasis === "ok" && "text-(--color-text)",
+          !muted && !emphasis && "text-(--color-text)"
         )}
       >
         {value}

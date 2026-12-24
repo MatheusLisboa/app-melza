@@ -267,34 +267,34 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
         rightEl={
           <button
             type="button"
-            className="touch-target flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--color-chip)]"
+            className="touch-target flex h-11 w-11 items-center justify-center rounded-xl bg-(--color-chip)"
             aria-label="Compartilhar"
           >
-            <Share2 size={16} strokeWidth={2} className="text-[var(--color-text-2)]" />
+            <Share2 size={16} strokeWidth={2} className="text-(--color-text-2)" />
           </button>
         }
       />
 
       <div className="page-enter page-pad space-y-5 md:px-6">
         {/* Seletor de mês */}
-        <div className="flex items-center justify-between rounded-xl border border-[var(--color-line)] bg-[var(--color-card)] px-2 py-2 shadow-card">
+        <div className="flex items-center justify-between rounded-xl border border-(--color-line) bg-card px-2 py-2 shadow-card">
           <button
             type="button"
-            className="touch-target flex h-11 w-11 items-center justify-center rounded-lg text-[var(--color-text-2)] active:bg-[var(--color-chip)] transition-colors"
+            className="touch-target flex h-11 w-11 items-center justify-center rounded-lg text-(--color-text-2) active:bg-(--color-chip) transition-colors"
             aria-label="Mês anterior"
             onClick={() => setMonth((m) => startOfMonth(addMonths(m, -1)))}
           >
             <ChevronLeft size={18} strokeWidth={2} />
           </button>
           <div className="min-w-0 flex-1 px-2 text-center">
-            <p className="text-[14px] font-semibold capitalize text-[var(--color-text)]">
+            <p className="text-[14px] font-semibold capitalize text-(--color-text)">
               {monthLabel}
             </p>
-            <p className="truncate text-[11px] text-[var(--color-text-2)]">{cycleHint}</p>
+            <p className="truncate text-[11px] text-(--color-text-2)">{cycleHint}</p>
           </div>
           <button
             type="button"
-            className="touch-target flex h-11 w-11 items-center justify-center rounded-lg text-[var(--color-text-2)] active:bg-[var(--color-chip)] transition-colors"
+            className="touch-target flex h-11 w-11 items-center justify-center rounded-lg text-(--color-text-2) active:bg-(--color-chip) transition-colors"
             aria-label="Próximo mês"
             onClick={() => setMonth((m) => startOfMonth(addMonths(m, 1)))}
           >
@@ -303,7 +303,7 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
         </div>
 
         {/* Filtro por cartão */}
-        <div className="scroll-fade-x -mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="scroll-fade-x -mx-1 flex gap-2 overflow-x-auto px-1 pb-0.5 scrollbar-none [&::-webkit-scrollbar]:hidden">
           <FilterChip
             active={cardFilterValue === "all"}
             onClick={() => void setCardFilter("all")}
@@ -363,12 +363,12 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
         ) : (
           <>
             {/* Quanto cada um deve */}
-            <div className="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)] shadow-card">
-              <p className="px-4 pb-2 pt-4 text-label text-[var(--color-text-2)]">
+            <div className="overflow-hidden rounded-2xl border border-(--color-line) bg-card shadow-card">
+              <p className="px-4 pb-2 pt-4 text-label text-(--color-text-2)">
                 Por membro
               </p>
               <Divider />
-              <div className="divide-y divide-[var(--color-line)]">
+              <div className="divide-y divide-(--color-line)">
                 {settlement.balances.map((bal) => {
                   const m = members.find((x) => x.id === bal.id);
                   if (!m) return null;
@@ -381,10 +381,10 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                     >
                       <Avatar member={toDsMember(m)} size={40} />
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[14px] font-medium text-[var(--color-text)]">
+                        <p className="truncate text-[14px] font-medium text-(--color-text)">
                           {m.display_name}
                         </p>
-                        <p className="text-caption text-[var(--color-text-2)]">
+                        <p className="text-caption text-(--color-text-2)">
                           {owes
                             ? "Deve neste período"
                             : receives
@@ -395,10 +395,10 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                       <span
                         className={`shrink-0 font-mono text-[15px] font-semibold ${
                           owes
-                            ? "text-[var(--color-expense)]"
+                            ? "text-(--color-expense)"
                             : receives
-                              ? "text-[var(--color-income)]"
-                              : "text-[var(--color-text-2)]"
+                              ? "text-(--color-income)"
+                              : "text-(--color-text-2)"
                         }`}
                       >
                         {owes
@@ -414,7 +414,7 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
             </div>
 
             {hasDebt && (
-              <div className="relative overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)] p-6 shadow-card">
+              <div className="relative overflow-hidden rounded-2xl border border-(--color-line) bg-card p-6 shadow-card">
                 <div className="relative z-10 mb-6 flex items-center justify-between">
                   <div className="flex flex-col items-center gap-2">
                     <div className="relative">
@@ -422,15 +422,15 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                         member={toDsMember(settlement.debtor!.member!)}
                         size={56}
                       />
-                      <div className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border-[0.5px] border-[var(--color-card)] bg-[var(--color-expense)]">
+                      <div className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border-[0.5px] border-card bg-(--color-expense)">
                         <ArrowUpRight
                           size={10}
                           strokeWidth={3}
-                          className="text-[var(--color-white)]"
+                          className="text-(--color-white)"
                         />
                       </div>
                     </div>
-                    <p className="text-[13px] font-medium text-[var(--color-text)]">
+                    <p className="text-[13px] font-medium text-(--color-text)">
                       {settlement.debtor!.member!.display_name}
                     </p>
                     <Badge
@@ -442,17 +442,17 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
 
                   <div className="flex flex-1 flex-col items-center gap-2 px-4">
                     <div className="flex w-full items-center">
-                      <div className="h-px flex-1 bg-[var(--color-line)]" />
-                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--color-chip)]">
+                      <div className="h-px flex-1 bg-(--color-line)" />
+                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-(--color-chip)">
                         <ArrowRight
                           size={12}
                           strokeWidth={2.5}
-                          className="text-[var(--color-text-2)]"
+                          className="text-(--color-text-2)"
                         />
                       </div>
-                      <div className="h-px flex-1 bg-[var(--color-line)]" />
+                      <div className="h-px flex-1 bg-(--color-line)" />
                     </div>
-                    <span className="text-label text-[var(--color-text-2)]">
+                    <span className="text-label text-(--color-text-2)">
                       acerto
                     </span>
                   </div>
@@ -463,15 +463,15 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                         member={toDsMember(settlement.creditor!.member!)}
                         size={56}
                       />
-                      <div className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border-[0.5px] border-[var(--color-card)] bg-[var(--color-income)]">
+                      <div className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full border-[0.5px] border-card bg-(--color-income)">
                         <ArrowDownLeft
                           size={10}
                           strokeWidth={3}
-                          className="text-[var(--color-white)]"
+                          className="text-(--color-white)"
                         />
                       </div>
                     </div>
-                    <p className="text-[13px] font-medium text-[var(--color-text)]">
+                    <p className="text-[13px] font-medium text-(--color-text)">
                       {settlement.creditor!.member!.display_name}
                     </p>
                     <Badge
@@ -482,8 +482,8 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                   </div>
                 </div>
 
-                <div className="flex flex-col items-center gap-1.5 border-t border-[var(--color-line)] py-5">
-                  <p className="text-label text-[var(--color-text-2)]">
+                <div className="flex flex-col items-center gap-1.5 border-t border-(--color-line) py-5">
+                  <p className="text-label text-(--color-text-2)">
                     {selectedCard
                       ? `Quanto ${settlement.debtor!.member!.display_name} deve`
                       : `${settlement.debtor!.member!.display_name} paga para ${settlement.creditor!.member!.display_name}`}
@@ -493,7 +493,7 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                     size="2xl"
                     color="var(--color-expense)"
                   />
-                  <p className="text-center text-caption text-[var(--color-text-2)]">
+                  <p className="text-center text-caption text-(--color-text-2)">
                     Saldo de {monthLabel}
                   </p>
                 </div>
@@ -502,31 +502,31 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
 
             {/* Por cartão (só em Todos) */}
             {cardFilterValue === "all" && settlement.byCard.length > 0 && (
-              <div className="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)] shadow-card">
-                <p className="px-4 pb-2 pt-4 text-label text-[var(--color-text-2)]">
+              <div className="overflow-hidden rounded-2xl border border-(--color-line) bg-card shadow-card">
+                <p className="px-4 pb-2 pt-4 text-label text-(--color-text-2)">
                   Por cartão
                 </p>
                 <Divider />
-                <div className="divide-y divide-[var(--color-line)]">
+                <div className="divide-y divide-(--color-line)">
                   {settlement.byCard.map((card) => (
                     <button
                       key={card.cardId}
                       type="button"
                       onClick={() => void setCardFilter(card.cardId)}
-                      className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-[var(--color-chip)] active:bg-[var(--color-chip)]"
+                      className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-(--color-chip) active:bg-(--color-chip)"
                     >
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--color-chip)]">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-(--color-chip)">
                         <CreditCard
                           size={16}
                           strokeWidth={2}
-                          className="text-[var(--color-text-2)]"
+                          className="text-(--color-text-2)"
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-[14px] font-medium text-[var(--color-text)]">
+                        <p className="truncate text-[14px] font-medium text-(--color-text)">
                           {card.cardName}
                         </p>
-                        <p className="mt-0.5 text-caption text-[var(--color-text-2)]">
+                        <p className="mt-0.5 text-caption text-(--color-text-2)">
                           {card.cycleFrom && card.cycleTo
                             ? `${formatEntreNosCycleRange(card.cycleFrom, card.cycleTo)}`
                             : card.closingDay
@@ -537,8 +537,8 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                       <span
                         className={`shrink-0 font-mono text-[14px] font-medium ${
                           card.netAmount >= 1
-                            ? "text-[var(--color-expense)]"
-                            : "text-[var(--color-text-2)]"
+                            ? "text-(--color-expense)"
+                            : "text-(--color-text-2)"
                         }`}
                       >
                         {card.netAmount >= 1
@@ -554,13 +554,13 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
             <button
               type="button"
               onClick={() => setShowDebtDetail((v) => !v)}
-              className="flex w-full items-center justify-between rounded-xl border border-[var(--color-line)] bg-[var(--color-card)] px-4 py-3.5 text-left"
+              className="flex w-full items-center justify-between rounded-xl border border-(--color-line) bg-card px-4 py-3.5 text-left"
             >
               <div>
-                <p className="text-[14px] font-medium text-[var(--color-text)]">
+                <p className="text-[14px] font-medium text-(--color-text)">
                   Ver lançamentos
                 </p>
-                <p className="mt-0.5 text-[12px] text-[var(--color-text-2)]">
+                <p className="mt-0.5 text-[12px] text-(--color-text-2)">
                   {settlement.debtTxs.length} lançamento
                   {settlement.debtTxs.length === 1 ? "" : "s"}
                   {cardPurchases.length > 0
@@ -572,19 +572,19 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                 </p>
               </div>
               {showDebtDetail ? (
-                <ChevronDown size={18} className="text-[var(--color-text-2)]" />
+                <ChevronDown size={18} className="text-(--color-text-2)" />
               ) : (
-                <ChevronRight size={18} className="text-[var(--color-text-2)]" />
+                <ChevronRight size={18} className="text-(--color-text-2)" />
               )}
             </button>
 
             {showDebtDetail && settlement.debtTxs.length > 0 && (
-              <div className="overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-card)]">
-                <p className="px-4 pb-2 pt-4 text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+              <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">
+                <p className="px-4 pb-2 pt-4 text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
                   Lançamentos de {monthLabel}
                 </p>
                 <Divider />
-                <div className="divide-y divide-[var(--color-line)]">
+                <div className="divide-y divide-(--color-line)">
                   {settlement.debtTxs.map((item) => {
                     const towardCreditor =
                       item.consumerId === settlement.debtor?.member?.id &&
@@ -593,49 +593,49 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                       <Link
                         key={item.id}
                         href={`/transactions/${item.id}`}
-                        className="flex items-center gap-3 px-4 py-3.5 transition-colors active:bg-[var(--color-chip)]"
+                        className="flex items-center gap-3 px-4 py-3.5 transition-colors active:bg-(--color-chip)"
                       >
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--color-chip)] text-base">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-(--color-chip) text-base">
                           {item.isSettlement
                             ? "🤝"
                             : (item.categoryIcon ?? "💸")}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[14px] font-medium text-[var(--color-text)]">
+                          <p className="truncate text-[14px] font-medium text-(--color-text)">
                             {item.isSettlement
                               ? "Acerto registrado"
                               : item.title}
                           </p>
                           <div className="mt-0.5 flex flex-col gap-0.5">
                             {item.isSettlement ? (
-                              <span className="text-[11px] text-[var(--color-text-2)]">
+                              <span className="text-[11px] text-(--color-text-2)">
                                 {item.payerName} pagou {item.consumerName}
                               </span>
                             ) : item.isSplit ? (
                               <>
-                                <span className="text-[11px] font-medium text-[var(--color-text)]">
+                                <span className="text-[11px] font-medium text-(--color-text)">
                                   Dividido · total{" "}
                                   {formatCurrency(item.grossAmount)}
                                 </span>
-                                <span className="text-[11px] text-[var(--color-text-2)]">
+                                <span className="text-[11px] text-(--color-text-2)">
                                   {item.consumerName} deve{" "}
                                   {formatCurrency(item.consumerShareAmount)}
                                 </span>
                               </>
                             ) : (
-                              <span className="text-[11px] text-[var(--color-text-2)]">
+                              <span className="text-[11px] text-(--color-text-2)">
                                 {item.consumerName} consumiu · {item.payerName}{" "}
                                 pagou
                               </span>
                             )}
                             <div className="flex flex-wrap items-center gap-x-1.5">
                               {item.cardName ? (
-                                <span className="inline-flex items-center gap-1 text-[11px] text-[var(--color-text-2)]">
+                                <span className="inline-flex items-center gap-1 text-[11px] text-(--color-text-2)">
                                   <CreditCard size={10} strokeWidth={2} />
                                   {item.cardName}
                                 </span>
                               ) : null}
-                              <span className="text-[11px] text-[var(--color-text-3)]">
+                              <span className="text-[11px] text-(--color-text-3)">
                                 {item.cardName ? "· " : ""}
                                 {formatDate(item.date)}
                               </span>
@@ -646,19 +646,19 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                           <span
                             className={`font-mono text-[14px] font-medium ${
                               item.isSettlement || !towardCreditor
-                                ? "text-[var(--color-income)]"
-                                : "text-[var(--color-expense)]"
+                                ? "text-(--color-income)"
+                                : "text-(--color-expense)"
                             }`}
                           >
                             {item.isSettlement || !towardCreditor ? "−" : "+"}
                             {formatCurrency(item.amount)}
                           </span>
                           {item.isSplit ? (
-                            <span className="text-[10px] text-[var(--color-text-2)]">
+                            <span className="text-[10px] text-(--color-text-2)">
                               dívida
                             </span>
                           ) : (
-                            <ChevronRight size={14} className="text-[var(--color-text-3)]" />
+                            <ChevronRight size={14} className="text-(--color-text-3)" />
                           )}
                         </div>
                       </Link>
@@ -669,27 +669,27 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
             )}
 
             {hasDebt && (
-              <div className="overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-card)]">
-                <p className="px-4 pb-3 pt-4 text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+              <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">
+                <p className="px-4 pb-3 pt-4 text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
                   Resumo do período
                 </p>
                 <Divider />
                 <div className="flex items-center justify-between px-4 py-3.5">
-                  <p className="text-[13px] text-[var(--color-text-2)]">
+                  <p className="text-[13px] text-(--color-text-2)">
                     {settlement.creditor!.member!.display_name} pagou por{" "}
                     {settlement.debtor!.member!.display_name}
                   </p>
-                  <span className="font-mono text-[14px] font-medium text-[var(--color-expense)]">
+                  <span className="font-mono text-[14px] font-medium text-(--color-expense)">
                     {formatCurrency(settlement.bPaidForA)}
                   </span>
                 </div>
                 <Divider />
                 <div className="flex items-center justify-between px-4 py-3.5">
-                  <p className="text-[13px] text-[var(--color-text-2)]">
+                  <p className="text-[13px] text-(--color-text-2)">
                     {settlement.debtor!.member!.display_name} pagou por{" "}
                     {settlement.creditor!.member!.display_name}
                   </p>
-                  <span className="font-mono text-[14px] font-medium text-[var(--color-income)]">
+                  <span className="font-mono text-[14px] font-medium text-(--color-income)">
                     {formatCurrency(settlement.aPaidForB)}
                   </span>
                 </div>
@@ -697,18 +697,18 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
                   <>
                     <Divider />
                     <div className="flex items-center justify-between px-4 py-3.5">
-                      <p className="text-[13px] text-[var(--color-text-2)]">Já acertado</p>
-                      <span className="font-mono text-[14px] font-medium text-[var(--color-income)]">
+                      <p className="text-[13px] text-(--color-text-2)">Já acertado</p>
+                      <span className="font-mono text-[14px] font-medium text-(--color-income)">
                         −{formatCurrency(settlement.settledAmount)}
                       </span>
                     </div>
                   </>
                 ) : null}
-                <div className="flex items-center justify-between border-t border-[var(--color-line)] px-4 py-3.5">
-                  <p className="text-[13px] font-medium text-[var(--color-text)]">
+                <div className="flex items-center justify-between border-t border-(--color-line) px-4 py-3.5">
+                  <p className="text-[13px] font-medium text-(--color-text)">
                     Quanto falta acertar
                   </p>
-                  <span className="font-mono text-[15px] font-medium text-[var(--color-expense)]">
+                  <span className="font-mono text-[15px] font-medium text-(--color-expense)">
                     {formatCurrency(settlement.netAmount)}
                   </span>
                 </div>
@@ -743,11 +743,11 @@ export function EntreNosClient({ member }: { member: WorkspaceMember }) {
             )}
 
             {cardFilterValue !== "all" && hasDebt && (
-              <p className="text-center text-[12px] text-[var(--color-text-2)]">
+              <p className="text-center text-[12px] text-(--color-text-2)">
                 Para registrar acerto, volte ao filtro{" "}
                 <button
                   type="button"
-                  className="font-medium text-[var(--color-text)] underline"
+                  className="font-medium text-(--color-text) underline"
                   onClick={() => void setCardFilter("all")}
                 >
                   Todos
@@ -795,8 +795,8 @@ function FilterChip({
       onClick={onClick}
       className={`touch-target inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2.5 text-[13px] font-medium transition-all ${
         active
-          ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white shadow-card dark:border-[var(--color-pearl)] dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
-          : "border-[var(--color-line)] bg-[var(--color-card)] text-[var(--color-text-2)] hover:bg-[var(--color-chip)] active:bg-[var(--color-chip)]"
+          ? "border-(--color-ink) bg-(--color-ink) text-white shadow-card dark:border-(--color-pearl) dark:bg-(--color-pearl) dark:text-(--color-ink)"
+          : "border-(--color-line) bg-card text-(--color-text-2) hover:bg-(--color-chip) active:bg-(--color-chip)"
       }`}
     >
       {icon}

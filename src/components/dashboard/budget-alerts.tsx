@@ -36,8 +36,8 @@ export function BudgetAlerts({
   return (
     <div className="mt-6 px-5 md:px-6">
       <div className="mb-2 flex items-center justify-between">
-        <p className="text-[13px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">Orçamentos</p>
-        <Link href="/budgets" className="text-[13px] font-medium text-[var(--color-text-2)] hover:text-[var(--color-text)]">
+        <p className="text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">Orçamentos</p>
+        <Link href="/budgets" className="text-[13px] font-medium text-(--color-text-2) hover:text-(--color-text)">
           Ver todos
         </Link>
       </div>
@@ -46,30 +46,30 @@ export function BudgetAlerts({
           <Link
             key={c.id}
             href="/budgets"
-            className="block rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)] px-4 py-3"
+            className="block rounded-2xl border border-(--color-line) bg-card px-4 py-3"
           >
             <div className="flex items-center gap-2.5">
               <span className="text-base">{c.icon}</span>
-              <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-[var(--color-text)]">{c.name}</span>
+              <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-(--color-text)">{c.name}</span>
               <span
                 className={cn(
                   "text-[12px] font-semibold",
-                  st.level === "over" ? "text-[var(--color-expense)]" : "text-[var(--color-warning)]"
+                  st.level === "over" ? "text-(--color-expense)" : "text-(--color-warning)"
                 )}
               >
                 {st.pct}%
               </span>
             </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--color-chip)]">
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-(--color-chip)">
               <div
                 className={cn(
                   "h-full rounded-full",
-                  st.level === "over" ? "bg-[var(--color-expense)]" : "bg-[var(--color-warning)]"
+                  st.level === "over" ? "bg-(--color-expense)" : "bg-(--color-warning)"
                 )}
                 style={{ width: `${Math.min(100, st.pct)}%` }}
               />
             </div>
-            <p className="mt-1.5 text-[12px] text-[var(--color-text-2)]">
+            <p className="mt-1.5 text-[12px] text-(--color-text-2)">
               {formatCurrency(s)} de {formatCurrency(Number(c.monthly_budget))}
               {st.remaining < 0
                 ? ` · estourou ${formatCurrency(-st.remaining)}`

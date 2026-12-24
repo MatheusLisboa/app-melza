@@ -113,10 +113,10 @@ export function AppShellProvider({
   // Só bloqueia tela cheia se não veio seed do servidor
   if (isLoading && !initialData) {
     return (
-      <div className="flex h-dvh items-center justify-center bg-[var(--color-page)]">
+      <div className="flex h-dvh items-center justify-center bg-(--color-page)">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-10 w-10 animate-pulse rounded-2xl bg-[var(--color-chip)]" />
-          <p className="text-sm text-[var(--color-text-3)]">Carregando…</p>
+          <div className="h-10 w-10 animate-pulse rounded-2xl bg-(--color-chip)" />
+          <p className="text-sm text-(--color-text-3)">Carregando…</p>
         </div>
       </div>
     );
@@ -124,7 +124,7 @@ export function AppShellProvider({
 
   if ((isError && !data) || !value) {
     return (
-      <div className="flex h-dvh items-center justify-center bg-[var(--color-page)] px-6 text-center text-sm text-[var(--color-expense)]">
+      <div className="flex h-dvh items-center justify-center bg-(--color-page) px-6 text-center text-sm text-(--color-expense)">
         Não foi possível carregar o app. Recarregue a página.
       </div>
     );
@@ -167,7 +167,7 @@ function ShellChrome({
   const debt = useEntreNosDebt(showEntreNos ? member : null);
 
   return (
-    <div className="flex h-dvh overflow-hidden bg-[var(--color-page)]">
+    <div className="flex h-dvh overflow-hidden bg-(--color-page)">
       <AppSidebar
         member={member}
         memberships={memberships}
@@ -177,25 +177,25 @@ function ShellChrome({
         <MobileHeader member={member} memberships={memberships} />
         {isFetching ? (
           <div
-            className="h-0.5 w-full animate-pulse bg-[var(--color-chip)]"
+            className="h-0.5 w-full animate-pulse bg-(--color-chip)"
             aria-hidden
           />
         ) : null}
         {debt.showReminder ? (
           <Link
             href="/entre-nos"
-            className="flex items-center justify-between gap-3 border-b border-[var(--color-line)] bg-[var(--color-card)] px-4 py-2.5"
+            className="flex items-center justify-between gap-3 border-b border-(--color-line) bg-card px-4 py-2.5"
           >
             <div className="min-w-0">
-              <p className="text-[13px] font-medium text-[var(--color-text)]">
+              <p className="text-[13px] font-medium text-(--color-text)">
                 Lembrete Entre Nós
               </p>
-              <p className="truncate text-[12px] text-[var(--color-text-2)]">
+              <p className="truncate text-[12px] text-(--color-text-2)">
                 Saldo de {formatCurrency(debt.netAmount)} há {debt.daysOpen}{" "}
                 dias
               </p>
             </div>
-            <span className="shrink-0 text-[12px] font-medium text-[var(--color-text)]">
+            <span className="shrink-0 text-[12px] font-medium text-(--color-text)">
               Ver →
             </span>
           </Link>

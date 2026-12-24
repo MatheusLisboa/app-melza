@@ -100,7 +100,7 @@ export function LoansClient({ member }: { member: WorkspaceMember }) {
           <h1 className="text-page-title">
             Empréstimos
           </h1>
-          <p className="mt-0.5 text-sm text-[var(--color-text-2)]">
+          <p className="mt-0.5 text-sm text-(--color-text-2)">
             Controle com terceiros
           </p>
         </div>
@@ -117,9 +117,9 @@ export function LoansClient({ member }: { member: WorkspaceMember }) {
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <Card className="border-[var(--color-line)] bg-[var(--color-card)]">
+        <Card className="border-(--color-line) bg-card">
           <CardHeader className="pb-1">
-            <CardTitle className="text-xs font-medium text-[var(--color-text-2)]">
+            <CardTitle className="text-xs font-medium text-(--color-text-2)">
               Nos devem
             </CardTitle>
           </CardHeader>
@@ -129,9 +129,9 @@ export function LoansClient({ member }: { member: WorkspaceMember }) {
             </p>
           </CardContent>
         </Card>
-        <Card className="border-[var(--color-line)] bg-[var(--color-card)]">
+        <Card className="border-(--color-line) bg-card">
           <CardHeader className="pb-1">
-            <CardTitle className="text-xs font-medium text-[var(--color-text-2)]">
+            <CardTitle className="text-xs font-medium text-(--color-text-2)">
               Devemos
             </CardTitle>
           </CardHeader>
@@ -164,12 +164,12 @@ export function LoansClient({ member }: { member: WorkspaceMember }) {
             return (
               <li
                 key={loan.id}
-                className="rounded-xl border border-[var(--color-line)] bg-[var(--color-card)] p-4"
+                className="rounded-xl border border-(--color-line) bg-card p-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-medium text-[var(--color-text)]">
+                      <p className="font-medium text-(--color-text)">
                         {loan.third_party?.name ?? "Terceiro"}
                       </p>
                       <Badge
@@ -187,20 +187,20 @@ export function LoansClient({ member }: { member: WorkspaceMember }) {
                         {STATUS_LABEL[loan.status] ?? loan.status}
                       </Badge>
                     </div>
-                    <p className="text-xs text-[var(--color-text-2)]">
+                    <p className="text-xs text-(--color-text-2)">
                       {loan.description || "Sem descrição"}
                       {loan.due_date ? ` · vence ${formatDate(loan.due_date)}` : ""}
                     </p>
-                    <p className="text-xs text-[var(--color-text-2)]">
+                    <p className="text-xs text-(--color-text-2)">
                       Original {formatCurrency(Number(loan.original_amount))} ·
                       pago {formatCurrency(Number(loan.paid_amount))}
                     </p>
                   </div>
                   <div className="text-right">
-                    <p className="font-money text-base font-medium text-[var(--color-text)]">
+                    <p className="font-money text-base font-medium text-(--color-text)">
                       {formatCurrency(remaining)}
                     </p>
-                    <p className="text-[10px] text-[var(--color-text-2)]">saldo</p>
+                    <p className="text-[10px] text-(--color-text-2)">saldo</p>
                     {(loan.status === "open" || loan.status === "partial") && (
                       <RepayDialog
                         loan={loan}
@@ -352,7 +352,7 @@ function LoanFormDialog({
               onChange={(v) => form.setValue("payment_method", v)}
             />
           </div>
-          {error && <p className="text-sm text-[var(--color-expense)]">{error}</p>}
+          {error && <p className="text-sm text-(--color-expense)">{error}</p>}
           <Btn type="submit" fullWidth disabled={submitting}>
             {submitting ? "Salvando…" : "Salvar"}
           </Btn>
@@ -445,7 +445,7 @@ function RepayDialog({
             <Label>Data</Label>
             <Input type="date" {...form.register("transaction_date")} />
           </div>
-          {error && <p className="text-sm text-[var(--color-expense)]">{error}</p>}
+          {error && <p className="text-sm text-(--color-expense)">{error}</p>}
           <Btn type="submit" fullWidth disabled={submitting}>
             {submitting ? "Salvando…" : "Confirmar"}
           </Btn>

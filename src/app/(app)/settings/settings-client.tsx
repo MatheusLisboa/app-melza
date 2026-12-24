@@ -349,7 +349,7 @@ export function SettingsClient({
           <h1 className="text-page-title">
             Perfil
           </h1>
-          <p className="mt-0.5 text-sm text-[var(--color-text-2)]">
+          <p className="mt-0.5 text-sm text-(--color-text-2)">
             {member.workspace?.name ?? "Workspace"} ·{" "}
             {workspaceTypeLabel(member.workspace?.type)}
           </p>
@@ -415,7 +415,7 @@ export function SettingsClient({
                 size={64}
               />
               <label
-                className="absolute -bottom-1 -right-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--color-line)] bg-[var(--color-card)] text-[var(--color-text)] shadow-sm transition-colors hover:bg-[var(--color-chip)]"
+                className="absolute -bottom-1 -right-1 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-(--color-line) bg-card text-(--color-text) shadow-xs transition-colors hover:bg-(--color-chip)"
                 title="Alterar foto"
               >
                 <Camera size={14} />
@@ -440,7 +440,7 @@ export function SettingsClient({
                 onChange={(e) => setDisplayName(e.target.value)}
               />
               <div className="flex flex-wrap gap-2">
-                <label className="cursor-pointer text-xs font-medium text-[var(--color-text)] underline-offset-2 hover:underline">
+                <label className="cursor-pointer text-xs font-medium text-(--color-text) underline-offset-2 hover:underline">
                   {photoBusy ? "Enviando…" : "Escolher foto"}
                   <input
                     type="file"
@@ -474,7 +474,7 @@ export function SettingsClient({
                 <button
                   key={color}
                   type="button"
-                  className="h-8 w-8 rounded-full border border-[var(--color-line)]"
+                  className="h-8 w-8 rounded-full border border-(--color-line)"
                   style={{
                     backgroundColor: color,
                     outline:
@@ -601,7 +601,7 @@ export function SettingsClient({
                   : `Apagar "${member.workspace?.name ?? "workspace"}"`}
               </Btn>
             ) : (
-              <p className="text-sm text-[var(--color-text-2)]">
+              <p className="text-sm text-(--color-text-2)">
                 Para apagar o workspace pessoal, crie ou entre em outro
                 workspace antes.
               </p>
@@ -615,11 +615,11 @@ export function SettingsClient({
           <CardTitle className="text-base">Privacidade (LGPD)</CardTitle>
           <CardDescription>
             Exportar seus dados ou solicitar exclusão da conta.{" "}
-            <Link href="/privacy" className="text-[var(--color-text-2)] underline">
+            <Link href="/privacy" className="text-(--color-text-2) underline">
               Política
             </Link>{" "}
             ·{" "}
-            <Link href="/terms" className="text-[var(--color-text-2)] underline">
+            <Link href="/terms" className="text-(--color-text-2) underline">
               Termos
             </Link>
           </CardDescription>

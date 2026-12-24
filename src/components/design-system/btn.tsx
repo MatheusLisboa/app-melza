@@ -14,13 +14,13 @@ const SIZES: Record<BtnSize, string> = {
 
 const VARIANTS: Record<BtnVariant, string> = {
   primary:
-    "bg-[var(--color-ink)] text-white hover:bg-[var(--color-onyx)] hover:shadow-card-hover dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)] dark:hover:bg-[var(--color-fog)] dark:hover:shadow-card-hover-dark transition-all duration-200",
+    "bg-(--color-ink) text-white hover:bg-(--color-onyx) hover:shadow-card-hover dark:bg-(--color-pearl) dark:text-(--color-ink) dark:hover:bg-(--color-fog) dark:hover:shadow-card-hover-dark transition-all duration-200",
   secondary:
-    "bg-[var(--color-card)] text-[var(--color-text)] border border-[var(--color-line)] hover:bg-[var(--color-chip)] hover:shadow-card dark:hover:shadow-card-dark transition-all duration-200",
+    "bg-card text-(--color-text) border border-(--color-line) hover:bg-(--color-chip) hover:shadow-card dark:hover:shadow-card-dark transition-all duration-200",
   ghost:
-    "bg-transparent text-[var(--color-text-2)] hover:text-[var(--color-text)] hover:bg-[var(--color-chip)] transition-all duration-200",
+    "bg-transparent text-(--color-text-2) hover:text-(--color-text) hover:bg-(--color-chip) transition-all duration-200",
   destructive:
-    "bg-transparent border border-[var(--color-expense)]/15 text-[var(--color-expense)] hover:bg-[var(--color-expense)]/8 dark:border-[var(--color-expense)]/20 dark:hover:bg-[var(--color-expense)]/15 transition-all duration-200",
+    "bg-transparent border border-(--color-expense)/15 text-(--color-expense) hover:bg-(--color-expense)/8 dark:border-(--color-expense)/20 dark:hover:bg-(--color-expense)/15 transition-all duration-200",
 };
 
 type BtnProps = {

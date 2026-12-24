@@ -41,16 +41,16 @@ export function AttributionTrio({
       {fields.map(({ label, member }, i) => (
         <div key={label} className="flex items-center gap-1">
           {i > 0 && (
-            <span className="text-[10px] text-[var(--color-mist)]">·</span>
+            <span className="text-[10px] text-(--color-mist)">·</span>
           )}
-          <span className="text-[10px] text-[var(--color-silver)]">{label}</span>
+          <span className="text-[10px] text-(--color-silver)">{label}</span>
           <div
             className="flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full text-[7px] font-bold text-white"
             style={{ backgroundColor: member.color || "var(--color-night)" }}
           >
             {(member.initials ?? member.name)[0]}
           </div>
-          <span className="text-[10px] font-medium text-[var(--color-graphite)]">
+          <span className="text-[10px] font-medium text-(--color-graphite)">
             {member.name}
           </span>
         </div>

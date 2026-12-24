@@ -102,22 +102,22 @@ function SectionHeader({
       <div className="min-w-0">
         <h3
           className={cn(
-            "tracking-tight text-[var(--color-text)]",
+            "tracking-tight text-(--color-text)",
             large
               ? "text-[17px] font-semibold"
-              : "text-[13px] font-medium uppercase tracking-wider text-[var(--color-text-2)]"
+              : "text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)"
           )}
         >
           {title}
         </h3>
         {subtitle ? (
-          <p className="mt-0.5 text-xs text-[var(--color-text-2)]">{subtitle}</p>
+          <p className="mt-0.5 text-xs text-(--color-text-2)">{subtitle}</p>
         ) : null}
       </div>
       {href ? (
         <Link
           href={href}
-          className="shrink-0 text-[13px] font-medium text-[var(--color-text-2)] transition-colors hover:text-[var(--color-text)]"
+          className="shrink-0 text-[13px] font-medium text-(--color-text-2) transition-colors hover:text-(--color-text)"
         >
           {linkLabel}
         </Link>
@@ -473,15 +473,15 @@ export function DashboardClient({
       {/* Saudação compacta */}
       <div className="px-5 pt-3 md:px-6">
         <div className="flex items-baseline justify-between gap-2">
-          <h1 className="truncate text-[20px] font-semibold leading-tight tracking-tight text-[var(--color-text)]">
+          <h1 className="truncate text-[20px] font-semibold leading-tight tracking-tight text-(--color-text)">
             {greet}, {name}
           </h1>
-          <p className="shrink-0 text-[12px] capitalize text-[var(--color-text-2)]">
+          <p className="shrink-0 text-[12px] capitalize text-(--color-text-2)">
             {todayLabel}
           </p>
         </div>
         {member.workspace?.name ? (
-          <p className="mt-2 truncate text-[12px] text-[var(--color-text-2)]">
+          <p className="mt-2 truncate text-[12px] text-(--color-text-2)">
             {member.workspace.name}
             {isShared ? " · compartilhado" : ""}
           </p>
@@ -512,7 +512,7 @@ export function DashboardClient({
           linkLabel="Ver todas"
         />
         {recentLoading ? (
-          <div className="overflow-hidden rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-4">
+          <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card p-4">
             <div className="flex flex-col gap-3">
               {[1, 2, 3].map((i) => (
                 <div key={i} className="flex items-center gap-3">
@@ -527,16 +527,16 @@ export function DashboardClient({
             </div>
           </div>
         ) : recent.length === 0 ? (
-          <div className="rounded-[14px] border border-dashed border-[var(--color-line)] bg-[var(--color-card)] px-4 py-5">
-            <p className="text-sm text-[var(--color-text-2)]">
+          <div className="rounded-xl border border-dashed border-(--color-line) bg-card px-4 py-5">
+            <p className="text-sm text-(--color-text-2)">
               Nenhum lançamento recente.
             </p>
-            <p className="mt-1 text-[12px] text-[var(--color-text-3)]">
+            <p className="mt-1 text-[12px] text-(--color-text-3)">
               Toque no + para registrar a primeira despesa.
             </p>
           </div>
         ) : (
-          <div className="overflow-hidden rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)]">
+          <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">
             {recent.map((tx, i) => {
               const payerMember = members.find(
                 (m) => m.id === tx.paid_by_member_id
@@ -565,7 +565,7 @@ export function DashboardClient({
                 <div
                   key={tx.id}
                   className={cn(
-                    i > 0 && "border-t border-[var(--color-line)]"
+                    i > 0 && "border-t border-(--color-line)"
                   )}
                 >
                   <TxRow
@@ -608,16 +608,16 @@ export function DashboardClient({
             <Link
               key={href}
               href={href}
-              className="pressable flex flex-col items-center gap-2.5 rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)] px-4 py-5 shadow-card dark:shadow-card-dark transition-all duration-200 hover:shadow-card-hover dark:hover:shadow-card-hover-dark hover:bg-[var(--color-chip)]"
+              className="pressable flex flex-col items-center gap-2.5 rounded-2xl border border-(--color-line) bg-card px-4 py-5 shadow-card dark:shadow-card-dark transition-all duration-200 hover:shadow-card-hover dark:hover:shadow-card-hover-dark hover:bg-(--color-chip)"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-chip)]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-(--color-chip)">
                 <Icon
                   size={20}
                   strokeWidth={1.75}
-                  className="text-[var(--color-text)]"
+                  className="text-(--color-text)"
                 />
               </div>
-              <span className="text-center text-[13px] font-semibold text-[var(--color-text)]">
+              <span className="text-center text-[13px] font-semibold text-(--color-text)">
                 {label}
               </span>
             </Link>
@@ -633,7 +633,7 @@ export function DashboardClient({
               await setActiveWorkspaceAction(sharedCta.workspace_id);
               window.location.assign("/dashboard");
             }}
-            className="pressable flex w-full items-center gap-3 rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-3.5 text-left transition-colors hover:bg-[var(--color-chip)]"
+            className="pressable flex w-full items-center gap-3 rounded-xl border border-(--color-line) bg-card p-3.5 text-left transition-colors hover:bg-(--color-chip)"
           >
             <div
               className="flex h-10 w-10 items-center justify-center rounded-xl text-base"
@@ -644,14 +644,14 @@ export function DashboardClient({
               {workspaceAccent(sharedCta.workspace.type).emoji}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[14px] font-medium text-[var(--color-text)]">
+              <p className="truncate text-[14px] font-medium text-(--color-text)">
                 {sharedCta.workspace.name}
               </p>
-              <p className="text-xs text-[var(--color-text-2)]">
+              <p className="text-xs text-(--color-text-2)">
                 Abrir workspace compartilhado
               </p>
             </div>
-            <ChevronRight size={16} className="text-[var(--color-text-3)]" />
+            <ChevronRight size={16} className="text-(--color-text-3)" />
           </button>
         </div>
       )}
@@ -675,38 +675,38 @@ export function DashboardClient({
         >
 
           <div className="mb-2.5 grid grid-cols-2 gap-2.5">
-            <div className="rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-3.5">
+            <div className="rounded-xl border border-(--color-line) bg-card p-3.5">
               <div className="mb-2 flex items-center gap-1.5">
-                <QrCode className="h-3.5 w-3.5 text-[var(--color-text-2)]" />
-                <span className="text-[10px] font-medium uppercase tracking-wide text-[var(--color-text-2)]">
+                <QrCode className="h-3.5 w-3.5 text-(--color-text-2)" />
+                <span className="text-[10px] font-medium uppercase tracking-wide text-(--color-text-2)">
                   Saiu da conta
                 </span>
               </div>
-              <p className="font-mono text-[17px] font-semibold text-[var(--color-text)]">
+              <p className="font-mono text-[17px] font-semibold text-(--color-text)">
                 {formatCurrency(spendByChannel.cashOut)}
               </p>
-              <p className="mt-1 text-[11px] text-[var(--color-text-2)]">
+              <p className="mt-1 text-[11px] text-(--color-text-2)">
                 PIX, débito e dinheiro
               </p>
             </div>
-            <div className="rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-3.5">
+            <div className="rounded-xl border border-(--color-line) bg-card p-3.5">
               <div className="mb-2 flex items-center gap-1.5">
-                <CreditCard className="h-3.5 w-3.5 text-[var(--color-text-2)]" />
-                <span className="text-[10px] font-medium uppercase tracking-wide text-[var(--color-text-2)]">
+                <CreditCard className="h-3.5 w-3.5 text-(--color-text-2)" />
+                <span className="text-[10px] font-medium uppercase tracking-wide text-(--color-text-2)">
                   No cartão
                 </span>
               </div>
-              <p className="font-mono text-[17px] font-semibold text-[var(--color-text)]">
+              <p className="font-mono text-[17px] font-semibold text-(--color-text)">
                 {formatCurrency(spendByChannel.onCard)}
               </p>
-              <p className="mt-1 text-[11px] text-[var(--color-text-2)]">
+              <p className="mt-1 text-[11px] text-(--color-text-2)">
                 Compras na fatura
               </p>
             </div>
           </div>
 
           {spendByChannel.rows.length > 0 && (
-            <div className="overflow-hidden rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)]">
+            <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">
               {spendByChannel.rows.map((row, i) => {
                 const Icon = row.icon;
                 const pct =
@@ -718,33 +718,33 @@ export function DashboardClient({
                     key={row.id}
                     className={cn(
                       "px-4 py-3.5",
-                      i > 0 && "border-t border-[var(--color-line)]"
+                      i > 0 && "border-t border-(--color-line)"
                     )}
                   >
                     <div className="mb-2 flex items-center gap-3">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-chip)]">
-                        <Icon className="h-3.5 w-3.5 text-[var(--color-text)]" />
+                      <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-(--color-chip)">
+                        <Icon className="h-3.5 w-3.5 text-(--color-text)" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-[14px] font-medium text-[var(--color-text)]">
+                        <p className="text-[14px] font-medium text-(--color-text)">
                           {row.label}
                         </p>
-                        <p className="text-[11px] text-[var(--color-text-2)]">
+                        <p className="text-[11px] text-(--color-text-2)">
                           {row.hint}
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="font-mono text-[13px] font-medium text-[var(--color-text)]">
+                        <p className="font-mono text-[13px] font-medium text-(--color-text)">
                           {formatCurrency(row.total)}
                         </p>
-                        <p className="text-[10px] text-[var(--color-text-2)]">
+                        <p className="text-[10px] text-(--color-text-2)">
                           {pct}%
                         </p>
                       </div>
                     </div>
-                    <div className="h-1 overflow-hidden rounded-full bg-[var(--color-chip)]">
+                    <div className="h-1 overflow-hidden rounded-full bg-(--color-chip)">
                       <div
-                        className="h-full rounded-full bg-[var(--color-text)]/35 transition-all duration-300"
+                        className="h-full rounded-full bg-(--color-text)/35 transition-all duration-300"
                         style={{ width: `${Math.min(pct, 100)}%` }}
                       />
                     </div>
@@ -767,7 +767,7 @@ export function DashboardClient({
               return (
                 <div
                   key={m.id}
-                  className="rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] p-4"
+                  className="rounded-xl border border-(--color-line) bg-card p-4"
                 >
                   <div className="mb-3 flex items-center gap-3">
                     <Avatar
@@ -779,30 +779,30 @@ export function DashboardClient({
                       size={36}
                     />
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[14px] font-medium text-[var(--color-text)]">
+                      <p className="truncate text-[14px] font-medium text-(--color-text)">
                         {m.display_name}
                       </p>
-                      <p className="text-xs text-[var(--color-text-2)]">
+                      <p className="text-xs text-(--color-text-2)">
                         {saved >= 0 ? "Guardou" : "Gastou a mais"}{" "}
                         {formatCurrency(Math.abs(saved))} este mês
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="font-mono text-[13px] font-medium text-[var(--color-text)]">
+                      <p className="font-mono text-[13px] font-medium text-(--color-text)">
                         {formatCurrency(expenses)}
                       </p>
-                      <p className="text-[10px] text-[var(--color-text-2)]">
+                      <p className="text-[10px] text-(--color-text-2)">
                         gastos
                       </p>
                     </div>
                   </div>
-                  <div className="h-1.5 overflow-hidden rounded-full bg-[var(--color-chip)]">
+                  <div className="h-1.5 overflow-hidden rounded-full bg-(--color-chip)">
                     <div
-                      className="h-full rounded-full bg-[var(--color-text)]/35 transition-all duration-300"
+                      className="h-full rounded-full bg-(--color-text)/35 transition-all duration-300"
                       style={{ width: `${Math.min(pct, 100)}%` }}
                     />
                   </div>
-                  <p className="mt-1.5 text-[10px] text-[var(--color-text-3)]">
+                  <p className="mt-1.5 text-[10px] text-(--color-text-3)">
                     {pct}% da renda comprometida
                   </p>
                 </div>
@@ -822,29 +822,29 @@ export function DashboardClient({
           linkLabel="Relatório"
           summary={byCategory[0] ? `${byCategory[0].emoji} ${byCategory[0].name}` : undefined}
         >
-          <div className="overflow-hidden rounded-[14px] border border-[var(--color-line)] bg-[var(--color-card)] px-4 py-1">
+          <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card px-4 py-1">
             {byCategory.map(({ emoji, name: catName, total, pct }, i) => (
               <div
                 key={catName}
                 className={cn(
                   "py-3",
-                  i > 0 && "border-t border-[var(--color-line)]"
+                  i > 0 && "border-t border-(--color-line)"
                 )}
               >
                 <div className="mb-1.5 flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-chip)] text-base">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-(--color-chip) text-base">
                     {emoji}
                   </span>
-                  <p className="flex-1 text-[14px] font-medium text-[var(--color-text)]">
+                  <p className="flex-1 text-[14px] font-medium text-(--color-text)">
                     {catName}
                   </p>
-                  <span className="font-mono text-[13px] font-medium text-[var(--color-text)]">
+                  <span className="font-mono text-[13px] font-medium text-(--color-text)">
                     {formatCurrency(total)}
                   </span>
                 </div>
-                <div className="ml-11 h-1 overflow-hidden rounded-full bg-[var(--color-chip)]">
+                <div className="ml-11 h-1 overflow-hidden rounded-full bg-(--color-chip)">
                   <div
-                    className="h-full rounded-full bg-[var(--color-text)]/35"
+                    className="h-full rounded-full bg-(--color-text)/35"
                     style={{ width: `${pct}%` }}
                   />
                 </div>

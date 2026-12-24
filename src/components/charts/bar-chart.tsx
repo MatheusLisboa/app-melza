@@ -42,17 +42,17 @@ export function BarChart({
     <div className={cn("space-y-3", className)}>
       <div className="flex min-h-[38px] items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
             {focused?.label ?? "—"}
           </p>
-          <p className="font-money text-[17px] text-[var(--color-text)]">
+          <p className="font-money text-[17px] text-(--color-text)">
             {formatCurrency(focused?.value ?? 0)}
           </p>
         </div>
         {hasSeries2 && focused ? (
           <div className="text-right">
-            <p className="text-[11px] text-[var(--color-text-2)]">{series2Label}</p>
-            <p className="font-money text-[14px] text-[var(--color-income)]">
+            <p className="text-[11px] text-(--color-text-2)">{series2Label}</p>
+            <p className="font-money text-[14px] text-(--color-income)">
               {formatCurrency(focused.value2 ?? 0)}
             </p>
           </div>
@@ -80,7 +80,7 @@ export function BarChart({
                   <div
                     className={cn(
                       "w-full max-w-[22px] rounded-t-md transition-all duration-300",
-                      isActive ? "bg-[var(--color-text)]" : "bg-[var(--color-text)]/25 group-hover:bg-[var(--color-text)]/40"
+                      isActive ? "bg-(--color-text)" : "bg-(--color-text)/25 group-hover:bg-(--color-text)/40"
                     )}
                     style={{ height: `${Math.max(2, (d.value / max) * 100)}%` }}
                   />
@@ -88,7 +88,7 @@ export function BarChart({
                     <div
                       className={cn(
                         "w-full max-w-[10px] rounded-t-md transition-all duration-300",
-                        isActive ? "bg-[var(--color-income)]" : "bg-[var(--color-income)]/35"
+                        isActive ? "bg-(--color-income)" : "bg-(--color-income)/35"
                       )}
                       style={{ height: `${Math.max(2, ((d.value2 ?? 0) / max) * 100)}%` }}
                     />
@@ -97,7 +97,7 @@ export function BarChart({
                 <span
                   className={cn(
                     "text-[10px] capitalize",
-                    isActive ? "font-semibold text-[var(--color-text)]" : "text-[var(--color-text-2)]"
+                    isActive ? "font-semibold text-(--color-text)" : "text-(--color-text-2)"
                   )}
                 >
                   {d.label.slice(0, 3)}

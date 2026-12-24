@@ -77,15 +77,15 @@ function NavLink({
       className={cn(
         "relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors",
         active
-          ? "bg-[var(--color-chip)] font-semibold text-[var(--color-text)]"
-          : "text-[var(--color-text-2)] hover:bg-[var(--color-chip)] hover:text-[var(--color-text)]"
+          ? "bg-(--color-chip) font-semibold text-(--color-text)"
+          : "text-(--color-text-2) hover:bg-(--color-chip) hover:text-(--color-text)"
       )}
     >
       <Icon className="h-4 w-4 shrink-0" />
       <span className="flex-1 truncate">{label}</span>
       {badge ? (
         <span
-          className="h-2 w-2 shrink-0 rounded-full bg-[var(--color-expense)]"
+          className="h-2 w-2 shrink-0 rounded-full bg-(--color-expense)"
           aria-label="Saldo pendente"
         />
       ) : null}
@@ -109,8 +109,8 @@ export function AppSidebar({
   );
 
   return (
-    <aside className="hidden h-full w-60 shrink-0 flex-col overflow-hidden border-r border-[var(--color-line)] bg-[var(--color-card)] lg:flex">
-      <div className="flex shrink-0 items-center justify-between gap-1 border-b border-[var(--color-line)] px-2 py-3">
+    <aside className="hidden h-full w-60 shrink-0 flex-col overflow-hidden border-r border-(--color-line) bg-card lg:flex">
+      <div className="flex shrink-0 items-center justify-between gap-1 border-b border-(--color-line) px-2 py-3">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <BrandMark size="sm" className="shrink-0" />
           <WorkspaceSwitcher member={member} memberships={memberships} />
@@ -133,7 +133,7 @@ export function AppSidebar({
           );
         })}
       </nav>
-      <div className="shrink-0 border-t border-[var(--color-line)] p-4">
+      <div className="shrink-0 border-t border-(--color-line) p-4">
         <div className="flex items-center gap-3">
           <MemberAvatar
             name={member.display_name}
@@ -142,10 +142,10 @@ export function AppSidebar({
             size="sm"
           />
           <div className="min-w-0">
-            <p className="truncate text-sm font-bold text-[var(--color-text)]">
+            <p className="truncate text-sm font-bold text-(--color-text)">
               {member.display_name}
             </p>
-            <p className="text-xs capitalize text-[var(--color-text-2)]">
+            <p className="text-xs capitalize text-(--color-text-2)">
               {member.role}
             </p>
           </div>
@@ -165,12 +165,12 @@ export function MobileHeader({
   return (
     <header
       className={cn(
-        "flex shrink-0 items-center justify-between gap-2 border-b border-[var(--color-line)] bg-[var(--color-card)] px-3 py-2 lg:hidden",
+        "flex shrink-0 items-center justify-between gap-2 border-b border-(--color-line) bg-card px-3 py-2 lg:hidden",
         "pt-[max(0.5rem,env(safe-area-inset-top))]"
       )}
     >
       <div className="flex min-w-0 flex-1 items-center gap-2">
-        <BrandMark size="sm" className="!h-8 !w-8 shrink-0 !rounded-[9px]" />
+        <BrandMark size="sm" className="h-8! w-8! shrink-0 rounded-[9px]!" />
         <WorkspaceSwitcher
           member={member}
           memberships={memberships}

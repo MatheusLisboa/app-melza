@@ -79,7 +79,7 @@ export function TransactionDetailClient({
     return (
       <div className="page-pad">
         <TopBar title="Detalhes" onBack={() => router.back()} />
-        <p className="mt-8 text-sm text-[var(--color-text-2)]">Carregando…</p>
+        <p className="mt-8 text-sm text-(--color-text-2)">Carregando…</p>
       </div>
     );
   }
@@ -88,11 +88,11 @@ export function TransactionDetailClient({
     return (
       <div className="page-pad">
         <TopBar title="Detalhes" onBack={() => router.back()} />
-        <div className="mt-8 rounded-xl border border-[var(--color-line)] bg-[var(--color-card)] p-4">
-          <p className="text-sm text-[var(--color-text)]">
+        <div className="mt-8 rounded-xl border border-(--color-line) bg-card p-4">
+          <p className="text-sm text-(--color-text)">
             Lançamento não encontrado
           </p>
-          <p className="mt-1 text-xs text-[var(--color-text-2)]">
+          <p className="mt-1 text-xs text-(--color-text-2)">
             {isError
               ? error instanceof Error
                 ? error.message
@@ -102,14 +102,14 @@ export function TransactionDetailClient({
           <div className="mt-3 flex gap-3">
             <button
               type="button"
-              className="text-sm text-[var(--color-text)] underline"
+              className="text-sm text-(--color-text) underline"
               onClick={() => void refetch()}
             >
               Tentar de novo
             </button>
             <button
               type="button"
-              className="text-sm text-[var(--color-text-2)] underline"
+              className="text-sm text-(--color-text-2) underline"
               onClick={() => router.push("/transactions")}
             >
               Voltar ao histórico
@@ -159,14 +159,14 @@ export function TransactionDetailClient({
 
       <div className="px-5">
         <div className="flex flex-col items-center gap-3 py-8">
-          <div className="flex h-16 w-16 items-center justify-center rounded-[10px] bg-[var(--color-chip)] text-4xl">
+          <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-(--color-chip) text-4xl">
             {isSettlement ? "🤝" : tx.category?.icon || "💸"}
           </div>
           <div className="text-center">
-            <p className="text-lg font-medium text-[var(--color-text)]">
+            <p className="text-lg font-medium text-(--color-text)">
               {tx.description}
             </p>
-            <p className="mt-0.5 text-sm text-[var(--color-text-2)]">
+            <p className="mt-0.5 text-sm text-(--color-text-2)">
               {[
                 isSettlement ? "Acerto Entre Nós" : tx.category?.name,
                 formatDate(tx.transaction_date),
@@ -183,8 +183,8 @@ export function TransactionDetailClient({
         </div>
 
         {(consumer || payer || cardOwner) && (
-          <div className="mb-4 overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-card)]">
-            <p className="px-4 pb-3 pt-4 text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+          <div className="mb-4 overflow-hidden rounded-xl border border-(--color-line) bg-card">
+            <p className="px-4 pb-3 pt-4 text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
               {isSettlement ? "Acerto" : "Atribuição"}
             </p>
             <Divider />
@@ -221,14 +221,14 @@ export function TransactionDetailClient({
                   <div className="flex items-center gap-3 px-4 py-3.5">
                     <Avatar member={row.m!} size={36} />
                     <div className="min-w-0 flex-1">
-                      <p className="text-[14px] font-medium text-[var(--color-text)]">
+                      <p className="text-[14px] font-medium text-(--color-text)">
                         {row.m!.name}
                       </p>
-                      <p className="mt-0.5 text-xs text-[var(--color-text-2)]">
+                      <p className="mt-0.5 text-xs text-(--color-text-2)">
                         {row.desc}
                       </p>
                     </div>
-                    <span className="rounded-full bg-[var(--color-chip)] px-2 py-0.5 text-xs font-medium text-[var(--color-text-2)]">
+                    <span className="rounded-full bg-(--color-chip) px-2 py-0.5 text-xs font-medium text-(--color-text-2)">
                       {row.label}
                     </span>
                   </div>
@@ -238,7 +238,7 @@ export function TransactionDetailClient({
           </div>
         )}
 
-        <div className="overflow-hidden rounded-xl border border-[var(--color-line)] bg-[var(--color-card)]">
+        <div className="overflow-hidden rounded-xl border border-(--color-line) bg-card">
           {[
             { label: "Data", value: formatDate(tx.transaction_date) },
             { label: "Categoria", value: tx.category?.name ?? "—" },
@@ -254,8 +254,8 @@ export function TransactionDetailClient({
           ].map((row, i, arr) => (
             <div key={row.label}>
               <div className="flex items-center justify-between px-4 py-3.5">
-                <p className="text-sm text-[var(--color-text-2)]">{row.label}</p>
-                <p className="text-sm font-medium text-[var(--color-text)]">
+                <p className="text-sm text-(--color-text-2)">{row.label}</p>
+                <p className="text-sm font-medium text-(--color-text)">
                   {row.value}
                 </p>
               </div>

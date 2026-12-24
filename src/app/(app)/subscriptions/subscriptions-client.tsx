@@ -272,7 +272,7 @@ export function SubscriptionsClient({ member }: { member: WorkspaceMember }) {
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h1 className="text-page-title">Contas fixas</h1>
-          <p className="mt-0.5 text-sm text-[var(--color-text-2)]">
+          <p className="mt-0.5 text-sm text-(--color-text-2)">
             Energia, água, IPVA, assinaturas e receitas que se repetem.
           </p>
         </div>
@@ -281,7 +281,7 @@ export function SubscriptionsClient({ member }: { member: WorkspaceMember }) {
         </Btn>
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-[var(--color-chip)] p-1">
+      <div className="mt-4 grid grid-cols-2 gap-1 rounded-xl bg-(--color-chip) p-1">
         {(
           [
             ["month", "Por mês"],
@@ -294,7 +294,7 @@ export function SubscriptionsClient({ member }: { member: WorkspaceMember }) {
             onClick={() => setView(v)}
             className={cn(
               "rounded-lg py-2 text-[13px] font-medium transition-colors",
-              view === v ? "bg-[var(--color-card)] text-[var(--color-text)] shadow-sm" : "text-[var(--color-text-2)]"
+              view === v ? "bg-card text-(--color-text) shadow-xs" : "text-(--color-text-2)"
             )}
           >
             {label}
@@ -321,7 +321,7 @@ export function SubscriptionsClient({ member }: { member: WorkspaceMember }) {
           <MonthSwitcher month={month} onChange={setMonth} className="mt-4" />
 
           {/* Resumo do mês */}
-          <div className="mt-4 rounded-2xl bg-[var(--color-hero)] p-4 text-[var(--color-hero-fg)]">
+          <div className="mt-4 rounded-2xl bg-(--color-hero) p-4 text-(--color-hero-fg)">
             <div className="flex items-end justify-between gap-3">
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-wider text-white/60">
@@ -332,7 +332,7 @@ export function SubscriptionsClient({ member }: { member: WorkspaceMember }) {
                 </p>
               </div>
               {summary.overdue > 0 ? (
-                <span className="rounded-full bg-[var(--color-expense)] px-2.5 py-1 text-[11px] font-semibold text-white">
+                <span className="rounded-full bg-(--color-expense) px-2.5 py-1 text-[11px] font-semibold text-white">
                   {summary.overdue} atrasada{summary.overdue > 1 ? "s" : ""}
                 </span>
               ) : null}
@@ -375,36 +375,36 @@ export function SubscriptionsClient({ member }: { member: WorkspaceMember }) {
               actionsFor={actionsFor}
             />
           ) : null}
-          <p className="mt-4 text-center text-[11px] text-[var(--color-text-3)] lg:hidden">
+          <p className="mt-4 text-center text-[11px] text-(--color-text-3) lg:hidden">
             Dica: arraste uma linha para a esquerda para editar ou pular.
           </p>
         </>
       ) : (
         <>
           <div className="mt-4 grid grid-cols-2 gap-2.5">
-            <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)] p-3.5">
-              <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">Custo fixo / mês</p>
-              <p className="mt-1 font-money text-[18px] text-[var(--color-text)]">≈ {formatCurrency(fixedMonthly.out)}</p>
+            <div className="rounded-2xl border border-(--color-line) bg-card p-3.5">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">Custo fixo / mês</p>
+              <p className="mt-1 font-money text-[18px] text-(--color-text)">≈ {formatCurrency(fixedMonthly.out)}</p>
             </div>
-            <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)] p-3.5">
-              <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">Receita fixa / mês</p>
-              <p className="mt-1 font-money text-[18px] text-[var(--color-income)]">≈ {formatCurrency(fixedMonthly.inc)}</p>
+            <div className="rounded-2xl border border-(--color-line) bg-card p-3.5">
+              <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">Receita fixa / mês</p>
+              <p className="mt-1 font-money text-[18px] text-(--color-income)">≈ {formatCurrency(fixedMonthly.inc)}</p>
             </div>
           </div>
 
           {groups.map((g) => (
             <section key={g.key} className="mt-6">
-              <h2 className="mb-2 text-[13px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+              <h2 className="mb-2 text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
                 {g.title}
               </h2>
-              <ul className="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)]">
+              <ul className="overflow-hidden rounded-2xl border border-(--color-line) bg-card">
                 {g.items.map((r, i) => {
                   const paid = history?.get(r.id) ?? [];
                   const spark = paid.slice(0, 12).map((p) => p.amount).reverse();
                   const expected = expectedOccurrenceAmount(r, history);
                   const total = r.installments_total ?? 1;
                   return (
-                    <li key={r.id} className={cn(i > 0 && "border-t border-[var(--color-line)]")}>
+                    <li key={r.id} className={cn(i > 0 && "border-t border-(--color-line)")}>
                       <SwipeRow actions={manageActions(r)}>
                         <button
                           type="button"
@@ -414,12 +414,12 @@ export function SubscriptionsClient({ member }: { member: WorkspaceMember }) {
                           }}
                           className={cn("flex w-full items-center gap-3 px-4 py-3.5 text-left", !r.is_active && "opacity-60")}
                         >
-                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--color-chip)] text-lg">
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-(--color-chip) text-lg">
                             {r.icon ?? "🧾"}
                           </span>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-[15px] font-medium text-[var(--color-text)]">{r.name}</span>
-                            <span className="block truncate text-[12px] text-[var(--color-text-2)]">
+                            <span className="block truncate text-[15px] font-medium text-(--color-text)">{r.name}</span>
+                            <span className="block truncate text-[12px] text-(--color-text-2)">
                               {CYCLE_LABEL[r.billing_cycle]}
                               {total > 1 ? ` · ${total}x` : ""}
                               {r.amount_type === "estimated" ? " · varia" : ""}
@@ -430,7 +430,7 @@ export function SubscriptionsClient({ member }: { member: WorkspaceMember }) {
                             <span
                               className={cn(
                                 "font-money text-[15px]",
-                                r.flow === "income" ? "text-[var(--color-income)]" : "text-[var(--color-text)]"
+                                r.flow === "income" ? "text-(--color-income)" : "text-(--color-text)"
                               )}
                             >
                               {formatCurrency(expected)}
@@ -445,7 +445,7 @@ export function SubscriptionsClient({ member }: { member: WorkspaceMember }) {
               </ul>
             </section>
           ))}
-          <p className="mt-4 text-center text-[11px] text-[var(--color-text-3)] lg:hidden">
+          <p className="mt-4 text-center text-[11px] text-(--color-text-3) lg:hidden">
             Arraste para a esquerda para pausar ou excluir.
           </p>
         </>
@@ -480,13 +480,13 @@ export function SubscriptionsClient({ member }: { member: WorkspaceMember }) {
 const STATUS_STYLE: Record<RecurringStatus, { label: (r: MonthRow, today: string) => string; className: string }> = {
   overdue: {
     label: (r, t) => relativeDue(r.date, t),
-    className: "text-[var(--color-expense)] font-medium",
+    className: "text-(--color-expense) font-medium",
   },
-  today: { label: () => "vence hoje", className: "text-[var(--color-warning)] font-medium" },
-  soon: { label: (r, t) => relativeDue(r.date, t), className: "text-[var(--color-text)]" },
-  upcoming: { label: (r) => `vence ${shortDate(r.date)}`, className: "text-[var(--color-text-2)]" },
-  paid: { label: (r) => `pago ${shortDate(r.date)}`, className: "text-[var(--color-income)]" },
-  inactive: { label: () => "pausada", className: "text-[var(--color-text-3)]" },
+  today: { label: () => "vence hoje", className: "text-(--color-warning) font-medium" },
+  soon: { label: (r, t) => relativeDue(r.date, t), className: "text-(--color-text)" },
+  upcoming: { label: (r) => `vence ${shortDate(r.date)}`, className: "text-(--color-text-2)" },
+  paid: { label: (r) => `pago ${shortDate(r.date)}`, className: "text-(--color-income)" },
+  inactive: { label: () => "pausada", className: "text-(--color-text-3)" },
 };
 
 function RowList({
@@ -506,34 +506,34 @@ function RowList({
 }) {
   return (
     <section className="mt-6">
-      <h2 className="mb-2 text-[13px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">{title}</h2>
+      <h2 className="mb-2 text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">{title}</h2>
       {rows.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-[var(--color-line)] px-4 py-5 text-sm text-[var(--color-text-2)]">
+        <p className="rounded-2xl border border-dashed border-(--color-line) px-4 py-5 text-sm text-(--color-text-2)">
           {emptyText}
         </p>
       ) : (
-        <ul className="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)]">
+        <ul className="overflow-hidden rounded-2xl border border-(--color-line) bg-card">
           {rows.map((row, i) => {
             const r = row.recurring;
             const isIncome = r.flow === "income";
             const st = STATUS_STYLE[row.status];
             return (
-              <li key={row.key} className={cn(i > 0 && "border-t border-[var(--color-line)]")}>
+              <li key={row.key} className={cn(i > 0 && "border-t border-(--color-line)")}>
                 <SwipeRow actions={actionsFor(r, row.payable)} disabled={row.status === "paid"}>
                   <div className="flex items-center gap-3 px-4 py-3">
                     <span
                       className={cn(
                         "flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-lg",
-                        row.status === "paid" ? "bg-[var(--color-income)]/12" : "bg-[var(--color-chip)]"
+                        row.status === "paid" ? "bg-(--color-income)/12" : "bg-(--color-chip)"
                       )}
                     >
-                      {row.status === "paid" ? <Check className="h-5 w-5 text-[var(--color-income)]" /> : r.icon ?? "🧾"}
+                      {row.status === "paid" ? <Check className="h-5 w-5 text-(--color-income)" /> : r.icon ?? "🧾"}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[15px] font-medium text-[var(--color-text)]">
+                      <p className="truncate text-[15px] font-medium text-(--color-text)">
                         {r.name}
                         {row.installmentsTotal && row.installmentsTotal > 1 ? (
-                          <span className="ml-1.5 text-[12px] font-normal text-[var(--color-text-2)]">
+                          <span className="ml-1.5 text-[12px] font-normal text-(--color-text-2)">
                             {row.installment}/{row.installmentsTotal}
                           </span>
                         ) : null}
@@ -541,7 +541,7 @@ function RowList({
                       <p className={cn("truncate text-[12px]", st.className)}>
                         {st.label(row, today)}
                         {row.status !== "paid" && r.amount_type === "estimated" ? (
-                          <span className="text-[var(--color-text-2)]"> · estimado</span>
+                          <span className="text-(--color-text-2)"> · estimado</span>
                         ) : null}
                       </p>
                     </div>
@@ -549,7 +549,7 @@ function RowList({
                       <span
                         className={cn(
                           "font-money text-[15px]",
-                          isIncome ? "text-[var(--color-income)]" : "text-[var(--color-text)]",
+                          isIncome ? "text-(--color-income)" : "text-(--color-text)",
                           row.status === "paid" && "opacity-70"
                         )}
                       >
@@ -560,7 +560,7 @@ function RowList({
                         <button
                           type="button"
                           onClick={() => onPay(r)}
-                          className="pressable touch-target inline-flex h-9 items-center rounded-full bg-[var(--color-ink)] px-3.5 text-[13px] font-semibold text-white dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
+                          className="pressable touch-target inline-flex h-9 items-center rounded-full bg-(--color-ink) px-3.5 text-[13px] font-semibold text-white dark:bg-(--color-pearl) dark:text-(--color-ink)"
                         >
                           {isIncome ? "Recebi" : "Paguei"}
                         </button>

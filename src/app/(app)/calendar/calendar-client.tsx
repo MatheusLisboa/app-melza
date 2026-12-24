@@ -30,11 +30,11 @@ interface CalEvent {
 }
 
 const DOT: Record<EventKind, string> = {
-  bill: "bg-[var(--color-text)]",
-  income: "bg-[var(--color-income)]",
-  card_due: "bg-[var(--color-expense)]",
-  card_close: "bg-[var(--color-text-3)]",
-  paid: "bg-[var(--color-income)]/50",
+  bill: "bg-(--color-text)",
+  income: "bg-(--color-income)",
+  card_due: "bg-(--color-expense)",
+  card_close: "bg-(--color-text-3)",
+  paid: "bg-(--color-income)/50",
 };
 
 const WEEKDAYS = ["D", "S", "T", "Q", "Q", "S", "S"];
@@ -159,27 +159,27 @@ export function CalendarClient({ member }: { member: WorkspaceMember }) {
   return (
     <div className="page-enter page-pad pb-28 md:px-6">
       <h1 className="text-page-title">Calendário</h1>
-      <p className="mt-0.5 text-sm text-[var(--color-text-2)]">
+      <p className="mt-0.5 text-sm text-(--color-text-2)">
         Vencimentos, faturas e receitas num lugar só.
       </p>
 
       <MonthSwitcher month={month} onChange={changeMonth} className="mt-4" />
 
       <div className="mt-3 grid grid-cols-2 gap-2.5">
-        <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)] p-3">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+        <div className="rounded-2xl border border-(--color-line) bg-card p-3">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
             {isCurrent ? "A pagar até o fim" : "Previsto a pagar"}
           </p>
-          <p className="mt-0.5 font-money text-[16px] text-[var(--color-text)]">{formatCurrency(monthOut)}</p>
+          <p className="mt-0.5 font-money text-[16px] text-(--color-text)">{formatCurrency(monthOut)}</p>
         </div>
-        <div className="rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)] p-3">
-          <p className="text-[11px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+        <div className="rounded-2xl border border-(--color-line) bg-card p-3">
+          <p className="text-[11px] font-medium uppercase tracking-wider text-(--color-text-2)">
             {isCurrent ? "Fim do mês" : "A receber"}
           </p>
           <p
             className={cn(
               "mt-0.5 font-money text-[16px]",
-              isCurrent && projection.projectedBalance < 0 ? "text-[var(--color-expense)]" : isCurrent ? "text-[var(--color-text)]" : "text-[var(--color-income)]"
+              isCurrent && projection.projectedBalance < 0 ? "text-(--color-expense)" : isCurrent ? "text-(--color-text)" : "text-(--color-income)"
             )}
           >
             {formatCurrency(isCurrent ? projection.projectedBalance : monthIn)}
@@ -189,11 +189,11 @@ export function CalendarClient({ member }: { member: WorkspaceMember }) {
 
       <div
         {...swipe}
-        className="mt-3 rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)] p-2"
+        className="mt-3 rounded-2xl border border-(--color-line) bg-card p-2"
       >
         <div className="grid grid-cols-7 pb-1">
           {WEEKDAYS.map((d, i) => (
-            <span key={i} className="py-1 text-center text-[11px] font-medium text-[var(--color-text-3)]">
+            <span key={i} className="py-1 text-center text-[11px] font-medium text-(--color-text-3)">
               {d}
             </span>
           ))}
@@ -214,13 +214,13 @@ export function CalendarClient({ member }: { member: WorkspaceMember }) {
                 className={cn(
                   "flex aspect-square flex-col items-center justify-center gap-1 rounded-xl text-[14px] transition-colors",
                   isSel
-                    ? "bg-[var(--color-ink)] text-white dark:bg-[var(--color-pearl)] dark:text-[var(--color-ink)]"
+                    ? "bg-(--color-ink) text-white dark:bg-(--color-pearl) dark:text-(--color-ink)"
                     : isToday
-                      ? "bg-[var(--color-chip)] font-semibold text-[var(--color-text)]"
+                      ? "bg-(--color-chip) font-semibold text-(--color-text)"
                       : iso < today
-                        ? "text-[var(--color-text-3)]"
-                        : "text-[var(--color-text)] hover:bg-[var(--color-chip)]",
-                  negative && !isSel && "ring-1 ring-inset ring-[var(--color-expense)]/40"
+                        ? "text-(--color-text-3)"
+                        : "text-(--color-text) hover:bg-(--color-chip)",
+                  negative && !isSel && "ring-1 ring-inset ring-(--color-expense)/40"
                 )}
                 aria-label={`${Number(iso.slice(8))}, ${evs.length} eventos`}
               >
@@ -234,7 +234,7 @@ export function CalendarClient({ member }: { member: WorkspaceMember }) {
             );
           })}
         </div>
-        <div className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 border-t border-[var(--color-line)] pt-2 text-[11px] text-[var(--color-text-2)]">
+        <div className="mt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 border-t border-(--color-line) pt-2 text-[11px] text-(--color-text-2)">
           <Legend className={DOT.bill} label="Conta" />
           <Legend className={DOT.income} label="Receita" />
           <Legend className={DOT.card_due} label="Vence fatura" />
@@ -243,27 +243,27 @@ export function CalendarClient({ member }: { member: WorkspaceMember }) {
       </div>
 
       <section className="mt-5">
-        <h2 className="mb-2 text-[13px] font-medium uppercase tracking-wider text-[var(--color-text-2)]">
+        <h2 className="mb-2 text-[13px] font-medium uppercase tracking-wider text-(--color-text-2)">
           {new Date(selected + "T12:00:00").toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}
         </h2>
         {dayEvents.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-[var(--color-line)] px-4 py-5 text-sm text-[var(--color-text-2)]">
+          <p className="rounded-2xl border border-dashed border-(--color-line) px-4 py-5 text-sm text-(--color-text-2)">
             Nada neste dia.
           </p>
         ) : (
-          <ul className="overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[var(--color-card)]">
+          <ul className="overflow-hidden rounded-2xl border border-(--color-line) bg-card">
             {dayEvents.map((e, i) => (
-              <li key={e.key} className={cn(i > 0 && "border-t border-[var(--color-line)]")}>
-                <Link href={e.href} className="flex items-center gap-3 px-4 py-3 hover:bg-[var(--color-chip)]">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--color-chip)] text-base">
+              <li key={e.key} className={cn(i > 0 && "border-t border-(--color-line)")}>
+                <Link href={e.href} className="flex items-center gap-3 px-4 py-3 hover:bg-(--color-chip)">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-(--color-chip) text-base">
                     {e.icon}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-[var(--color-text)]">{e.label}</span>
+                  <span className="min-w-0 flex-1 truncate text-[14px] font-medium text-(--color-text)">{e.label}</span>
                   {e.amount != null ? (
                     <span
                       className={cn(
                         "font-money text-[14px]",
-                        e.kind === "income" ? "text-[var(--color-income)]" : e.kind === "paid" ? "text-[var(--color-text-2)]" : "text-[var(--color-text)]"
+                        e.kind === "income" ? "text-(--color-income)" : e.kind === "paid" ? "text-(--color-text-2)" : "text-(--color-text)"
                       )}
                     >
                       {e.kind === "income" ? "+" : ""}
@@ -276,9 +276,9 @@ export function CalendarClient({ member }: { member: WorkspaceMember }) {
           </ul>
         )}
         {balanceByDay?.get(selected) != null ? (
-          <p className="mt-2 text-center text-[12px] text-[var(--color-text-2)]">
+          <p className="mt-2 text-center text-[12px] text-(--color-text-2)">
             Saldo previsto ao fim do dia:{" "}
-            <span className={cn("font-medium", balanceByDay.get(selected)! < 0 ? "text-[var(--color-expense)]" : "text-[var(--color-text)]")}>
+            <span className={cn("font-medium", balanceByDay.get(selected)! < 0 ? "text-(--color-expense)" : "text-(--color-text)")}>
               {formatCurrency(balanceByDay.get(selected)!)}
             </span>
           </p>

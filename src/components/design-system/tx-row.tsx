@@ -61,19 +61,19 @@ export function TxRow({
     type === "income" ? "+" : type === "expense" ? "−" : "";
   const valueColor =
     type === "income"
-      ? "text-[var(--color-income)]"
+      ? "text-(--color-income)"
       : type === "expense"
-        ? "text-[var(--color-expense)]"
-        : "text-[var(--color-text-2)]";
+        ? "text-(--color-expense)"
+        : "text-(--color-text-2)";
 
   const content = (
     <>
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-icon)] text-[13px] font-bold text-white">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-(--color-icon) text-[13px] font-bold text-white">
         {iconLabel}
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          <span className="truncate text-sm font-semibold text-[var(--color-text)]">
+          <span className="truncate text-sm font-semibold text-(--color-text)">
             {title}
           </span>
           {pending && (
@@ -97,7 +97,7 @@ export function TxRow({
           />
         )}
         {(!showTrio || allSame) && meta ? (
-          <span className="text-xs text-[var(--color-text-2)]">{meta}</span>
+          <span className="text-xs text-(--color-text-2)">{meta}</span>
         ) : null}
       </div>
       <span
@@ -116,8 +116,8 @@ export function TxRow({
     "flex w-full items-center gap-3 px-4 py-3 text-left transition-all duration-200",
     embedded
       ? "rounded-none border-0 bg-transparent"
-      : "mb-1.5 rounded-xl border border-[var(--color-line)] bg-[var(--color-card)] shadow-card dark:shadow-card-dark hover:shadow-card-hover dark:hover:shadow-card-hover-dark",
-    !embedded && "hover:bg-[var(--color-chip)]",
+      : "mb-1.5 rounded-xl border border-(--color-line) bg-card shadow-card dark:shadow-card-dark hover:shadow-card-hover dark:hover:shadow-card-hover-dark",
+    !embedded && "hover:bg-(--color-chip)",
     onClick && !embedded && "pressable-subtle cursor-pointer",
     className
   );

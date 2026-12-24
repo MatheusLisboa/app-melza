@@ -13,9 +13,9 @@ export interface SwipeAction {
 }
 
 const TONE: Record<NonNullable<SwipeAction["tone"]>, string> = {
-  default: "bg-[var(--color-graphite)] text-white",
-  danger: "bg-[var(--color-expense)] text-white",
-  success: "bg-[var(--color-income)] text-white",
+  default: "bg-(--color-graphite) text-white",
+  danger: "bg-(--color-expense) text-white",
+  success: "bg-(--color-income) text-white",
 };
 
 const ACTION_W = 76;
@@ -66,7 +66,7 @@ export function SwipeRow({
         ))}
       </div>
       <div
-        className={cn("relative bg-[var(--color-card)]", !dragging && "transition-transform duration-200 ease-out")}
+        className={cn("relative bg-card", !dragging && "transition-transform duration-200 ease-out")}
         style={{ transform: `translateX(${dx}px)`, touchAction: "pan-y" }}
         onTouchStart={(e) => {
           const t = e.touches[0];

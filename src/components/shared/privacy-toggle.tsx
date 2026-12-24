@@ -20,7 +20,7 @@ export function PrivacyToggle({ className }: { className?: string }) {
       aria-label={hidden ? "Mostrar valores" : "Esconder valores"}
       title={hidden ? "Mostrar valores" : "Esconder valores"}
       className={cn(
-        "touch-target pressable inline-flex h-11 w-11 items-center justify-center rounded-full text-[var(--color-text-2)] hover:bg-[var(--color-chip)] hover:text-[var(--color-text)]",
+        "touch-target pressable inline-flex h-11 w-11 items-center justify-center rounded-full text-(--color-text-2) hover:bg-(--color-chip) hover:text-(--color-text)",
         className
       )}
     >

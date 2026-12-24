@@ -50,8 +50,8 @@ const DialogContent = React.forwardRef<
         // Mobile-first: bottom sheet
         "fixed inset-x-0 bottom-0 z-50 flex w-full flex-col",
         "max-h-[min(94dvh,100%)] overflow-hidden",
-        "rounded-t-[22px] border border-b-0 border-[var(--color-line)]",
-        "bg-[var(--color-modal)] p-0 text-[var(--color-text)]",
+        "rounded-t-[22px] border border-b-0 border-(--color-line)",
+        "bg-(--color-modal) p-0 text-(--color-text)",
         "shadow-[0_-8px_40px_rgba(0,0,0,0.18)]",
         "duration-300",
         "data-[state=open]:animate-in data-[state=closed]:animate-out",
@@ -61,7 +61,7 @@ const DialogContent = React.forwardRef<
         "sm:inset-x-auto sm:bottom-auto sm:left-[50%] sm:top-[50%]",
         "sm:max-h-[min(90vh,860px)] sm:w-full sm:max-w-lg",
         "sm:translate-x-[-50%] sm:translate-y-[-50%]",
-        "sm:rounded-[20px] sm:border sm:border-[var(--color-line)] sm:p-0",
+        "sm:rounded-3xl sm:border sm:border-(--color-line) sm:p-0",
         "sm:shadow-modal",
         "sm:data-[state=closed]:slide-out-to-left-1/2 sm:data-[state=closed]:slide-out-to-top-[48%]",
         "sm:data-[state=open]:slide-in-from-left-1/2 sm:data-[state=open]:slide-in-from-top-[48%]",
@@ -72,7 +72,7 @@ const DialogContent = React.forwardRef<
     >
       {children}
       {!hideClose && (
-        <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-chip)] text-[var(--color-text-2)] transition-colors hover:text-[var(--color-text)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-line)] sm:right-4 sm:top-4">
+        <DialogPrimitive.Close className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-(--color-chip) text-(--color-text-2) transition-colors hover:text-(--color-text) focus:outline-hidden focus-visible:ring-2 focus-visible:ring-(--color-line) sm:right-4 sm:top-4">
           <X className="h-4 w-4" />
           <span className="sr-only">Fechar</span>
         </DialogPrimitive.Close>
@@ -117,7 +117,7 @@ const DialogTitle = React.forwardRef<
   <DialogPrimitive.Title
     ref={ref}
     className={cn(
-      "text-[17px] font-semibold leading-none tracking-tight text-[var(--color-text)]",
+      "text-[17px] font-semibold leading-none tracking-tight text-(--color-text)",
       className
     )}
     {...props}
@@ -131,7 +131,7 @@ const DialogDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Description
     ref={ref}
-    className={cn("text-sm text-[var(--color-text-2)]", className)}
+    className={cn("text-sm text-(--color-text-2)", className)}
     {...props}
   />
 ))
