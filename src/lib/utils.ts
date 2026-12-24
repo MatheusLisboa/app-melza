@@ -21,11 +21,11 @@ const twMerge = extendTailwindMerge({
   extend: {
     theme: {
       text: [...MELZA_TEXT_SIZES],
-      radius: ["4xl"],
+      radius: ["4xl", "5xl"],
     },
     classGroups: {
       // glass/glass-thin definem o fundo: substituem bg-* anteriores
-      "bg-color": ["glass", "glass-thin"],
+      "bg-color": ["glass", "glass-thin", "glass-menu"],
     },
   },
 })

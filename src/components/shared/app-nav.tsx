@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { QuickSearch } from "@/components/shared/quick-search";
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -182,7 +183,8 @@ export function MobileHeader({
         />
       </div>
       <div className="flex shrink-0 items-center gap-1.5">
-        {/* Chat já está na barra inferior — aqui fica o modo discreto */}
+        {/* Chat já está na barra inferior — aqui ficam busca e modo discreto */}
+        <QuickSearch member={member} />
         <PrivacyToggle />
         <ThemeToggle />
         <Link href="/settings" aria-label="Perfil" className="pressable">

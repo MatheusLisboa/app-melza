@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams } from "next/navigation";
+import { Segmented } from "@/components/design-system/segmented";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Eye, Search, SlidersHorizontal, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -85,7 +86,7 @@ export function TransactionsPageClient({ member }: { member: WorkspaceMember }) 
     toast.success("Lançamento excluído");
     invalidateFinanceQueries(qc);
   }
-  const [createOpen, setCreateOpen] = useState(false);
+  const [createOpen, setCreateOpen] = useState(() => params.get("new") === "1");
 
   const { data: cards = [] } = useCards(member.workspace_id);
   const activeCards = useMemo(
@@ -232,33 +233,7 @@ export function TransactionsPageClient({ member }: { member: WorkspaceMember }) 
           icon={<Search size={15} />}
         />
 
-        <div className="flex gap-2">
-          {tabs.map((tab) => {
-            const active = filter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setFilter(tab.id)}
-                className={cn(
-                  "rounded-full px-3.5 py-1.5 text-footnote font-medium transition-all",
-                  !active && "bg-(--color-chip) text-(--color-text-2)"
-                )}
-                style={
-                  active
-                    ? {
-                        background: `${accent.color}25`,
-                        color: accent.color,
-                        border: `1px solid ${accent.color}45`,
-                      }
-                    : { border: "1px solid transparent" }
-                }
-              >
-                {tab.label}
-              </button>
-            );
-          })}
-        </div>
+        <Segmented options={tabs} value={filter} onChange={setFilter} ariaLabel="Tipo de lançamento" />
 
         {showFilters && (
           <div className="grid gap-3 rounded-2xl border border-(--color-fog) bg-card/40 p-4 sm:grid-cols-2 lg:grid-cols-3">

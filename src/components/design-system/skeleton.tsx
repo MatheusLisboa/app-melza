@@ -12,7 +12,7 @@ export function DsSkeleton({
   return (
     <div
       className={cn(
-        "animate-pulse rounded-lg bg-foreground/6",
+        "skeleton-shimmer rounded-lg",
         h,
         w,
         className

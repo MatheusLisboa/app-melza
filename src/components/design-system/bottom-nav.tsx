@@ -243,7 +243,7 @@ export function BottomNav({
       <Sheet open={moreOpen} onOpenChange={setMoreOpen}>
         <SheetContent
           side="bottom"
-          className="glass glass-edge rounded-t-4xl border-x-0 border-b-0 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:hidden"
+          className="glass-menu glass-edge inset-x-2 bottom-2 rounded-5xl border pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:hidden"
         >
           <SheetHeader className="text-left">
             <SheetTitle className="text-(--color-text)">

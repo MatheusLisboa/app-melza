@@ -2,7 +2,7 @@
 
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { formatCurrency } from "@/lib/utils/format";
-import { useCountUp } from "@/lib/hooks/use-count-up";
+import { NumberRoll } from "@/components/design-system/number-roll";
 import { cn } from "@/lib/utils";
 import type { CategorySpend } from "@/lib/finance/spending";
 
@@ -32,7 +32,6 @@ export function SpendingHero({
   loading?: boolean;
   className?: string;
 }) {
-  const animated = useCountUp(total);
   const delta =
     prevTotal != null && prevTotal > 0 ? Math.round(((total - prevTotal) / prevTotal) * 100) : null;
   const top = categories.slice(0, 5);
@@ -41,10 +40,11 @@ export function SpendingHero({
   return (
     <section
       className={cn(
-        "relative overflow-hidden rounded-3xl bg-(--color-hero) px-5 pb-5 pt-5 text-(--color-hero-fg) shadow-card dark:shadow-card-dark",
+        "hero-glow glass-edge relative overflow-hidden rounded-3xl bg-(--color-hero) px-5 pb-5 pt-5 text-(--color-hero-fg) shadow-card dark:shadow-card-dark",
         className
       )}
       aria-label={`Gastos de ${monthName}`}
+      style={{ ["--glow" as string]: top[0]?.color ?? "var(--color-silver)" }}
     >
       <div
         className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full opacity-[0.06]"
@@ -74,7 +74,7 @@ export function SpendingHero({
         <div className="relative mt-3 h-10 w-52 animate-pulse rounded-lg bg-white/10" />
       ) : (
         <p className="relative mt-2 font-mono text-display-lg font-extrabold leading-none tracking-tight">
-          {formatCurrency(animated)}
+          <NumberRoll value={total} />
         </p>
       )}
       <p className="relative mt-1.5 text-footnote text-(--color-silver)">

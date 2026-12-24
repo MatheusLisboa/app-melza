@@ -15,7 +15,8 @@ Fonte da verdade: `.cursor/melza-design-system.md`
 Tokens CSS: `var(--color-*)` ou classes `melza-*` / hex explícitos do DS.
 
 ## Proibido
-- Roxo, indigo, violeta, azul de marca, gradientes, glow
+- Roxo, indigo, violeta, azul de marca como cor de interface
+- Gradientes em botões, cards e texto
 - Fundo de página escuro (`zinc-900`, `gray-950`, `#0a0a0a`)
 - Verde/vermelho como fundo de botão ou card
 
@@ -32,3 +33,9 @@ Tokens CSS: `var(--color-*)` ou classes `melza-*` / hex explícitos do DS.
 - Cantos: `rounded-sm|md|lg|xl|2xl|3xl|4xl|full`. Nunca `rounded-[Npx]`.
 - Vidro (`glass`, `glass-thin`, `glass-edge`) só na moldura fixa (barra inferior, troca de mês, painéis). Nunca atrás de valores.
 - Formulários: importe de `@/components/design-system/form`.
+
+## Brilho, painéis e movimento (liberado com moderação, 2026-12-24)
+- Brilho (`hero-glow`): só um por tela, dentro do hero, na cor da maior categoria, opacidade baixa (`--glow-opacity`).
+- Painéis e diálogos flutuam (`inset-x-2 bottom-2`, `rounded-5xl`, `glass-edge`); o conteúdo deles é sólido (`--color-modal`).
+- Menus, selects e avisos: `glass-menu`. Abas: `Segmented` (pílula com mola).
+- Movimento: `ease-(--ease-spring)` / `--ease-out-expo`; números com `NumberRoll`; skeleton com brilho. Sempre respeitar `prefers-reduced-motion`.

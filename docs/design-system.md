@@ -146,6 +146,17 @@ Utilitários em `globals.css`: `glass` (barra inferior, painel "Mais"), `glass-t
 - Sem `backdrop-filter`, ou com "reduzir transparência" no sistema, vira superfície sólida (`--glass-solid`).
 - Tokens por tema: `--glass-bg`, `--glass-bg-thin`, `--glass-border`, `--glass-highlight`, `--glass-shadow`.
 
+## Painéis, menus e movimento
+
+- **Painéis suspensos:** `DrawerContent` e `DialogContent` flutuam a 8px das bordas, com `rounded-5xl` (32px) e `glass-edge`. O fundo escurece e desfoca de leve.
+- **Menus, selects e avisos:** `glass-menu` (vidro mais denso, para texto pequeno).
+- **Abas:** `Segmented` (`@/components/design-system`), com a pílula deslizando com mola.
+- **Números:** `NumberRoll` faz os dígitos que mudam entrarem rolando.
+- **Skeleton:** `skeleton-shimmer` (brilho passando).
+- **Brilho:** `hero-glow` só no hero, com `--glow` na cor da maior categoria. No máximo um por tela.
+- **Busca rápida:** botão de lupa no topo ou ⌘K / Ctrl+K (`components/shared/quick-search.tsx`).
+- Tudo respeita `prefers-reduced-motion` e `prefers-reduced-transparency`.
+
 ## Formulários
 
 Um só módulo: `@/components/design-system/form` — `Input`, `Textarea`, `Label`, `Field`, `Select*`.
@@ -383,3 +394,4 @@ Accent de workspace: `workspaceAccent()` em `lib/utils/workspace.ts` (PERSONAL/C
 | 2026-07-14 | MCP Make | Extração SoT documentada |
 | 2026-07-14 | MCP Make | Primitivos Make implementados em `design-system/`; BottomNav Make no shell mobile |
 | 2026-12-24 | Código | Tailwind 4; escala tipográfica e de cantos nomeada; Liquid Glass na moldura; formulários unificados; vitrine `/design-system` |
+| 2026-12-24 | Código | Painéis suspensos, glass-menu, Segmented, NumberRoll, shimmer, hero-glow, busca rápida |

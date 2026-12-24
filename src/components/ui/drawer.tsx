@@ -40,12 +40,12 @@ const DrawerContent = React.forwardRef<
     <DrawerPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed inset-x-0 bottom-0 z-50 mt-24 flex max-h-[min(94dvh,100%)] flex-col rounded-t-3xl border border-(--color-line) bg-card outline-hidden",
+        "glass-edge fixed inset-x-2 bottom-2 z-50 mt-24 flex max-h-[min(calc(94dvh-0.5rem),100%)] flex-col rounded-5xl border border-(--glass-border) bg-(--color-modal) shadow-(--glass-shadow) outline-hidden",
         className
       )}
       {...props}
     >
-      <div className="mx-auto mt-3 h-1 w-10 shrink-0 rounded-full bg-(--color-line)" />
+      <div className="mx-auto mt-2.5 h-1.5 w-11 shrink-0 rounded-full bg-(--color-text-3)/35" />
       {children}
     </DrawerPrimitive.Content>
   </DrawerPortal>

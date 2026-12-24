@@ -11,7 +11,7 @@ import { formatCurrency } from "@/lib/utils/format";
 import { cn } from "@/lib/utils";
 
 /* ── Dados fictícios ─────────────────────────────────────────────── */
-const C = {
+export const C = {
   lanche: { name: "Lanches e delivery", icon: "🍔", color: "#F59E0B" },
   lazer: { name: "Lazer", icon: "🎬", color: "#8B5CF6" },
   mercado: { name: "Mercado", icon: "🛒", color: "#10B981" },
@@ -59,7 +59,7 @@ const RECENT = [
 const DAYS = groupByDay(RECENT, TODAY);
 
 /* ── Moldura de celular ──────────────────────────────────────────── */
-function Phone({ dark, label, scroll = 0, children }: { dark: boolean; label: string; scroll?: number; children: ReactNode }) {
+export function Phone({ dark, label, scroll = 0, children, overlay }: { dark: boolean; label: string; scroll?: number; children: ReactNode; overlay?: ReactNode }) {
   return (
     <figure className="flex flex-col items-center gap-2">
       <figcaption className="text-sm font-semibold text-neutral-700">{label}</figcaption>
@@ -85,6 +85,7 @@ function Phone({ dark, label, scroll = 0, children }: { dark: boolean; label: st
           <div className="absolute inset-x-0 bottom-0 z-40 [&_nav]:absolute! [&_nav]:flex!">
             <BottomNav />
           </div>
+          {overlay}
         </div>
       </div>
     </figure>
@@ -133,7 +134,7 @@ function Before() {
   );
 }
 
-function After() {
+export function After() {
   const shortcuts = [
     ["Faturas", FileText],
     ["Entre Nós", ArrowLeftRight],

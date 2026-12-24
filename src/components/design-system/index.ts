@@ -30,3 +30,5 @@ export {
   SelectItem,
   SelectSeparator,
 } from "./form";
+export { Segmented, type SegmentedOption } from "./segmented";
+export { NumberRoll } from "./number-roll";

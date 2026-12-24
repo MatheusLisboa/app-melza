@@ -48,20 +48,21 @@ const DialogContent = React.forwardRef<
       ref={ref}
       className={cn(
         // Mobile-first: bottom sheet
-        "fixed inset-x-0 bottom-0 z-50 flex w-full flex-col",
-        "max-h-[min(94dvh,100%)] overflow-hidden",
-        "rounded-t-3xl border border-b-0 border-(--color-line)",
+        // Suspenso: margem de 8px, cantos 32px, borda de vidro
+        "glass-edge fixed inset-x-2 bottom-2 z-50 flex w-auto flex-col",
+        "max-h-[min(calc(94dvh-0.5rem),100%)] overflow-hidden",
+        "rounded-5xl border border-(--glass-border)",
         "bg-(--color-modal) p-0 text-(--color-text)",
-        "shadow-[0_-8px_40px_rgba(0,0,0,0.18)]",
-        "duration-300",
+        "shadow-(--glass-shadow)",
+        "duration-300 ease-(--ease-out-expo)",
         "data-[state=open]:animate-in data-[state=closed]:animate-out",
         "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
         "data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
         // Desktop: centered card
-        "sm:inset-x-auto sm:bottom-auto sm:left-[50%] sm:top-[50%]",
+        "sm:inset-x-auto sm:bottom-auto sm:left-[50%] sm:top-[50%] sm:w-full",
         "sm:max-h-[min(90vh,860px)] sm:w-full sm:max-w-lg",
         "sm:translate-x-[-50%] sm:translate-y-[-50%]",
-        "sm:rounded-3xl sm:border sm:border-(--color-line) sm:p-0",
+        "sm:rounded-4xl sm:border sm:border-(--glass-border) sm:p-0",
         "sm:shadow-modal",
         "sm:data-[state=closed]:slide-out-to-left-1/2 sm:data-[state=closed]:slide-out-to-top-[48%]",
         "sm:data-[state=open]:slide-in-from-left-1/2 sm:data-[state=open]:slide-in-from-top-[48%]",
